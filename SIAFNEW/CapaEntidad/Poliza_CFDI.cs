@@ -40,6 +40,13 @@ namespace CapaEntidad
             set { _Ejercicio = value; }
         }
 
+        private string _Movimiento;
+        public string Movimiento
+        {
+            get { return _Movimiento; }
+            set { _Movimiento = value; }
+        }
+
         private bool _Habilita;
         public bool Habilita
         {
@@ -96,11 +103,31 @@ namespace CapaEntidad
             set { _Ruta_PDF = value.Trim(); }
         }
 
+        private bool _Existe_PDF = false;
+        public bool Existe_PDF
+        {
+            get { return _Existe_PDF; }
+            set { _Existe_PDF = value; }
+        }
+        private bool _Subir_PDF = false;
+        public bool Subir_PDF
+        {
+            get { return _Subir_PDF; }
+            set { _Subir_PDF = value; }
+        }
+
         private string _Ruta_XML = string.Empty;
         public string Ruta_XML
         {
             get { return _Ruta_XML.Trim(); }
             set { _Ruta_XML = value.Trim(); }
+        }
+
+        private bool _Existe_XML = false;
+        public bool Existe_XML
+        {
+            get { return _Existe_XML; }
+            set { _Existe_XML = value; }
         }
 
         private string _Beneficiario_Tipo;
@@ -110,7 +137,7 @@ namespace CapaEntidad
             set { _Beneficiario_Tipo = value.Trim(); }
         }
 
-        private string _CFDI_Folio;
+        private string _CFDI_Folio=string.Empty;
         public string CFDI_Folio
         {
             get { return _CFDI_Folio.Trim(); }
@@ -131,6 +158,20 @@ namespace CapaEntidad
             set { _CFDI_Observaciones = value.Trim(); }
         }
 
+        private string _CFDI_Status;
+        public string CFDI_Status
+        {
+            get { return _CFDI_Status.Trim(); }
+            set { _CFDI_Status = value.Trim(); }
+        }
+
+        private string _CFDI_Status_Style;
+        public string CFDI_Status_Style
+        {
+            get { return _CFDI_Status_Style; }
+            set { _CFDI_Status_Style = value.Trim();  }
+        }
+
         private double _CFDI_Total;
         public double CFDI_Total
         {
@@ -145,8 +186,34 @@ namespace CapaEntidad
             set { _CFDI_Existe = value; }
         }
 
+        private double _CFDI_Iva;
+        public double CFDI_Iva
+        {
+            get { return _CFDI_Iva; }
+            set { _CFDI_Iva = value; }
+        }
 
-       
+        private double _CFDI_Isr;
+        public double CFDI_Isr
+        {
+            get { return _CFDI_Isr; }
+            set { _CFDI_Isr = value; }
+        }
+
+        private double _CFDI_Subtotal;
+        public double CFDI_Subtotal
+        {
+            get { return _CFDI_Subtotal; }
+            set { _CFDI_Subtotal = value; }
+        }
+
+        private string _Impuestos_Desc=string.Empty;
+        public string Impuestos_Desc
+        {
+            get { return _Impuestos_Desc; }
+            set { _Impuestos_Desc = value; }
+        }
+
 
         private string _CFDI_RFC;
         public string CFDI_RFC

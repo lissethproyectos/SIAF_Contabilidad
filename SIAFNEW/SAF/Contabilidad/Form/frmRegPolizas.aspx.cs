@@ -436,7 +436,6 @@ namespace SAF.Form
             lblTotal_Abonos.Text = Convert.ToString(abonos); //String.Format("{0:c}", Convert.ToDouble(abonos));
             lblFormatoTotal_Cargos.Text = String.Format("{0:C}", Convert.ToDouble(cargos));
             lblFormatoTotal_Abonos.Text = String.Format("{0:C}", Convert.ToDouble(abonos));
-            //grdView.AllowPaging = true;
 
         }
 
@@ -1861,7 +1860,7 @@ namespace SAF.Form
                 if (VerificadorCFDI == string.Empty)
                 {
                     objCFDI.IdPoliza = Convert.ToInt32(grvPolizas.SelectedRow.Cells[0].Text);
-                    CNPolizaCFDI.PolizaCFDIValidar(ref objCFDI, ref Verificador);
+                    CNPolizaCFDI.PolizaCFDIValidar(ref objCFDI, "",ref Verificador);
                     if (objCFDI.CFDI_Existe == 0 && Verificador == "0")
                     {
                         if (Session["PolizasCFDI"] != null)
@@ -1921,7 +1920,7 @@ namespace SAF.Form
         {
             //var lstCtas1123 = new string[]{ "11122","12122","13122","11222" };
             //var lstCtas1123 = Array.FindAll(ConceptosPosgrado, s => s.Equals(Substring(6, 5)));
-            string[] lstCtas1123 = { "11122", "12122", "13122", "11222" };
+            string[] lstCtas1123 = { "11122", "12122", "13122", "11222","11123", "12123", "13123", "11223" };
             //var ExisteCta1123=string.Empty;
             string CtaInvalida = "N";
             try
@@ -2396,9 +2395,9 @@ namespace SAF.Form
 
 
                     //objPolizaOficio.NombreArchivoPDF = NombreArchivo;
-                    string Ruta = Path.Combine(Server.MapPath("~/OficiosTemp"), NombreArchivo);
+                    string Ruta = Path.Combine(Server.MapPath("~/OficiosTemp/"), SesionUsu.Usu_Ejercicio+"/"+ NombreArchivo);
                     objPolizaOficio.NombreArchivoOficio = NombreArchivo;
-                    objPolizaOficio.Ruta_Oficio = "~/OficiosTemp/" + objPolizaOficio.NombreArchivoOficio;
+                    objPolizaOficio.Ruta_Oficio = "~/OficiosTemp/" + SesionUsu.Usu_Ejercicio + "/" + objPolizaOficio.NombreArchivoOficio;
 
                     FileOficio.SaveAs(Ruta);
 

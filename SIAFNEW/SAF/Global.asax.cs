@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Threading;
 using System.Web;
 using System.Web.Security;
 using System.Web.SessionState;
@@ -31,6 +33,20 @@ namespace SAF
                 this.Server.Transfer("~/informacion-imagenes.htm");
             }
 
+        }
+        protected void Application_BeginRequest(object sender, EventArgs e)
+        {
+            // Forzar cultura México
+            CultureInfo ciMX = new CultureInfo("es-MX");
+
+            // Ajustar separadores explícitamente
+            ciMX.NumberFormat.CurrencyDecimalSeparator = ".";
+            ciMX.NumberFormat.CurrencyGroupSeparator = ",";
+            ciMX.NumberFormat.NumberDecimalSeparator = ".";
+            ciMX.NumberFormat.NumberGroupSeparator = ",";
+
+            Thread.CurrentThread.CurrentCulture = ciMX;
+            Thread.CurrentThread.CurrentUICulture = ciMX;
         }
 
         void Session_Start(object sender, EventArgs e)

@@ -1860,7 +1860,7 @@ namespace SAF.Form
                 if (VerificadorCFDI == string.Empty)
                 {
                     objCFDI.IdPoliza = Convert.ToInt32(grvPolizas.SelectedRow.Cells[0].Text);
-                    CNPolizaCFDI.PolizaCFDIValidar(ref objCFDI, ref Verificador);
+                    CNPolizaCFDI.PolizaCFDIValidar(ref objCFDI, "", ref Verificador);
                     if (objCFDI.CFDI_Existe == 0 && Verificador == "0")
                     {
                         if (Session["PolizasCFDI"] != null)

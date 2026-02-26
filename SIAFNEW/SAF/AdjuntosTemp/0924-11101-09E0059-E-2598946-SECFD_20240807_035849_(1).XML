@@ -1,0 +1,52 @@
+ï»¿<?xml version="1.0" encoding="utf-8"?><cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd http://www.pegasotecnologia.com/secfd/Schemas http://www.pegasotecnologia.com/secfd/Schemas/ADDENDAOFFICEMAXV1CFD.xsd http://www.pegasotecnologia.com/secfd/Schemas/AddendaDomicilioExpedidoEn http://www.pegasotecnologia.com/secfd/schemas/AddendaDomicilioExpedidoEn.xsd http://www.pegasotecnologia.com/secfd/Schemas/AddendaDomicilioReceptor http://www.pegasotecnologia.com/secfd/schemas/AddendaDomicilioReceptor.xsd" Version="4.0" Fecha="2024-08-07T15:58:49" Moneda="MXN" TipoCambio="1" SubTotal="1067.50" Descuento="320.25" Total="866.81" FormaPago="04" CondicionesDePago="Inmediato" TipoDeComprobante="I" MetodoPago="PUE" LugarExpedicion="29030" Exportacion="01" NoCertificado="00001000000507140365" Serie="FAOMXPOS" Folio="22777639" Certificado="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" Sello="XbAb4YZz5KH4mZ6G1WOQs5esU/1rwa6K5ZAu89pN6EYZm+1+0HcaXBN4ISbjd/Tbl1x1ZSZf8qczH4ch9/Ok0y//3ByZVcS6ZqbeBmRyMS9amw47AJulChTe1Mi/M0r8jsvqT0lCU7LerxYbpY9rOMM8glQvKI2nCHyB36L0jALYZVMCQ5+9wM2JKA12mU7kknnLh8acm+Lx3o5lpK8002K785T8d9q0KblB6QK9RQkqIyIbDQ4R+GBHDqgIVIp8TpsJ2k+etFkPkXkekBQgZOHUiGJtSMG3yrtut7eakZKamfKEIxB7QFByqJbQdCppem1MZVI8+JpLH4kyguOcFg==" xmlns:OTRO="http://www.pegasotecnologia.com/secfd/Schemas" xmlns:adddomexp="http://www.pegasotecnologia.com/secfd/Schemas/AddendaDomicilioExpedidoEn" xmlns:adddomrec="http://www.pegasotecnologia.com/secfd/Schemas/AddendaDomicilioReceptor">
+  <cfdi:Emisor Rfc="OOM960429832" Nombre="OPERADORA OMX" RegimenFiscal="601" />
+  <cfdi:Receptor Rfc="UAC750417LE8" Nombre="UNIVERSIDAD AUTONOMA DE CHIAPAS" UsoCFDI="G03" DomicilioFiscalReceptor="29050" RegimenFiscalReceptor="603" />
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="44122011" NoIdentificacion="500614301" Cantidad="7" ClaveUnidad="H87" Unidad="H87" Descripcion="FOLDER OXF DOB SOL TC AZUL 5PZ" ValorUnitario="53.362069" Importe="373.534483" Descuento="112.060345" ObjetoImp="02">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="261.474138" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="41.8359" />
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ClaveProdServ="44122011" NoIdentificacion="500614351" Cantidad="2" ClaveUnidad="H87" Unidad="H87" Descripcion="SHOWFOLIO OXFORD TC NEGRO 5P" ValorUnitario="99.137931" Importe="198.275862" Descuento="59.482759" ObjetoImp="02">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="138.793103" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="22.2069" />
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+    <cfdi:Concepto ClaveProdServ="44122011" NoIdentificacion="500614341" Cantidad="5" ClaveUnidad="H87" Unidad="H87" Descripcion="SHOWFOLIO OXFORD TC GRIS 5P" ValorUnitario="99.137931" Importe="495.689655" Descuento="148.706897" ObjetoImp="02">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="346.982759" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="55.5172" />
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosTrasladados="119.56">
+    <cfdi:Traslados>
+      <cfdi:Traslado Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="119.56" Base="747.25" />
+    </cfdi:Traslados>
+  </cfdi:Impuestos>
+  <cfdi:Complemento>
+    <tfd:TimbreFiscalDigital xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/TimbreFiscalDigital http://www.sat.gob.mx/sitio_internet/cfd/TimbreFiscalDigital/TimbreFiscalDigitalv11.xsd" Version="1.1" UUID="9F3B177F-CB6F-4F15-9467-C5798AE8460B" FechaTimbrado="2024-08-07T15:56:49" RfcProvCertif="SST060807KU0" SelloCFD="XbAb4YZz5KH4mZ6G1WOQs5esU/1rwa6K5ZAu89pN6EYZm+1+0HcaXBN4ISbjd/Tbl1x1ZSZf8qczH4ch9/Ok0y//3ByZVcS6ZqbeBmRyMS9amw47AJulChTe1Mi/M0r8jsvqT0lCU7LerxYbpY9rOMM8glQvKI2nCHyB36L0jALYZVMCQ5+9wM2JKA12mU7kknnLh8acm+Lx3o5lpK8002K785T8d9q0KblB6QK9RQkqIyIbDQ4R+GBHDqgIVIp8TpsJ2k+etFkPkXkekBQgZOHUiGJtSMG3yrtut7eakZKamfKEIxB7QFByqJbQdCppem1MZVI8+JpLH4kyguOcFg==" NoCertificadoSAT="00001000000506202789" SelloSAT="Fp69iStg/5pqZb0XIABXmYSkETQfxj0PCja3HoejmDG0BnVYa1KBXNa9VUkI9J0mT/xDhu3t22ByqX+ks+jjw0QhpQYHd9zkC49wA/sBDc3fSnzNHsEUyVoMHthnh7x4eawgdn0c9qLsL3AVe6F5oArJRbokp/AIscMjASF85C+gFb/yyJY7IhbGUBBRMHLVYwkbiY4on9rNSL5hXHPpmRxNieZ6QJ3kh6vzU//x3CszNZPbCepRAvQWHQrR7FuCxWSIVzSJGIPykxvXoNr0dXjQHMDYxn5OwB7+nFTC9CmYJkmnse9xCxE6nZeB9Ty4F16o78bcoPAgXPIeyJ9c2A==" />
+  </cfdi:Complemento>
+  <cfdi:Addenda>
+    <OTRO:AddendaEmisor>
+      <OTRO:POS>
+        <OTRO:DatosAdicionales referencia="019300389802240807155514" tipoTrans="" leyendaReemision="" />
+        <OTRO:DetalleConceptos>
+          <OTRO:DetalleConcepto noIdentificacion="500614301" marcaIVA="A" descuento="112.060345" />
+          <OTRO:DetalleConcepto noIdentificacion="500614351" marcaIVA="A" descuento="59.482759" />
+          <OTRO:DetalleConcepto noIdentificacion="500614341" marcaIVA="A" descuento="148.706897" />
+        </OTRO:DetalleConceptos>
+        <OTRO:FormasDePago>
+          <OTRO:FormaDePago importe="1067.500000" descripcion="Tarjeta de crÃ©dito" tipoPago="04" />
+        </OTRO:FormasDePago>
+      </OTRO:POS>
+    </OTRO:AddendaEmisor>
+    <adddomexp:AddendaDomicilioExpedidoEn calle="5 A Norte Poniente Num. 2650" noExterior="0" colonia="Col. Las Brisas" municipio="Tuxtla Gutierrez" estado="CHP" pais="Mexico" codigoPostal="29030" />
+    <adddomrec:AddendaDomicilioReceptor calle="BOULEVARD BELISARIO DOMÃNGUEZ KILÃMETRO 1081" noExterior="SIN NÃMERO" colonia="TERAN" municipio="TUXTLA GUTIERREZ" estado="CHIAPAS" pais="MÃ©xico" codigoPostal="29050" />
+  </cfdi:Addenda>
+</cfdi:Comprobante>

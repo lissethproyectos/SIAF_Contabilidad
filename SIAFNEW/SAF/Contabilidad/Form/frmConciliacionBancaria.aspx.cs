@@ -3,6 +3,8 @@ using AjaxControlToolkit;
 using Aspose.Cells;
 using CapaEntidad;
 using CapaNegocio;
+using LinqToExcel;
+using Microsoft.SqlServer.Server;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -29,6 +31,8 @@ namespace SAF.Contabilidad.Form
         List<Poliza_Detalle> ListPDet = new List<Poliza_Detalle>();
 
         private static List<Comun> ListTipo = new List<Comun>();
+        private static List<Comun> ListTipo2 = new List<Comun>();
+
         private static List<Comun> ListCentroContable = new List<Comun>();
 
         #endregion
@@ -96,16 +100,50 @@ namespace SAF.Contabilidad.Form
             try
             {
                 int fila = e.RowIndex;
-                //objConciliacion.Id = Convert.ToInt32(grdConciliacion.Rows[fila].Cells[0].Text);
+                     grdConciliacion.SelectedIndex = e.RowIndex;
 
-                objConciliacion.IdEnc = Convert.ToInt32(grdConciliacion.Rows[fila].Cells[12].Text);
-                CNConciliacion.ConciliacionEliminar(objConciliacion, ref Verificador);
+                lblCta.Text = grdConciliacion.SelectedRow.Cells[2].Text;
+
+
+                txtMotivo.Text = string.Empty;
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "ShowCancelar", "$('#modalCancelar').modal('show')", true);
+
+                //objConciliacion.IdEnc = Convert.ToInt32(grdConciliacion.Rows[fila].Cells[12].Text);
+                //CNConciliacion.ConciliacionEliminar(objConciliacion, SesionUsu.Usu_Nombre, ref Verificador);
+                //if (Verificador == "0")
+                //    CargarGrid();
+                //else
+                //{
+                //    CNComun.VerificaTextoMensajeError(ref Verificador);
+                //    ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, '" + Verificador + "');", true);
+                //}
+            }
+            catch (Exception ex)
+            {
+                Verificador = ex.Message;
+                CNComun.VerificaTextoMensajeError(ref Verificador);
+                ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, '" + Verificador + "');", true);
+            }
+        }
+
+        protected void linkBttnCancelar_Click(object sender, EventArgs e)
+        {
+            Verificador = string.Empty;
+            try
+            {
+                objConciliacion.IdEnc = Convert.ToInt32(grdConciliacion.SelectedRow.Cells[12].Text);
+                //string ss = "1";
+                CNConciliacion.ConciliacionEliminar(objConciliacion, SesionUsu.Usu_Nombre, txtMotivo.Text, ref Verificador);
                 if (Verificador == "0")
+                {
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "ShowCancelar", "$('#modalCancelar').modal('hide')", true);
                     CargarGrid();
+                }
                 else
                 {
                     CNComun.VerificaTextoMensajeError(ref Verificador);
                     ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, '" + Verificador + "');", true);
+                    //}
                 }
             }
             catch (Exception ex)
@@ -118,20 +156,20 @@ namespace SAF.Contabilidad.Form
 
         private void Cargarcombos()
         {
+            Verificador = string.Empty;
             try
             {
                 CNComun.LlenaCombo("pkg_contabilidad.Obt_Combo_Centros_Contables", ref DDLCentro_Contable1, "p_usuario", "p_ejercicio", "p_sistema", SesionUsu.Usu_Nombre, SesionUsu.Usu_Ejercicio, "CONCILIACION");
                 CNComun.LlenaCombo("pkg_contabilidad.Obt_Combo_Centros_Contables", ref DDLCentro_Contable, "p_usuario", "p_ejercicio", "p_sistema", SesionUsu.Usu_Nombre, SesionUsu.Usu_Ejercicio, "CONCILIACION", ref ListCentroContable);
                 Session["CentrosContab"] = ListCentroContable;
                 CNComun.LlenaCombo("pkg_contabilidad.Obt_Combo_Tipo_Conciliacion", ref ddlTipo, "p_ejercicio", SesionUsu.Usu_Ejercicio, ref ListTipo);
-                CNComun.LlenaCombo("pkg_contabilidad.Obt_Combo_Tipo_Conciliacion", ref ddlTipo2, "p_ejercicio", SesionUsu.Usu_Ejercicio, ref ListTipo);
+                CNComun.LlenaCombo("pkg_contabilidad.Obt_Combo_Tipo_Conciliacion", ref ddlTipo2, "p_ejercicio", SesionUsu.Usu_Ejercicio, ref ListTipo2);
             }
             catch (Exception ex)
             {
                 Verificador = ex.Message;
                 CNComun.VerificaTextoMensajeError(ref Verificador);
                 ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, '" + Verificador + "');", true);
-
             }
         }
         protected void linkBttnNuevo_Click(object sender, EventArgs e)
@@ -148,6 +186,7 @@ namespace SAF.Contabilidad.Form
         {
             Verificador = string.Empty;
             string Ruta;
+            int cont = 0;
             List<Poliza_Conciliacion> lstConciliacion = new List<Poliza_Conciliacion>();
             try
             {
@@ -173,28 +212,36 @@ namespace SAF.Contabilidad.Form
                         // Obtener el número de filas y columnas
                         int rows = worksheet.Cells.MaxDataRow;
                         int cols = worksheet.Cells.MaxDataColumn;
+                        int totFilas = Convert.ToInt32(txtTot.Text);
                         if (Session["ConciliacionDet"] != null)
                             lstConciliacion = (List<Poliza_Conciliacion>)Session["ConciliacionDet"];
                         // Bucle a través de filas
-                        for (int i = 0; i < rows; i++)
+                        for (int i = 0; i < totFilas; i++)
                         {
+                            Poliza_Conciliacion objConc = new Poliza_Conciliacion();
+                            objConc.Tipo = ddlTipo2.SelectedValue;
+                            objConc.DescTipo = ddlTipo2.SelectedItem.Text;
 
-                            // Recorra cada columna en la fila seleccionada
+                            objConc.CveTipo = ListTipo2[ddlTipo2.SelectedIndex].EtiquetaTres;
 
-                            objConciliacion.NumeroPoliza = Convert.ToString(worksheet.Cells[i, 0].Value);
-                            objConciliacion.Numero_Cheque = Convert.ToString(worksheet.Cells[i, 1].Value);
+                            objConc.NumeroPoliza = Convert.ToString(worksheet.Cells[i, 0].Value);
+                            objConc.Numero_Cheque = Convert.ToString(worksheet.Cells[i, 1].Value);
                             string Fecha = Convert.ToString(worksheet.Cells[i, 2].Value);
-                            objConciliacion.Fecha = Convert.ToString(worksheet.Cells[i, 2].Value).Substring(0,10);
-                            objConciliacion.Importe = Convert.ToDouble(worksheet.Cells[i, 3].Value);
-                            objConciliacion.Concepto = Convert.ToString(worksheet.Cells[i, 4].Value);
-                            lstConciliacion.Add(objConciliacion);
+                            if(Convert.ToString(worksheet.Cells[i, 2].Value).Length>11)
+                                objConc.Fecha = Convert.ToString(worksheet.Cells[i, 2].Value).Substring(0,10);
+                            
+                            
+                            objConc.Importe = Convert.ToDouble(worksheet.Cells[i, 3].Value);
+                            objConc.Concepto = Convert.ToString(worksheet.Cells[i, 4].Value);
+
+                            lstConciliacion.Add(objConc);
                         }
 
 
+                        Session["ConciliacionDet"] = lstConciliacion;
 
 
                         CargarGridConcDet(lstConciliacion);
-                        Session["ConciliacionDet"] = lstConciliacion;
                     }
                 }
                 else
@@ -208,7 +255,7 @@ namespace SAF.Contabilidad.Form
             {
                 Verificador = ex.Message;
                 CNComun.VerificaTextoMensajeError(ref Verificador);
-                ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, '" + Verificador + "');", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, 'Error en el registro " + cont + "');", true);
 
             }
         }
@@ -274,9 +321,10 @@ namespace SAF.Contabilidad.Form
                 CNConciliacion.ConciliacionAdjConsultaGrid(objConciliacion, ref ListAdj);
                 Session["DoctosAdj"] = ListAdj;
                 CargarGridAdjuntos(ListAdj);
+                            ScriptManager.RegisterStartupScript(this, this.GetType(), "modalAdjEdoCuenta", "$('#modalAdjEdoCuenta').modal('show')", true);
 
 
-                modalAdj.Show();
+                //modalAdj.Show();
             }
             catch (Exception ex)
             {
@@ -289,7 +337,11 @@ namespace SAF.Contabilidad.Form
         }
         protected void bttnAdjuntar_Click(object sender, EventArgs e)
         {
-            modalAdj.Show();
+            //modalAdj.Show();            
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "modalAdjEdoCuenta", "$('#modalAdjEdoCuenta').modal('show')", true);
+
+
+
             List<Poliza_Conciliacion> ListAdj = new List<Poliza_Conciliacion>();
             string NombreArchivo = string.Empty;
 
@@ -298,12 +350,16 @@ namespace SAF.Contabilidad.Form
             {
                 try
                 {
-                    string Nombre = "EDO_CTA_" + SesionUsu.Usu_Ejercicio + "-" + grdConciliacion.SelectedRow.Cells[0].Text + "-" + FileUpload1.FileName.ToUpper();
+                    FileInfo fi = new FileInfo(FileUpload1.FileName);
+                    string ext = fi.Extension;
+
+                    string Nombre = "EDO_CTA_" + SesionUsu.Usu_Ejercicio + "-" + ddlFecha_Ini1.SelectedValue + "-" + grdConciliacion.SelectedRow.Cells[2].Text.Substring(0,22)+ ext;
                     string Ruta = Path.Combine(Server.MapPath("~/AdjuntosTemp"), Nombre);
                     FileUpload1.SaveAs(Ruta);
                     //NombreArchivo= FileUpload1.FileName.ToUpper();
                     objAdjunto.NombreArchivoPDF = Nombre;
                     objAdjunto.Ruta_PDF = "~/AdjuntosTemp/" + Nombre;
+                    objAdjunto.Usuario = SesionUsu.Usu_Nombre;
 
                     if (Session["DoctosAdj"] != null)
                         ListAdj = (List<Poliza_Conciliacion>)Session["DoctosAdj"];
@@ -333,11 +389,15 @@ namespace SAF.Contabilidad.Form
         }
         protected void btnCancelarAdj_Click(object sender, EventArgs e)
         {
-            modalAdj.Hide();
+            //modalAdj.Hide();
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "modalAdjEdoCuenta", "$('#modalAdjEdoCuenta').modal('hide')", true);
+
         }
         protected void btnGuardarAdj_Click(object sender, EventArgs e)
         {
-            modalAdj.Show();
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "modalAdjEdoCuenta", "$('#modalAdjEdoCuenta').modal('show')", true);
+
+            //modalAdj.Show();
             Verificador = string.Empty;
 
             try
@@ -349,7 +409,9 @@ namespace SAF.Contabilidad.Form
                 if (Verificador == "0")
                 {
                     Copiar_a_Adjuntos(ListAdj);
-                    modalAdj.Hide();
+                    //modalAdj.Hide();
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "modalAdjEdoCuenta", "$('#modalAdjEdoCuenta').modal('hide')", true);
+
                     CargarGrid();
                     ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(1, 'Doctos. guardados correctamente.');", true);
 
@@ -397,7 +459,9 @@ namespace SAF.Contabilidad.Form
         {
             List<Poliza_Conciliacion> ListAdj = new List<Poliza_Conciliacion>();
             ListAdj = (List<Poliza_Conciliacion>)Session["DoctosAdj"];
-            modalAdj.Show();
+            //modalAdj.Show();
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "modalAdjEdoCuenta", "$('#modalAdjEdoCuenta').modal('show')", true);
+
             try
             {
                 int fila = e.RowIndex;
@@ -538,6 +602,8 @@ namespace SAF.Contabilidad.Form
             Verificador = string.Empty;
             SesionUsu.Editar = 1;
             MultiView1.ActiveViewIndex = 1;
+            ddlTipo2.SelectedIndex = 0;
+            txtTot.Text = string.Empty;
             try
             {
                 hddnTot113.Value = "0";
@@ -698,8 +764,8 @@ namespace SAF.Contabilidad.Form
                     ListPDet = (List<Poliza_Conciliacion>)Session["ConciliacionDet"];
 
 
-                ListPDet[Fila].NumeroPoliza = txtNumPoliza.Text;
-                ListPDet[Fila].Numero_Cheque = txtNumPoliza.Text;
+                ListPDet[Fila].Numero_Poliza = txtNumPoliza.Text.ToUpper();
+                ListPDet[Fila].Numero_Cheque = txtNumCheque.Text;
                 ListPDet[Fila].Fecha = txtFecha.Text;
                 ListPDet[Fila].Importe = Convert.ToDouble(txtImporte.Text);
                 ListPDet[Fila].ImporteBanco = Convert.ToDouble(txtImporteBanco.Text);
@@ -809,7 +875,7 @@ namespace SAF.Contabilidad.Form
             lblConcepto.Text = "Concepto";
             txtImporteBanco.Visible = false;
             lblImporteBanco.Visible = false;
-            trowCheque.Visible = false;
+            trowCheque.Visible = true;
             lblImporte.Text = "Importe";
             if (ListTipo[ddlTipo.SelectedIndex].EtiquetaTres == "ANEXO_3")
             {
@@ -947,5 +1013,9 @@ namespace SAF.Contabilidad.Form
 
         }
 
+        protected void linkBttnCargarArchivo_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

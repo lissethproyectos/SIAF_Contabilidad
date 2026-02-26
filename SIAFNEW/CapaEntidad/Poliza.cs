@@ -60,7 +60,13 @@ namespace CapaEntidad
         private string _RutaReclasificacion;
         private bool _Visible;
         private bool _Visible2;
+        private string _Forma_Pago;
 
+        public string Forma_Pago
+        {
+            get { return _Forma_Pago; }
+            set { _Forma_Pago = value; }
+        }
 
         public string RutaAnexo
         {
@@ -358,6 +364,8 @@ namespace CapaEntidad
         public string id_beneficiario { get; set; }
         public string beneficiario { get; set; }
         public string formato { get; set; }
+        public string numero_factura { get; set; }
+
         public double importe { get; set; }
         public int id_pasivo { get; set; }
     }

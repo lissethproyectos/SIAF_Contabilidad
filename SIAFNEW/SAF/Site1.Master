@@ -1,0 +1,206 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site1.master.cs" Inherits="SAF.Site1" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SYSWEB-Contabilidad</title>
+    <link href="https://sysweb.unach.mx/Ingresos/Content/bootstrap.min.css" rel="stylesheet" />
+    <script src="https://sysweb.unach.mx/Ingresos/Scripts/jquery-3.7.1.js"></script>
+    <link href="https://sysweb.unach.mx/ingresos/Content/DataTables/css/jquery.dataTables.min.css" rel="stylesheet" />
+    <script src="https://sysweb.unach.mx/ingresos/Scripts/DataTables/jquery.dataTables.min.js"></script>
+
+    <script src="https://sysweb.unach.mx/Ingresos/Scripts/bootstrap.min.js"></script>
+    <%--<link ref="https://sysweb.unach.mx/Ingresos/Content/plantilla.css" rel="stylesheet" />--%>
+    <link href="https://sysweb.unach.mx/Ingresos/Content/plantilla.css" rel="stylesheet" />
+    <script src="https://sysweb.unach.mx/Ingresos/Scripts/select2/js/select2.min.js"></script>
+    <link href="https://sysweb.unach.mx/Ingresos/Scripts/select2/css/select2.min.css" type="text/css" rel="stylesheet" />
+
+    <script src="https://sysweb.unach.mx/Ingresos/Scripts/mnu_plantilla.js"></script>
+    <link href="https://use.fontawesome.com/releases/v5.0.6/css/all.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+    <link href="https://sysweb.unach.mx/Ingresos/Content/bootstrap-datepicker.css" rel="stylesheet" />
+    <link href="https://sysweb.unach.mx/resources/css/modal.css" type="text/css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <link href="~/Content/Tab.css" rel="stylesheet" />
+    <script type="text/javascript" src="https://sysweb.unach.mx/resources/js/index.js" charset="iso-8859-1"></script>
+    <style type="text/css">
+        <style >
+        .scroll_monitor {
+            max-height: 450px;
+            overflow: auto;
+        }
+
+        .scroll {
+            overflow-x: auto;
+        }
+
+
+        .classHide {
+            display: none
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server" EnableScriptGlobalization="True">
+            <Scripts>
+                <asp:ScriptReference Path="Scripts/JSreportes.js" />
+                <asp:ScriptReference Path="Scripts/JSreportes_pat.js" />
+            </Scripts>
+        </asp:ScriptManager>
+        <asp:SiteMapDataSource ID="SiteMapPath1" runat="server" ShowStartingNode="false" SiteMapProvider="XmlSiteMapProvider" />
+
+        <div class="page-wrapper chiller-theme toggled">
+            <a id="show-sidebar" class="btn btn-sm btn-dark" href="#">
+                <i class="fas fa-bars"></i>
+            </a>
+            <nav id="sidebar" class="sidebar-wrapper">
+                <div class="sidebar-content">
+                    <div class="sidebar-brand">
+                        <a href="#">
+                            <img width="150px" id="imgSYSWEB" src="https://www.unach.mx/templates/unach-21/images/escudo50.png" class="img-fluid d-none d-sm-none d-md-block" alt="Responsive image" style="cursor: pointer" />
+                        </a>
+                        <div id="close-sidebar">
+                            <i class="fas fa-times"></i>
+                        </div>
+                    </div>
+                    <div class="sidebar-header  text-center">
+                        <div class="input-group">
+                            <asp:DropDownList ID="ddlUsu_Ejercicio" CssClass="form-control" runat="server"></asp:DropDownList>
+                            <asp:Button ID="BusyBoxButton1" runat="server" Text="Cambiar" OnClick="BusyBoxButton1_Click" CssClass="btn btn-secondary" />
+                        </div>
+                    </div>
+                    <div class="sidebar-header  text-center">
+                        <div class="user-pic">
+                            <asp:Image ID="imgFoto" runat="server" Style="max-width: 160px; max-height: 130px; border-style: solid" ImageUrl="" GenerateEmptyAlternateText="True" />
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name">
+                                <asp:Label ID="lblUsuario" runat="server" Text="Label"></asp:Label>
+
+                            </span>
+                            <span class="user-role">
+                                <asp:Label ID="lblTipoUsu" runat="server" Text="Label"></asp:Label></span>
+                            <span class="user-status">
+                                <i class="fa fa-circle"></i>
+                                <span>
+                                    <asp:Label ID="lblCorreo" runat="server" Text="Label"></asp:Label></span>
+                            </span>
+                        </div>
+                    </div>
+                    <!-- sidebar-header  -->
+
+                    <!-- sidebar-search  -->
+                    <%--  <asp:UpdatePanel ID="updPnlMenu" runat="server">
+                    <ContentTemplate>--%>
+                    <div class="sidebar-menu">
+                        <ul>
+                            <li class="sidebar-dropdown">
+                                <a href="https://sysweb.unach.mx/siaf-contabilidad/Inicio.aspx"><i class="fa fa-home" aria-hidden="true"></i>
+                                    <span>INICIO</span></a>
+                            </li>
+                        </ul>
+                        <asp:Repeater ID="menu1" runat="server" OnItemDataBound="mnu_ItemDataBound">
+                            <HeaderTemplate>
+                                <ul>
+                            </HeaderTemplate>
+                            <FooterTemplate>
+                                </ul>
+                            </FooterTemplate>
+                            <ItemTemplate>
+
+                                <li class="sidebar-dropdown">
+                                    <a href="#">
+                                        <i class="fa fa-check-circle" aria-hidden="true"></i>
+                                        <span><%# DataBinder.Eval(Container.DataItem, "description") %>
+                                        </span>
+                                    </a>
+                                    <div class="sidebar-submenu">
+                                        <ul>
+                                            <asp:Repeater ID="SubMenu" runat="server" OnItemDataBound="SubMenu_ItemDataBound">
+                                                <ItemTemplate>
+                                                    <li class="sidebar-subdropdown">
+                                                        <a href='<%# Eval("url").ToString().Substring(0,18)=="/Default.aspx?mnu=" ? "#" : Eval("url").ToString() %>'>
+                                                            <%# DataBinder.Eval(Container.DataItem, "description") %>
+                                                        </a>
+                                                        <div class='<%# Eval("url").ToString().Substring(0,18)=="/Default.aspx?mnu="? "sidebar-subsubmenu hide":"sidebar-subsubmenu" %>' style="display: none;">
+                                                            <ul>
+                                                                <asp:Repeater ID="SubSubMenu" runat="server">
+                                                                    <ItemTemplate>
+                                                                        <li>
+                                                                            <a href='<%# DataBinder.Eval(Container.DataItem, "url") %>'>
+                                                                                <%# DataBinder.Eval(Container.DataItem, "description") %>
+                                                                            </a>
+                                                                        </li>
+                                                                    </ItemTemplate>
+                                                                </asp:Repeater>
+                                                            </ul>
+                                                        </div>
+                                                    </li>
+                                                </ItemTemplate>
+                                            </asp:Repeater>
+                                        </ul>
+                                    </div>
+                                </li>
+
+                            </ItemTemplate>
+                        </asp:Repeater>
+                        <ul>
+                            <li class="sidebar-dropdown">
+                                <a href="https://sysweb.unach.mx/siaf-contabilidad/acceso.aspx"><i class="fa fa-reply-all" aria-hidden="true"></i>
+                                    <span>SALIR</span></a>
+                            </li>
+                        </ul>
+                    </div>
+                    <%--  </ContentTemplate>
+                         </asp:UpdatePanel>--%>
+                    <!-- sidebar-menu  -->
+                </div>
+                <!-- sidebar-content  -->
+                <div class="sidebar-footer">
+                    <a href="#">
+                        <i class="fa fa-bell"></i>
+                        <%--<span class="badge badge-pill badge-warning notification">3</span>--%>
+                    </a>
+                    <a href="#">
+                        <i class="fa fa-envelope"></i>
+                        <%--<span class="badge badge-pill badge-success notification">7</span>--%>
+                    </a>
+                    <a href="#">
+                        <i class="fa fa-cog"></i>
+                        <span class="badge-sonar"></span>
+                    </a>
+                    <a href="Acceso.aspx">
+                        <i class="fa fa-power-off"></i>
+                    </a>
+                </div>
+            </nav>
+            <!-- sidebar-wrapper  -->
+            <main class="page-content">
+                <asp:UpdatePanel ID="UpdatePanel2" runat="server">
+                    <ContentTemplate>
+                        <asp:SiteMapPath ID="SiteMapPath2" runat="server" CssClass="SiteMap">
+                            <RootNodeStyle Font-Bold="True" />
+                        </asp:SiteMapPath>
+                    </ContentTemplate>
+                </asp:UpdatePanel>
+                <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                </asp:ContentPlaceHolder>
+            </main>
+            <!-- page-content" -->
+        </div>
+        <!-- page-wrapper -->
+
+
+        <script src="https://sysweb.unach.mx/Ingresos/Scripts/bootstrap-datepicker.js"></script>
+        <script src="https://sysweb.unach.mx/Ingresos/Scripts/locales/bootstrap-datepicker.es.min.js" charset="UTF-8"></script>
+
+    </form>
+</body>
+</html>

@@ -127,6 +127,8 @@ namespace SAF.Form
                 CNComun.LlenaCombo("pkg_contabilidad.Obt_Combo_Proveedores", ref ddlProveedor2);
                 //CNComun.LlenaCombo("pkg_contabilidad.Obt_Combo_Tipo_Docto", ref ddlTipoDocto, "p_tipo_usuario", "p_tipo", SesionUsu.Usu_TipoUsu,DDLCentro_Contable.SelectedValue);
                 Session["CentrosContab"] = ListCentroContable;
+                DDLCentro_Contable.Items.Insert(0, new ListItem("-- SELECCIONAR --", "0"));
+                DDLCentro_Contable.SelectedIndex = 0;
                 ddlClasificaIni.Items.Remove(new ListItem("--SELECCIONAR--", "X"));
                 ddlClasificaIni.Items.Insert(0, new ListItem("-- TODOS --", "0"));
 
@@ -503,9 +505,10 @@ namespace SAF.Form
             int band = 0;
             int Mes = 0;
             int NumMesCC = 0;
+            string MesCC = VerificaMes();
+
             try
             {
-                string MesCC = VerificaMes();
                 band = band + 1;
                 DateTime fecha = Convert.ToDateTime(txt.Text);
                 string MesFecha = fecha.ToString("MM");
@@ -517,12 +520,17 @@ namespace SAF.Form
                 if (Mes >= NumMesCC)
                     return "Z";
                 else
+                {
+                    txtFecha.Text = "01/" + MesCC + "/" + SesionUsu.Usu_Ejercicio;
                     return "Unicamente se puede capturar hasta el mes " + MesCC + ", verificar";
+                }
 
             }
             catch (Exception ex)
             {
                 //return lblError.Text = band + "-" + Mes + "-" + NumMesCC + "function(ValidaMes) " + ex.Message;
+                txtFecha.Text = "01/" + MesCC + "/" + SesionUsu.Usu_Ejercicio;
+
                 return band + "-" + Mes + "-" + NumMesCC + "function(ValidaMes) " + ex.Message;
 
             }
@@ -618,6 +626,7 @@ namespace SAF.Form
                         ObjPoliza.Alta_usuario = SesionUsu.Usu_Nombre;
                         ObjPoliza.Modificacion_usuario = SesionUsu.Usu_Nombre;
                         ObjPoliza.Cheque_cuenta = ddlCheque_Cuenta.SelectedValue; //"00000"; //ddlCheque_Cuenta.SelectedValue;
+                        ObjPoliza.Forma_Pago = ddlFormaPago.SelectedValue;
                         ObjPoliza.Cheque_numero = txtCheque_Numero.Text;
                         ObjPoliza.Cheque_importe = (txtCheque_Importe.Text.Length > 0) ? Convert.ToDouble(txtCheque_Importe.Text) : Convert.ToDouble("0");
                         if (ddlTipo0.SelectedValue != "I")
@@ -874,6 +883,7 @@ namespace SAF.Form
                     DDLCentro_Contable.SelectedValue = ObjPoliza.Centro_contable;
                     DDLCentro_Contable_SelectedIndexChanged(null, null);
                     ddlCheque_Cuenta.SelectedValue = ObjPoliza.Cheque_cuenta;
+                    ddlFormaPago.SelectedValue = ObjPoliza.Forma_Pago;
                     txtCheque_Numero.Text = ObjPoliza.Cheque_numero;
                     txtCheque_Importe.Text = Convert.ToString(ObjPoliza.Cheque_importe);
 
@@ -1065,6 +1075,7 @@ namespace SAF.Form
                 ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, '" + Verificador + "');", true);
 
             }
+
         }
 
         protected void ddlCuentas_Contables_SelectedIndexChanged(object sender, EventArgs e)
@@ -1470,6 +1481,7 @@ namespace SAF.Form
             txtCargo.Text = string.Empty;
             txtAbono.Text = string.Empty;
             ddlCheque_Cuenta.SelectedValue = "00000";
+            ddlFormaPago.SelectedIndex = 0;
             txtCheque_Numero.Text = string.Empty;
             txtCheque_Importe.Text = string.Empty;
             pnlPrincipal.Visible = true;
@@ -1509,8 +1521,8 @@ namespace SAF.Form
         protected void LimpiaCamposFiscales()
         {
             /*Datos Fiscales*/
-            ddlTipo_Beneficiario.SelectedValue = "0";
-            ddlTipo_Gasto.SelectedValue = "0";
+            //ddlTipo_Beneficiario.SelectedValue = "0";
+            //ddlTipo_Gasto.SelectedValue = "0";
 
             /*Fin Datos Fiscales*/
         }
@@ -1637,6 +1649,8 @@ namespace SAF.Form
             lblErrorCFDI.Text = string.Empty;
             lblErrorCFDI.Visible = false;
 
+
+
             //ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, 'PRUEBAS');", true);
 
             try
@@ -1723,6 +1737,25 @@ namespace SAF.Form
 
                             if (nodo.Attributes["TOTAL"] != null)
                                 ObjPolizaCFDI.CFDI_Total = Convert.ToDouble(nodo.Attributes["TOTAL"].InnerText);
+
+                            if (nodo.Attributes["Subtotal"] != null)                            
+                                ObjPolizaCFDI.CFDI_Subtotal = Convert.ToDouble(nodo.Attributes["Subtotal"].InnerText);
+                            
+
+                            if (nodo.Attributes["SUBTOTAL"] != null)                            
+                                ObjPolizaCFDI.CFDI_Subtotal = Convert.ToDouble(nodo.Attributes["SUBTOTAL"].InnerText);
+                            
+
+                            if (nodo.Attributes["subtotal"] != null)                            
+                                ObjPolizaCFDI.CFDI_Subtotal = Convert.ToDouble(nodo.Attributes["subtotal"].InnerText);
+                            
+
+                            if (nodo.Attributes["SubTotal"] != null)                            
+                                ObjPolizaCFDI.CFDI_Subtotal = Convert.ToDouble(nodo.Attributes["SubTotal"].InnerText);
+                            
+
+
+
                             /*FIN CAMPO TOTAL*/
 
 
@@ -1780,16 +1813,19 @@ namespace SAF.Form
                             {
                                 XmlNodeList listTimbreDigital =
                                 ((XmlElement)listComplemento[0]).GetElementsByTagName("tfd:TimbreFiscalDigital");
-                                ObjPolizaCFDI.CFDI_UUID = listTimbreDigital[0].Attributes["UUID"].InnerText;
-                                objCFDI.CFDI_UUID = listTimbreDigital[0].Attributes["UUID"].InnerText;
-                                if (ObjPolizaCFDI.CFDI_UUID.Length < 36)
+                                try
                                 {
+                                    ObjPolizaCFDI.CFDI_UUID = listTimbreDigital[0].Attributes["UUID"].InnerText;
+                                    objCFDI.CFDI_UUID = listTimbreDigital[0].Attributes["UUID"].InnerText;
+                                }
+                                catch
+                                { 
                                     VerificadorCFDI = "EL VALOR (" + ObjPolizaCFDI.CFDI_UUID + ") DEL CAMPO UUID ES INCORRECTO.";
                                     ObjPolizaCFDI.CFDI_UUID = string.Empty;
                                 }
                             }
                             else
-                                VerificadorCFDI = "ERROR";
+                                VerificadorCFDI = "El xml no contiene el campo UUID, favor de verificar.";
 
                             if (listConcepto.Count >= 1)
                             {
@@ -1817,23 +1853,39 @@ namespace SAF.Form
 
                                     ObjPolizaCFDI.CFDI_Concepto_Descripcion = Concepto_Descripcion;
 
-                                    //if (nodoLstConceptos[i].Attributes["ClaveProdServ"] != null)
-                                    //    objCFDIDet.CFDI_Concepto_Cve = nodoLstConceptos[i].Attributes["ClaveProdServ"].InnerText;
-                                    //if (nodoLstConceptos[0].Attributes["Cantidad"] != null)
-                                    //    objCFDIDet.CFDI_Concepto_Cantidad = nodoLstConceptos[i].Attributes["Cantidad"].InnerText;
-                                    //if (nodoLstConceptos[0].Attributes["ClaveUnidad"] != null)
-                                    //    objCFDIDet.CFDI_Concepto_ClaveUnidad = nodoLstConceptos[i].Attributes["ClaveUnidad"].InnerText;
-                                    //if (nodoLstConceptos[0].Attributes["Unidad"] != null)
-                                    //    objCFDIDet.CFDI_Concepto_Unidad = nodoLstConceptos[i].Attributes["Unidad"].InnerText;
-                                    //if (nodoLstConceptos[0].Attributes["ValorUnitario"] != null)
-                                    //    objCFDIDet.CFDI_Concepto_ValorUnitario = Convert.ToDouble(nodoLstConceptos[i].Attributes["ValorUnitario"].InnerText);
-                                    //if (nodoLstConceptos[0].Attributes["Importe"] != null)
-                                    //    objCFDIDet.CFDI_Concepto_Importe = Convert.ToDouble(nodoLstConceptos[i].Attributes["Importe"].InnerText);
-                                    //if (nodoLstConceptos[i].Attributes["Descripcion"] != null)
-                                    //    objCFDIDet.CFDI_Concepto_Descripcion = nodoLstConceptos[i].Attributes["Descripcion"].InnerText;
+                                    XmlNodeList datosImp = xDoc.GetElementsByTagName("cfdi:Impuestos");
 
-                                    //ObjPolizaCFDI.lstDetCFDI.Add(objCFDIDet);
+                                    foreach (XmlElement nodoImp in datosImp)
+                                    {
+                                        try
+                                        {
+                                            if (nodoImp.Attributes["TotalImpuestosTrasladados"] != null)
+                                                ObjPolizaCFDI.CFDI_Iva = Convert.ToDouble(nodoImp.Attributes["TotalImpuestosTrasladados"].InnerText);
+                                        }
+                                        catch (Exception)
+                                        {
+                                            ObjPolizaCFDI.CFDI_Iva = 0;
+                                        }
 
+                                        try
+                                        {
+                                            if (nodoImp.Attributes["TotalImpuestosRetenidos"] != null)
+                                                ObjPolizaCFDI.CFDI_Isr = Convert.ToDouble(nodoImp.Attributes["TotalImpuestosRetenidos"].InnerText);
+                                        }
+                                        catch (Exception)
+                                        {
+                                            ObjPolizaCFDI.CFDI_Isr = 0;
+                                        }
+
+                                        if (ObjPolizaCFDI.CFDI_Iva > 0 && ObjPolizaCFDI.CFDI_Isr > 0)
+                                            break;
+
+                                    }
+                                   
+                                    ObjPolizaCFDI.Impuestos_Desc = "SUBTOTAL:" + ObjPolizaCFDI.CFDI_Subtotal + "\n";
+                                    ObjPolizaCFDI.Impuestos_Desc = ObjPolizaCFDI.Impuestos_Desc + "ISR:" + ObjPolizaCFDI.CFDI_Isr + "\n";
+                                    ObjPolizaCFDI.Impuestos_Desc = ObjPolizaCFDI.Impuestos_Desc + "IVA:" + ObjPolizaCFDI.CFDI_Iva + "\n";
+                                    ObjPolizaCFDI.Impuestos_Desc = ObjPolizaCFDI.Impuestos_Desc + "GRANTOTAL:" + ObjPolizaCFDI.CFDI_Total;
                                 }
                             }
 
@@ -1866,8 +1918,9 @@ namespace SAF.Form
 
                 if (VerificadorCFDI == string.Empty)
                 {
+                    
                     objCFDI.IdPoliza = Convert.ToInt32(grvPolizas.SelectedRow.Cells[0].Text);
-                    CNPolizaCFDI.PolizaCFDIValidar(ref objCFDI, ref Verificador);
+                    CNPolizaCFDI.PolizaCFDIValidar(ref objCFDI, ObjPolizaCFDI.CFDI_Folio, ref Verificador);
                     if (objCFDI.CFDI_Existe == 0 && Verificador == "0")
                     {
                         if (Session["PolizasCFDI"] != null)
@@ -1882,7 +1935,6 @@ namespace SAF.Form
                     {
                         Verificador = objCFDI.CFDI_Observaciones;
                         CNComun.VerificaTextoMensajeError(ref Verificador);
-                        //ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, 'ESTE CFDI YA EXISTE EN EL " + Verificador  + "');", true);
                         lblErrorCFDI.Visible = true;
                         lblErrorCFDI.Text = "ESTE CFDI YA EXISTE EN EL " + Verificador;
 
@@ -1901,6 +1953,7 @@ namespace SAF.Form
             }
 
             catch (Exception ex)
+
             {
                 Verificador = ex.Message;
                 lblErrorCFDI.Visible = true;
@@ -1927,7 +1980,7 @@ namespace SAF.Form
         {
             //var lstCtas1123 = new string[]{ "11122","12122","13122","11222" };
             //var lstCtas1123 = Array.FindAll(ConceptosPosgrado, s => s.Equals(Substring(6, 5)));
-            string[] lstCtas1123 = { "11122", "12122", "13122", "11222" };
+            string[] lstCtas1123 = { "11122", "12122", "13122", "11222", "11123", "12123", "13123", "11223" };
             //var ExisteCta1123=string.Empty;
             string CtaInvalida = "N";
             try
@@ -1948,7 +2001,7 @@ namespace SAF.Form
                 //& ddlCuentas_Contables.SelectedItem.Text.Substring(0, 4) == "1123" & (nivel_2 == "11122" || nivel_2 == "12122" || nivel_2 == "13122" ||   nivel_2 == "11222" || nivel_2 == "12222" || nivel_2 == "13222" || nivel_2 == "11322" || nivel_2 == "12322" || nivel_2 == "13322" || nivel_2 == "11422" || nivel_2 == "12422" || nivel_2 == "13422" || nivel_2 == "11622" || nivel_2 == "12622" || nivel_2 == "13622"))
 
                 if (mayor == "1123" & ddlTipo0.SelectedValue == "E" & TotCargo > 0)
-                    CtaInvalida = CNPoliza.ValidarTotalCta(DDLCentro_Contable.SelectedValue, nivel_2, ref Verificador);
+                    CtaInvalida = CNPoliza.ValidarCta1123(DDLCentro_Contable.SelectedValue, ddlCuentas_Contables.SelectedItem.Text, ref Verificador);
 
                 else
                     CtaInvalida = "N";
@@ -1959,6 +2012,7 @@ namespace SAF.Form
                     if (Session["PolizaDet"] == null)
                     {
                         ListPDet = new List<Poliza_Detalle>();
+
                         ListPDet.Add(ObjPolizaDet);
                     }
                     else
@@ -1973,7 +2027,7 @@ namespace SAF.Form
                     txtAbono.Text = string.Empty;
                 }
                 else
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, 'No son permitidos los cargos en las ctas 11122, 12122, 13122, 11222, 12222, 13222, 11322, 12322, 13322, 11422, 12422, 13422, 11622, 12622 y 13622');", true);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, '"+ Verificador + "');", true);
 
             }
 
@@ -1994,7 +2048,7 @@ namespace SAF.Form
             Verificador2 = string.Empty;
             List<Poliza_CFDI> lstPolizasCFDI = new List<Poliza_CFDI>();
             List<Comun> lstCatPartidas = new List<Comun>();
-
+            decimal SumTotalPartidas=0;
             Poliza objPolizas = new Poliza();
             double total = 0;
             double total_5131 = 0;
@@ -2010,7 +2064,8 @@ namespace SAF.Form
                     objPolizas.IdPoliza = Convert.ToInt32(grvPolizas.SelectedRow.Cells[0].Text);
                     CNPoliza.ValidarTotal(ref objPolizas, ref Verificador);
 
-                    //grvPolizas.SelectedRow.Cells[19].Text
+
+                    
                     total = Convert.ToDouble(hddnTotCheque.Value);
                     total_5131 = Convert.ToDouble(hddnTotCheque.Value);
                     total_5131 = total_5131 - 10;
@@ -2023,68 +2078,79 @@ namespace SAF.Form
                     if (Session["CatPartidas"] != null)
                         lstCatPartidas = (List<Comun>)Session["CatPartidas"];
 
-                    Verificador = string.Empty;
-                    foreach (var lstCatalogoPartidas in lstCatPartidas)
 
+                    foreach (GridViewRow row in grvPolizaCFDI.Rows)
                     {
-                        //string cve_partida = lstCatalogoPartidas.IdStr;
-                        //double SumTotalPartidas = lstPolizasCFDI.Sum(item => Convert.ToDouble(item.GrupoPartidas.Where(c => c.Partida == cve_partida).Sum(item2 => Convert.ToDouble(item2.Importe_Partida))));
-
-
-                        //if (SumTotalPartidas <  Convert.ToDouble(lstCatalogoPartidas.EtiquetaDos))
-                        //    Verificador = Verificador + "El total de la partida " + lstCatalogoPartidas.IdStr + "($" + SumTotalPartidas + ") es menor al total de la partida en  la cédula $" + lstCatalogoPartidas.EtiquetaDos + "</br>";
-                        //else if (SumTotalPartidas > Convert.ToDouble(lstCatalogoPartidas.EtiquetaDos))
-                        //    Verificador = Verificador + "El total de la partida " + lstCatalogoPartidas.IdStr + "($" + SumTotalPartidas + ") es mayor al total de la partida en  la cédula $" + lstCatalogoPartidas.EtiquetaDos + "</br>";
-
-                        string cve_partida = lstCatalogoPartidas.IdStr;
-                        decimal SumTotalPartidas = lstPolizasCFDI.Sum(item => Convert.ToDecimal(item.GrupoPartidas.Where(c => c.Partida == cve_partida).Sum(item2 => Convert.ToDecimal(item2.Importe_Partida))));
-
-
-                        if (SumTotalPartidas < Convert.ToDecimal(lstCatalogoPartidas.EtiquetaDos))
-                            Verificador = Verificador + "El total de la partida " + lstCatalogoPartidas.IdStr + "($" + SumTotalPartidas + ") es menor al total de la partida en  la cédula $" + lstCatalogoPartidas.EtiquetaDos + "</br>";
-                        else if (SumTotalPartidas > Convert.ToDecimal(lstCatalogoPartidas.EtiquetaDos))
-                            Verificador = Verificador + "El total de la partida " + lstCatalogoPartidas.IdStr + "($" + SumTotalPartidas + ") es mayor al total de la partida en  la cédula $" + lstCatalogoPartidas.EtiquetaDos + "</br>";
-
-
-                    }
-
-
-                    if (objPolizas.ValidaTotal == "S" && (grvPolizas.SelectedRow.Cells[4].Text == "Egreso" || grvPolizas.SelectedRow.Cells[4].Text == "Diario") && (lblTotInt < total_5131) && grvPolizas.SelectedRow.Cells[21].Text.ToUpper() == "FALSE")
-                        ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, 'El total de los CFDI´s es menor al total del cheque, favor de verificar.');", true);
-                    else if (objPolizas.ValidaTotal == "N" && (grvPolizas.SelectedRow.Cells[4].Text == "Egreso" || grvPolizas.SelectedRow.Cells[4].Text == "Diario") && (lblTotInt < total) && grvPolizas.SelectedRow.Cells[21].Text.ToUpper() == "FALSE")
-                        ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, 'El total de los CFDI´s es menor al total del cheque, favor de verificar.');", true);
-                    else
-                    {
-                        if (Verificador != string.Empty)//lblTotInt < lblTotPartInt)                        
-                            ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, '" + Verificador + "');", true);
-                        else
+                        DropDownList ddl = (DropDownList)row.FindControl("ddlPartidasPoliza");
+                        if (ddl.SelectedValue == "0")
                         {
-
-                            ObjPolizaCFDI.IdPoliza = Convert.ToInt32(grvPolizas.SelectedRow.Cells[0].Text);
-                            CNPolizaCFDI.PolizaCFDIPartidaEditar(ObjPolizaCFDI, lstPolizasCFDI, ref Verificador);
-
-                            if (Verificador == "0")
-                            {
-                                ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(1, 'Los datos han sido agregados correctamente.');", true);
-                                Copiar_a_Adjuntos(lstPolizasCFDI);
-                                SesionUsu.Editar = -1;
-                                MultiView1.ActiveViewIndex = 0;
-                                CargarGrid(0);
-                                filaCentroContable.Visible = true;
-                                filaFechasBusqueda.Visible = true;
-                                filaBusqueda.Visible = true;
-                                pnlPrincipal.Visible = true;
-                            }
-                            else
-                            {
-                                CNPolizaCFDI.EliminarCFDIEditar(Convert.ToInt32(grvPolizas.SelectedRow.Cells[0].Text), ref Verificador2);
-                                CNComun.VerificaTextoMensajeError(ref Verificador);
-                                ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, '" + Verificador + " " + Verificador2 + "');", true);
-
-                            }
+                            //Verificador = Verificador + "Se debe seleccionar una partida para el CFDI con folio " + row.Cells[2].Text + "</br>";
+                            ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, 'Se debe seleccionar al menos una partida para cada CFDI');", true);
+                            return;
                         }
                     }
 
+
+                    Verificador = string.Empty;
+
+                    if (lstCatPartidas.Count > 0)
+                    {
+                        foreach (var lstCatalogoPartidas in lstCatPartidas)
+
+                        {
+                            string cve_partida = lstCatalogoPartidas.IdStr;
+                            SumTotalPartidas = lstPolizasCFDI.Sum(item => Convert.ToDecimal(item.GrupoPartidas.Where(c => c.Partida == cve_partida).Sum(item2 => Convert.ToDecimal(item2.Importe_Partida))));
+
+
+                            if (SumTotalPartidas < Convert.ToDecimal(lstCatalogoPartidas.EtiquetaDos))
+                                Verificador = Verificador + "El total de la partida " + lstCatalogoPartidas.IdStr + "($" + SumTotalPartidas + ") es menor al total de la partida en  la cédula $" + lstCatalogoPartidas.EtiquetaDos + "</br>";
+                            else if (SumTotalPartidas > Convert.ToDecimal(lstCatalogoPartidas.EtiquetaDos))
+                                Verificador = Verificador + "El total de la partida " + lstCatalogoPartidas.IdStr + "($" + SumTotalPartidas + ") es mayor al total de la partida en  la cédula $" + lstCatalogoPartidas.EtiquetaDos + "</br>";
+
+
+                        }
+
+
+                        if (objPolizas.ValidaTotal == "S" && (grvPolizas.SelectedRow.Cells[4].Text == "Egreso" || grvPolizas.SelectedRow.Cells[4].Text == "Diario") && (lblTotInt < total_5131) && grvPolizas.SelectedRow.Cells[21].Text.ToUpper() == "FALSE")
+                            ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, 'El total de los CFDI´s es menor al total del cheque, favor de verificar.');", true);
+                        else if (objPolizas.ValidaTotal == "N" && (grvPolizas.SelectedRow.Cells[4].Text == "Egreso" || grvPolizas.SelectedRow.Cells[4].Text == "Diario") && (lblTotInt < total) && grvPolizas.SelectedRow.Cells[21].Text.ToUpper() == "FALSE")
+                            ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, 'El total de los CFDI´s es menor al total del cheque, favor de verificar.');", true);
+                        else
+                        {
+                            if (Verificador != string.Empty)//lblTotInt < lblTotPartInt)                        
+                                ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, '" + Verificador + "');", true);
+                            else
+                            {
+
+                                ObjPolizaCFDI.IdPoliza = Convert.ToInt32(grvPolizas.SelectedRow.Cells[0].Text);
+                                CNPolizaCFDI.PolizaCFDIPartidaEditar(ObjPolizaCFDI, lstPolizasCFDI, ref Verificador);
+
+                                if (Verificador == "0")
+                                {
+                                    ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(1, 'Los datos han sido agregados correctamente.');", true);
+                                    Copiar_a_Adjuntos(lstPolizasCFDI);
+                                    SesionUsu.Editar = -1;
+                                    MultiView1.ActiveViewIndex = 0;
+                                    CargarGrid(0);
+                                    filaCentroContable.Visible = true;
+                                    filaFechasBusqueda.Visible = true;
+                                    filaBusqueda.Visible = true;
+                                    pnlPrincipal.Visible = true;
+                                }
+                                else
+                                {
+                                    CNPolizaCFDI.EliminarCFDIEditar(Convert.ToInt32(grvPolizas.SelectedRow.Cells[0].Text), ref Verificador2);
+                                    CNComun.VerificaTextoMensajeError(ref Verificador);
+                                    ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, '" + Verificador + " " + Verificador2 + "');", true);
+
+                                }
+                            }
+                        }
+                    }
+                    else
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, 'Se deben asignar las partidas.');", true);
+
+                    //Verificador = "Se deben asignar las partidas.";
                 }
                 else
                 {
@@ -2212,13 +2278,7 @@ namespace SAF.Form
                     }
                     //lblTotAbonoPol.Text = "TOTAL ABONO:"+ grvPolizas.SelectedRow.Cells[9].Text;
                     Verificador = string.Empty;
-                    if (grvPolizas.SelectedRow.Cells[16].Text == "S")
-                        bttnAgregaFactura.Visible = true; //bttnAgregaFactura0.Visible = true; 
-                    else
-                    {
-                        lblNumPolizaCFDI.Text = "MES CERRADO, NO SE PUEDEN AGREGAR MÁS CFDI'S, # DE PÓLIZA: " + grvPolizas.SelectedRow.Cells[2].Text;
-                        bttnAgregaFactura.Visible = false; //bttnAgregaFactura0.Visible = false;
-                    }
+
 
 
                     ddlTipo_Gasto.SelectedIndex = 0;
@@ -2226,12 +2286,32 @@ namespace SAF.Form
                     ObjPolizaCFDI.IdPoliza = Convert.ToInt32(grvPolizas.SelectedRow.Cells[0].Text);
                     ObjPolizaCFDI.Tipo_Docto = grvPolizas.SelectedRow.Cells[20].Text;
                     CNPolizaCFDI.PolizaCFDIConsultaDatos(ObjPolizaCFDI, ref lstPolizasCFDI, ref Verificador);
-                    if (lstPolizasCFDI.Count > 0)
-                    {
+                    //if (lstPolizasCFDI.Count > 0)
+                    //{
                         Session["PolizasCFDI"] = lstPolizasCFDI;
                         CargarGridPolizaCFDI(lstPolizasCFDI);
-
+                        string MesCC = VerificaMes();
+                        MesCC = MesCC + SesionUsu.Usu_Ejercicio.Substring(2);
+                    if (MesCC == grvPolizas.SelectedRow.Cells[17].Text)
+                    {
+                        grvPolizaCFDI.Columns[15].Visible = true;
+                        bttnAgregaFactura.Visible = true;
+                        btnGuardarCFDI.Visible = true;
                     }
+                    else if (MesCC != grvPolizas.SelectedRow.Cells[17].Text || SesionUsu.Usu_TipoUsu == "4")
+                        {
+                            grvPolizaCFDI.Columns[15].Visible = false;
+                            bttnAgregaFactura.Visible = false;
+                            btnGuardarCFDI.Visible = false;
+                        }
+                        else
+                        {
+                            grvPolizaCFDI.Columns[15].Visible = true;
+                            bttnAgregaFactura.Visible = true;
+                            btnGuardarCFDI.Visible = true;
+                        }
+                    //}
+
 
 
                     MultiView1.ActiveViewIndex = 3;
@@ -2257,7 +2337,7 @@ namespace SAF.Form
                         CargarGridPolizaOficios(lstPolizaOficios);
                     }
 
-                    if (grvPolizas.SelectedRow.Cells[16].Text == "S")
+                    if (grvPolizas.SelectedRow.Cells[16].Text == "S") //Mes cerrado, Anterior S, modificado el 02 de mayo
                         bttnAgregarOficio.Visible = true; //bttnAgregaFactura.Visible = true;
                     else
                     {
@@ -2449,9 +2529,9 @@ namespace SAF.Form
 
 
                     //objPolizaOficio.NombreArchivoPDF = NombreArchivo;
-                    string Ruta = Path.Combine(Server.MapPath("~/OficiosTemp"), NombreArchivo);
+                    string Ruta = Path.Combine(Server.MapPath("~/OficiosTemp/"), SesionUsu.Usu_Ejercicio+"/"+NombreArchivo);
                     objPolizaOficio.NombreArchivoOficio = NombreArchivo;
-                    objPolizaOficio.Ruta_Oficio = "~/OficiosTemp/" + objPolizaOficio.NombreArchivoOficio;
+                    objPolizaOficio.Ruta_Oficio = "~/OficiosTemp/" + SesionUsu.Usu_Ejercicio + "/" + objPolizaOficio.NombreArchivoOficio;
 
                     FileOficio.SaveAs(Ruta);
 
@@ -2682,39 +2762,6 @@ namespace SAF.Form
             }
         }
 
-        protected void bttnCancelarCFDI_Click(object sender, EventArgs e)
-        {
-            Verificador = string.Empty;
-            lblErrorEliminarCFDIS.Text = string.Empty;
-            modalErrorCFDI.Show();
-            try
-            {
-                Poliza_CFDI ObjPolizaCFDI = new Poliza_CFDI();
-                ObjPolizaCFDI.IdPoliza = Convert.ToInt32(grvPolizas.SelectedRow.Cells[0].Text);
-                CNPolizaCFDI.EliminarCFDIS(ObjPolizaCFDI, ref Verificador);
-                if (Verificador == "0")
-                {
-                    SesionUsu.EditarCFDI = -1;
-                    SesionUsu.Editar = -1;
-                    MultiView1.ActiveViewIndex = 0;
-                    CargarGrid(0);
-                    filaCentroContable.Visible = true;
-                    filaFechasBusqueda.Visible = true;
-                    filaBusqueda.Visible = true;
-                    pnlPrincipal.Visible = true;
-                    modalErrorCFDI.Hide();
-                }
-                else
-                    lblErrorEliminarCFDIS.Text = Verificador;
-            }
-            catch (Exception ex)
-            {
-                Verificador = ex.Message;
-                CNComun.VerificaTextoMensajeError(ref Verificador);
-                lblErrorEliminarCFDIS.Text = Verificador;
-            }
-
-        }
 
 
 
@@ -3341,6 +3388,31 @@ namespace SAF.Form
                 Verificador = ex.Message;
                 CNComun.VerificaTextoMensajeError(ref Verificador);
                 ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, '" + Verificador + "');", true);
+            }
+        }
+
+        protected void linkBttnVerImpuestos_Click(object sender, EventArgs e)
+        {
+            LinkButton cbi = (LinkButton)(sender);
+            GridViewRow row = (GridViewRow)cbi.NamingContainer;
+            grvPolizaCFDI.SelectedIndex = row.RowIndex;
+            List<Poliza_CFDI> lstPolizasCFDI = new List<Poliza_CFDI>();
+            txtImpuestos.Text = string.Empty;
+            try
+            {
+                if (Session["PolizasCFDI"] != null)
+                    lstPolizasCFDI = (List<Poliza_CFDI>)Session["PolizasCFDI"];
+
+
+                txtImpuestos.Text = lstPolizasCFDI[row.RowIndex].Impuestos_Desc;
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "ShowPopupError", "$('#modalImpuestos').modal('show')", true);
+            }
+            catch (Exception ex)
+            {
+                Verificador = ex.Message;
+                CNComun.VerificaTextoMensajeError(ref Verificador);
+                lblErrorCFDI.Visible = true;
+                lblErrorCFDI.Text = Verificador;
             }
         }
     }

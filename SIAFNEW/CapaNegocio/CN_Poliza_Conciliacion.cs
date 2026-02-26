@@ -126,12 +126,12 @@ namespace CapaNegocio
         }
 
 
-        public void ConciliacionEditar(Poliza_Conciliacion ObjConciliacion, List<Poliza_Conciliacion> lstPolizaDet, ref string Verificador)
+        public void ConciliacionEditar(Poliza_Conciliacion ObjConciliacion, string usuario, List<Poliza_Conciliacion> lstPolizaDet, ref string Verificador)
         {
             try
             {
                 CD_Poliza_Conciliacion CDConciliacion = new CD_Poliza_Conciliacion();
-                CDConciliacion.ConciliacionEliminar(ObjConciliacion, ref Verificador);
+                CDConciliacion.ConciliacionEliminar(ObjConciliacion, usuario, "", ref Verificador);
                 if (Verificador == "0")
                 {
                     Verificador = string.Empty;
@@ -249,18 +249,20 @@ namespace CapaNegocio
             }
         }
 
-        public void ConciliacionEliminar(Poliza_Conciliacion ObjConciliacion, ref string Verificador)
+        public void ConciliacionEliminar(Poliza_Conciliacion ObjConciliacion, string usuario, string motivo, ref string Verificador)
         {
             try
             {
                 CD_Poliza_Conciliacion CDConciliacion = new CD_Poliza_Conciliacion();
-                CDConciliacion.ConciliacionEliminar(ObjConciliacion, ref Verificador);
+                CDConciliacion.ConciliacionEliminar(ObjConciliacion, usuario, motivo, ref Verificador);
             }
             catch (Exception ex)
             {
                 throw new Exception(ex.Message);
             }
         }
+
+
 
         public void PolizaAdjInsertar(Poliza_Conciliacion objConciliacion, List<Poliza_Conciliacion> lstAdjuntos, ref string Verificador)
         {

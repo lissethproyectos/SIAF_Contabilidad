@@ -36,6 +36,56 @@ namespace CapaDatos
             }
 
         }
+        public void GuardaError(Poliza_CFDI objPolizaCFDI, ref string Verificador)
+        {
+
+
+            CD_Datos CDDatos = new CD_Datos();
+            OracleCommand Cmd = null;
+            try
+            {
+                String[] Parametros = { "P_NOMBRE_ARCHIVO_XML", "P_NOMBRE_ARCHIVO_PDF"};
+                object[] Valores = {  objPolizaCFDI.Ruta_XML,  objPolizaCFDI.Ruta_PDF };
+                String[] ParametrosOut = { "p_Bandera" };
+                Cmd = CDDatos.GenerarOracleCommand("INS_ERROR", ref Verificador, Parametros, Valores, ParametrosOut);
+
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+            finally
+            {
+                CDDatos.LimpiarOracleCommand(ref Cmd);
+            }
+
+        }
+
+        public void PolizaCFDIPartidaTempEliminar(Poliza_CFDI objPolizaCFDI, ref string Verificador)
+        {
+
+
+            CD_Datos CDDatos = new CD_Datos();
+            OracleCommand Cmd = null;
+            try
+            {
+                String[] Parametros = { "P_ID_POLIZA" };
+                object[] Valores = { objPolizaCFDI.IdPoliza };
+                String[] ParametrosOut = { "p_Bandera" };
+                Cmd = CDDatos.GenerarOracleCommand("DEL_SAF_POLIZAS_CFDI_TEMP", ref Verificador, Parametros, Valores, ParametrosOut);
+
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+            finally
+            {
+                CDDatos.LimpiarOracleCommand(ref Cmd);
+            }
+
+        }
+
 
         public void PolizaCFDIInsertar(Poliza_CFDI objPolizaCFDI, List<Poliza_CFDI> lstPolizasCFDI, ref string Verificador)
         {
@@ -81,6 +131,50 @@ namespace CapaDatos
                 }
             }
         }
+        public void PolizaCFDIInsertarTemp(Poliza_CFDI objCFDI, ref string Verificador)
+        {
+
+                CD_Datos CDDatos = new CD_Datos();
+                OracleCommand Cmd = null;
+                try
+                {
+                    if (objCFDI.Tipo_Docto == "OFICIO")
+                    {
+                        String[] Parametros = { "P_ID_POLIZA", "P_OFICIO_NUMERO", "P_OFICIO_FECHA",
+                            "P_NOMBRE_ARCHIVO", "P_USUARIO", "P_PROVEEDOR", "P_RFC", "P_IMPORTE", "P_TIPO_DOCTO",
+                            "P_NOMBRE_EMPLEADO", "P_TIPO_EMPLEADO", "P_PLAZA_EMPLEADO", "P_TIPO_GASTO", "P_TIPO_BENEF", "P_CFDI_UUID" };
+                        object[] Valores = { objCFDI.IdPoliza, objCFDI.CFDI_Folio,  objCFDI.CFDI_Fecha,
+                            objCFDI.NombreArchivoPDF, objCFDI.Usuario_Captura, objCFDI.CFDI_Nombre,
+                            objCFDI.CFDI_RFC, objCFDI.CFDI_Total,"COMPLEMENTO_CFDI",
+                        "","","",objCFDI.Beneficiario_Tipo,objCFDI.Tipo_Gasto,objCFDI.CFDI_UUID};
+                        String[] ParametrosOut = { "p_Bandera" };
+                        Cmd = CDDatos.GenerarOracleCommand("INS_SAF_POLIZAS_OFICIOS2", ref Verificador, Parametros, Valores, ParametrosOut);
+                    }
+                    else
+                    {
+                        String[] Parametros = { "P_ID_POLIZA", "P_NOMBRE_ARCHIVO_XML", "P_NOMBRE_ARCHIVO_PDF", "P_BENEF_TIPO",
+                        "P_CFDI_FOLIO", "P_CFDI_FECHA", "P_CFDI_TOTAL", "P_CFDI_RFC","P_TIPO_GASTO","P_CFDI_UUID","P_CFDI_NOMBRE", "P_FECHA_CAPTURA", "P_USUARIO_CAPTURA",
+                        "P_CFDI_CONC_DESC", "P_REGIMEN_FISCAL", "P_STATUS", "P_OBSERVACIONES"};
+                        object[] Valores = { objCFDI.IdPoliza, objCFDI.NombreArchivoXML,  objCFDI.NombreArchivoPDF, objCFDI.Beneficiario_Tipo,
+                        objCFDI.CFDI_Folio, objCFDI.CFDI_Fecha,   objCFDI.CFDI_Total, objCFDI.CFDI_RFC, objCFDI.Tipo_Gasto,
+                        objCFDI.CFDI_UUID,objCFDI.CFDI_Nombre,
+                        objCFDI.Fecha_Captura,objCFDI.Usuario_Captura,
+                        objCFDI.CFDI_Concepto_Descripcion, objCFDI.RegimenFiscal, objCFDI.CFDI_Status, objCFDI.CFDI_Observaciones };
+                        String[] ParametrosOut = { "p_Bandera" };
+                        Cmd = CDDatos.GenerarOracleCommand("INS_SAF_POLIZAS_CFDI_TEMP", ref Verificador, Parametros, Valores, ParametrosOut);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception(ex.Message);
+                }
+                finally
+                {
+                    CDDatos.LimpiarOracleCommand(ref Cmd);
+                }
+            
+        }
+
         public void PolizaCFDIPartidaInsertar(Poliza_CFDI objPolizaCFDI, List<Poliza_CFDI> lstPolizasCFDI, ref string Verificador)
         {
 
@@ -116,13 +210,13 @@ namespace CapaDatos
                     {
                         String[] Parametros = { "P_ID_POLIZA", "P_NOMBRE_ARCHIVO_XML", "P_NOMBRE_ARCHIVO_PDF", "P_BENEF_TIPO",
                         "P_CFDI_FOLIO", "P_CFDI_FECHA", "P_CFDI_TOTAL", "P_CFDI_RFC","P_TIPO_GASTO","P_CFDI_UUID","P_CFDI_NOMBRE", "P_FECHA_CAPTURA", "P_USUARIO_CAPTURA",
-                        "P_CFDI_CONC_DESC", "P_REGIMEN_FISCAL"};
+                        "P_CFDI_CONC_DESC", "P_REGIMEN_FISCAL", "P_IMPUESTO_DET"};
                         object[] Valores = {    objPolizaCFDI.IdPoliza, lstPolizasCFDI[i].NombreArchivoXML,  lstPolizasCFDI[i].NombreArchivoPDF, lstPolizasCFDI[i].Beneficiario_Tipo,
                         lstPolizasCFDI[i].CFDI_Folio, lstPolizasCFDI[i].CFDI_Fecha,   lstPolizasCFDI[i].CFDI_Total, lstPolizasCFDI[i].CFDI_RFC, lstPolizasCFDI[i].Tipo_Gasto,lstPolizasCFDI[i].CFDI_UUID,lstPolizasCFDI[i].CFDI_Nombre,
                         lstPolizasCFDI[i].Fecha_Captura,lstPolizasCFDI[i].Usuario_Captura,
-                        lstPolizasCFDI[i].CFDI_Concepto_Descripcion, lstPolizasCFDI[i].RegimenFiscal};
+                        lstPolizasCFDI[i].CFDI_Concepto_Descripcion.Substring(1,1000), lstPolizasCFDI[i].RegimenFiscal, lstPolizasCFDI[i].Impuestos_Desc};
                         String[] ParametrosOut = { "P_ID_CFDI", "p_Bandera" };
-                        Cmd = CDDatos.GenerarOracleCommand("INS_SAF_POLIZAS_CFDI_PARTIDAS", ref Verificador, Parametros, Valores, ParametrosOut);
+                        Cmd = CDDatos.GenerarOracleCommand("PKG_CONTABILIDAD_01.INS_SAF_CFDI", ref Verificador, Parametros, Valores, ParametrosOut);
                         if (Verificador == "0")
                         {                            
                             objPolizaCFDI.Id_CFDI = Convert.ToInt32(Cmd.Parameters["P_ID_CFDI"].Value);
@@ -145,6 +239,106 @@ namespace CapaDatos
                 }
             }
         }
+
+        public void PolizaCFDIPartidaTempInsertar(Poliza_CFDI objPolizaCFDI, List<Poliza_CFDI> lstPolizasCFDI, ref string Verificador)
+        {
+
+            for (int i = 0; i < lstPolizasCFDI.Count; i++)
+            {
+                CD_Datos CDDatos = new CD_Datos();
+                OracleCommand Cmd = null;
+                try
+                {
+                    if (lstPolizasCFDI[i].Tipo_Docto == "OFICIO")
+                    {
+                        String[] Parametros = { "P_ID_POLIZA", "P_OFICIO_NUMERO", "P_OFICIO_FECHA",
+                            "P_NOMBRE_ARCHIVO", "P_USUARIO", "P_PROVEEDOR", "P_RFC", "P_IMPORTE", "P_TIPO_DOCTO",
+                            "P_NOMBRE_EMPLEADO", "P_TIPO_EMPLEADO", "P_PLAZA_EMPLEADO", "P_TIPO_GASTO", "P_TIPO_BENEF", "P_CFDI_UUID" };
+                        object[] Valores = { objPolizaCFDI.IdPoliza, lstPolizasCFDI[i].CFDI_Folio,  lstPolizasCFDI[i].CFDI_Fecha,
+                            lstPolizasCFDI[i].NombreArchivoPDF, lstPolizasCFDI[i].Usuario_Captura, lstPolizasCFDI[i].CFDI_Nombre,
+                            lstPolizasCFDI[i].CFDI_RFC, lstPolizasCFDI[i].CFDI_Total,"COMPLEMENTO_CFDI",
+                        "","","",lstPolizasCFDI[i].Beneficiario_Tipo,lstPolizasCFDI[i].Tipo_Gasto,lstPolizasCFDI[i].CFDI_UUID};
+                        String[] ParametrosOut = { "P_ID_OFICIO", "p_Bandera" };
+                        Cmd = CDDatos.GenerarOracleCommand("INS_SAF_POLIZAS_OFICIOS_PART", ref Verificador, Parametros, Valores, ParametrosOut);
+                        if (Verificador == "0")
+                        {
+                            objPolizaCFDI.Id_Oficio = Convert.ToInt32(Cmd.Parameters["P_ID_OFICIO"].Value);
+                            if (lstPolizasCFDI[i].GrupoPartidas.Count > 0)
+                            {
+                                Verificador = string.Empty;
+                                objPolizaCFDI.Id_CFDI = 0;
+                                PolizaPartidaTempInsertar(objPolizaCFDI, lstPolizasCFDI[i].GrupoPartidas, ref Verificador);
+                            }
+                        }
+                    }
+                    else
+                    {
+                        if (lstPolizasCFDI[i].CFDI_Status=="V") //   ||  lstPolizasCFDI[i].CFDI_Status == "fa fa-check-circle fa-2x text-info")
+                            lstPolizasCFDI[i].CFDI_Status_Style = "fa fa-check-circle fa-2x text-info";
+                        else
+                            lstPolizasCFDI[i].CFDI_Status_Style = "";
+
+                        String[] Parametros = { "P_ID_POLIZA", "P_NOMBRE_ARCHIVO_XML", "P_NOMBRE_ARCHIVO_PDF", "P_BENEF_TIPO",
+                        "P_CFDI_FOLIO", "P_CFDI_FECHA", "P_CFDI_TOTAL", "P_CFDI_RFC","P_TIPO_GASTO","P_CFDI_UUID","P_CFDI_NOMBRE", "P_FECHA_CAPTURA", "P_USUARIO_CAPTURA",
+                        "P_CFDI_CONC_DESC", "P_REGIMEN_FISCAL", "P_IMPUESTO_DET", "P_STATUS", "P_OBSERVACIONES"};
+                        object[] Valores = {    objPolizaCFDI.IdPoliza, lstPolizasCFDI[i].NombreArchivoXML,  lstPolizasCFDI[i].NombreArchivoPDF, lstPolizasCFDI[i].Beneficiario_Tipo,
+                        lstPolizasCFDI[i].CFDI_Folio, lstPolizasCFDI[i].CFDI_Fecha,   lstPolizasCFDI[i].CFDI_Total, lstPolizasCFDI[i].CFDI_RFC, lstPolizasCFDI[i].Tipo_Gasto,lstPolizasCFDI[i].CFDI_UUID,lstPolizasCFDI[i].CFDI_Nombre,
+                        lstPolizasCFDI[i].Fecha_Captura,lstPolizasCFDI[i].Usuario_Captura,
+                        lstPolizasCFDI[i].CFDI_Concepto_Descripcion, lstPolizasCFDI[i].RegimenFiscal, lstPolizasCFDI[i].Impuestos_Desc,                             
+                            lstPolizasCFDI[i].CFDI_Status, lstPolizasCFDI[i].CFDI_Observaciones };
+                        String[] ParametrosOut = { "P_ID_CFDI", "p_Bandera" };
+                        Cmd = CDDatos.GenerarOracleCommand("INS_SAF_POLIZAS_CFDI_TEMP", ref Verificador, Parametros, Valores, ParametrosOut);
+                        if (Verificador == "0")
+                        {
+                            objPolizaCFDI.Id_CFDI = Convert.ToInt32(Cmd.Parameters["P_ID_CFDI"].Value);
+                            if (lstPolizasCFDI[i].GrupoPartidas.Count > 0)
+                            {
+                                Verificador = string.Empty;
+                                PolizaPartidaTempInsertar(objPolizaCFDI, lstPolizasCFDI[i].GrupoPartidas, ref Verificador);
+                            }
+                        }
+
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception(ex.Message);
+                }
+                finally
+                {
+                    CDDatos.LimpiarOracleCommand(ref Cmd);
+                }
+            }
+        }
+
+        //public void PolizaCFDIPartidaInsertarTemp(Poliza_CFDI objPolizaCFDI, List<Poliza_Partida> lstPolizaPartidas, ref string Verificador)
+        //{
+
+        //    foreach (var listPartidas in lstPolizaPartidas)
+        //    {
+
+        //        //lstPolizasCfdi[row.RowIndex].GrupoPartidas.
+        //        CD_Datos CDDatos = new CD_Datos();
+        //        OracleCommand Cmd = null;
+        //        try
+        //        {
+        //            String[] Parametros = { "P_ID_POLIZA", "P_ID_CFDI", "P_PARTIDA", "P_TOTAL", "P_ID_OFICIO" };
+        //            object[] Valores = { objPolizaCFDI.IdPoliza, objPolizaCFDI.Id_CFDI, listPartidas.Partida, listPartidas.Importe_Partida, objPolizaCFDI.Id_Oficio };
+        //            String[] ParametrosOut = { "p_Bandera" };
+        //            Cmd = CDDatos.GenerarOracleCommand("INS_SAF_POLIZAS_PARTIDAS_TEMP", ref Verificador, Parametros, Valores, ParametrosOut);
+
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            throw new Exception(ex.Message);
+        //        }
+        //        finally
+        //        {
+        //            CDDatos.LimpiarOracleCommand(ref Cmd);
+        //        }
+        //    }
+        //}
+
         public void PolizaPartidaInsertar(Poliza_CFDI objPolizaCFDI, ICollection<Poliza_Partida> GrupoPartidas, ref string Verificador)
         {
             //List<Poliza_Partida> lstPartidas= List<Poliza_Partida>GrupoPartidas;
@@ -172,6 +366,34 @@ namespace CapaDatos
                 }
             }
         }
+        public void PolizaPartidaTempInsertar(Poliza_CFDI objPolizaCFDI, ICollection<Poliza_Partida> GrupoPartidas, ref string Verificador)
+        {
+            //List<Poliza_Partida> lstPartidas= List<Poliza_Partida>GrupoPartidas;
+            foreach (var listPartidas in GrupoPartidas)
+            {
+
+                //lstPolizasCfdi[row.RowIndex].GrupoPartidas.
+                CD_Datos CDDatos = new CD_Datos();
+                OracleCommand Cmd = null;
+                try
+                {
+                    String[] Parametros = { "P_ID_POLIZA", "P_ID_CFDI", "P_PARTIDA", "P_TOTAL", "P_ID_OFICIO" };
+                    object[] Valores = { objPolizaCFDI.IdPoliza, objPolizaCFDI.Id_CFDI, listPartidas.Partida, listPartidas.Importe_Partida, objPolizaCFDI.Id_Oficio };
+                    String[] ParametrosOut = { "p_Bandera" };
+                    Cmd = CDDatos.GenerarOracleCommand("INS_SAF_POLIZAS_PARTIDAS_TEMP", ref Verificador, Parametros, Valores, ParametrosOut);
+
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception(ex.Message);
+                }
+                finally
+                {
+                    CDDatos.LimpiarOracleCommand(ref Cmd);
+                }
+            }
+        }
+
 
         public void PolizaCFDIExtraInsertar(Poliza objPoliza, List<Poliza_CFDI> lstPolizasCFDI, ref string Verificador)
         {
@@ -214,6 +436,8 @@ namespace CapaDatos
             PolizaCFDIPartidaInsertar(objPolizaCFDI, lstPolizasCFDI, ref Verificador);
 
         }
+
+     
         public void PolizaCFDIEditarConceptos(Poliza_CFDI objPolizaCFDI, ref string Verificador)
         {
 
@@ -328,6 +552,48 @@ namespace CapaDatos
             }
         }
 
+        public void EliminarCFDITemp(int IdCFDI, ref string Verificador)
+        {
+            CD_Datos CDDatos = new CD_Datos();
+            OracleCommand Cmd = null;
+            try
+            {
+                String[] Parametros = { "P_ID_CFDI" };
+                object[] Valores = { IdCFDI };
+                String[] ParametrosOut = { "P_BANDERA" };
+                Cmd = CDDatos.GenerarOracleCommand("DEL_SAF_CFDI_TEMP", ref Verificador, Parametros, Valores, ParametrosOut);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+            finally
+            {
+                CDDatos.LimpiarOracleCommand(ref Cmd);
+            }
+        }
+
+        public void EditarStatusCFDI(Poliza_CFDI objPolizaCfdi, ref string Verificador)
+        {
+            CD_Datos CDDatos = new CD_Datos();
+            OracleCommand Cmd = null;
+            try
+            {
+                String[] Parametros = { "P_ID_CFDI", "P_MOVIMIENTO", "P_NOMBRE_ARCHIVO_PDF" };
+                object[] Valores = { objPolizaCfdi.Id_CFDI, objPolizaCfdi.Movimiento, objPolizaCfdi.NombreArchivoPDF };
+                String[] ParametrosOut = { "P_BANDERA" };
+                Cmd = CDDatos.GenerarOracleCommand("UPD_TEMP_CFDI", ref Verificador, Parametros, Valores, ParametrosOut);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+            finally
+            {
+                CDDatos.LimpiarOracleCommand(ref Cmd);
+            }
+        }
+
         public void EliminarCFDIS(Poliza_CFDI ObjPolizaCFDI, ref string Verificador)
         {
             CD_Datos CDDatos = new CD_Datos();
@@ -403,14 +669,14 @@ namespace CapaDatos
             }
         }
 
-        public void PolizaCFDIValidar(ref Poliza_CFDI objPolizaCFDI, ref string Verificador)
+        public void PolizaCFDIValidar(ref Poliza_CFDI objPolizaCFDI, string folio, ref string Verificador)
         {
             CD_Datos CDDatos = new CD_Datos();
             OracleCommand Cmd = null;
             try
             {
-                String[] Parametros = { "P_ID_POLIZA", "P_UUID" };
-                object[] Valores = { objPolizaCFDI.IdPoliza, objPolizaCFDI.CFDI_UUID };
+                String[] Parametros = { "P_ID_POLIZA", "P_UUID", "P_FOLIO" };
+                object[] Valores = { objPolizaCFDI.IdPoliza, objPolizaCFDI.CFDI_UUID, folio };
                 String[] ParametrosOut = { "P_NUM_CFDI", "P_DESCRIPCION", "P_BANDERA" };
                 Cmd = CDDatos.GenerarOracleCommand("OBT_CFDI", ref Verificador, Parametros, Valores, ParametrosOut);
                 if (Verificador == "0")
@@ -466,6 +732,8 @@ namespace CapaDatos
                     objPolizaCFDI.NombreArchivoPDF = Convert.ToString(dr.GetValue(7));
                     objPolizaCFDI.Ruta_XML = "~/AdjuntosTemp/" + Convert.ToString(dr.GetValue(6));
                     objPolizaCFDI.Ruta_PDF = "~/AdjuntosTemp/" + Convert.ToString(dr.GetValue(7));
+                    objPolizaCFDI.Subir_PDF = (Convert.ToString(dr.GetValue(7)) == "") ? true : false;
+                    objPolizaCFDI.Existe_PDF = (Convert.ToString(dr.GetValue(7)) == "") ? false : true;
                     objPolizaCFDI.CFDI_UUID = Convert.ToString(dr.GetValue(8));
                     objPolizaCFDI.CFDI_Nombre = Convert.ToString(dr.GetValue(9));
                     objPolizaCFDI.Fecha_Captura = Convert.ToString(dr.GetValue(10));
@@ -477,15 +745,87 @@ namespace CapaDatos
                     //this.PartidasDatos(objPolizaCFDI.IdPoliza, ref lstPartidasPoliza, ref Verificador);
 
                     this.PolizaPartidasDatos(objPolizaCFDI.Tipo_Docto, objPolizaCFDI.Id_CFDI, ref lstPartidasPoliza, ref Verificador);
+                    string valor1 = Convert.ToString(dr.GetValue(7));
                     objPolizaCFDI.GrupoPartidas=lstPartidasPoliza;
 
                     objPolizaCFDI.lstPartidas = list;
                     //objPolizaCFDI.listPolizaPartidas = lstPartidasPoliza;
                     //objPolizaCFDI.lstPolizaPartidas = lstPartidasPoliza;
                     objPolizaCFDI.CFDI_Concepto_Descripcion = Convert.ToString(dr.GetValue(22));
-                    
+                    objPolizaCFDI.Impuestos_Desc = Convert.ToString(dr.GetValue(24));
+                    objPolizaCFDI.CFDI_Status = Convert.ToString(dr.GetValue(25));
+                    objPolizaCFDI.CFDI_Status_Style = (Convert.ToString(dr.GetValue(25)) == "V") ? "fa fa-check-circle fa-2x text-info" : "fa fa-times-circle fa-2x text-danger";
+                    objPolizaCFDI.CFDI_Observaciones = Convert.ToString(dr.GetValue(26));
                     //objPolizaCFDI.objPartida.l = lstPartidasPoliza;
 
+
+                    lstPolizasCFDI.Add(objPolizaCFDI);
+                }
+                dr.Close();
+
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+            finally
+            {
+                CDDatos.LimpiarOracleCommand(ref cmm);
+            }
+        }
+        public void PolizaCFDIConsultaDatosTemp(Poliza_CFDI objPolizaCFDI, ref List<Poliza_CFDI> lstPolizasCFDI, ref string Verificador)
+        {
+            CD_Datos CDDatos = new CD_Datos();
+            CD_Comun CDComun = new CD_Comun();
+            OracleCommand cmm = null;
+
+
+            int IdPoliza = objPolizaCFDI.IdPoliza;
+            try
+            {
+
+                OracleDataReader dr = null;
+                String[] Parametros = { "P_ID_POLIZA" };
+                String[] Valores = { Convert.ToString(objPolizaCFDI.IdPoliza) };
+
+                if (objPolizaCFDI.Tipo_Docto == "CFDI")
+                    cmm = CDDatos.GenerarOracleCommandCursor("pkg_contabilidad.Obt_Grid_Polizas_CFDI_Temp", ref dr, Parametros, Valores);
+                else
+                    cmm = CDDatos.GenerarOracleCommandCursor("pkg_contabilidad.Obt_Grid_Cfdi_Oficios", ref dr, Parametros, Valores);
+
+                while (dr.Read())
+                {
+
+                    objPolizaCFDI = new Poliza_CFDI();
+                    List<Comun> list = new List<Comun>();
+                    List<Poliza_Partida> lstPartidasPoliza = new List<Poliza_Partida>();
+                    objPolizaCFDI.Beneficiario_Tipo = Convert.ToString(dr.GetValue(0));
+                    objPolizaCFDI.CFDI_Folio = Convert.ToString(dr.GetValue(1));
+                    objPolizaCFDI.CFDI_Fecha = Convert.ToString(dr.GetValue(2));
+                    objPolizaCFDI.CFDI_Total = Convert.ToDouble(dr.GetValue(3));
+                    objPolizaCFDI.CFDI_RFC = Convert.ToString(dr.GetValue(4));
+                    objPolizaCFDI.Tipo_Gasto = Convert.ToString(dr.GetValue(5));
+                    objPolizaCFDI.NombreArchivoXML = Convert.ToString(dr.GetValue(6));
+                    objPolizaCFDI.NombreArchivoPDF = Convert.ToString(dr.GetValue(7));
+                    objPolizaCFDI.Ruta_XML = "~/AdjuntosTemp/" + Convert.ToString(dr.GetValue(6));
+                    objPolizaCFDI.Ruta_PDF = "~/AdjuntosTemp/" + Convert.ToString(dr.GetValue(7));
+                    objPolizaCFDI.CFDI_UUID = Convert.ToString(dr.GetValue(8));
+                    objPolizaCFDI.CFDI_Nombre = Convert.ToString(dr.GetValue(9));
+                    objPolizaCFDI.Fecha_Captura = Convert.ToString(dr.GetValue(10));
+                    objPolizaCFDI.Usuario_Captura = Convert.ToString(dr.GetValue(11));
+                    objPolizaCFDI.Habilita = (Convert.ToString(dr.GetValue(12)) == "S") ? true : false;
+                    objPolizaCFDI.Id_CFDI = Convert.ToInt32(dr.GetValue(13));
+                    objPolizaCFDI.Tipo_Docto = Convert.ToString(dr.GetValue(23));
+                    this.PolizaPartidasDatos(objPolizaCFDI.Tipo_Docto, objPolizaCFDI.Id_CFDI, ref lstPartidasPoliza, ref Verificador);
+                    objPolizaCFDI.GrupoPartidas = lstPartidasPoliza;
+                    objPolizaCFDI.lstPartidas = list;
+                    objPolizaCFDI.CFDI_Concepto_Descripcion = Convert.ToString(dr.GetValue(22));
+                    objPolizaCFDI.Impuestos_Desc = Convert.ToString(dr.GetValue(24));
+                    objPolizaCFDI.CFDI_Status = Convert.ToString(dr.GetValue(25));
+                    objPolizaCFDI.CFDI_Observaciones = Convert.ToString(dr.GetValue(26));
+                    objPolizaCFDI.Existe_XML = (Convert.ToString(dr.GetValue(6))=="")?false:true;
+                    objPolizaCFDI.Existe_PDF = (Convert.ToString(dr.GetValue(7)) == "") ? false : true;
+                    objPolizaCFDI.Subir_PDF = (Convert.ToString(dr.GetValue(7)) == "") ? true : false;
 
                     lstPolizasCFDI.Add(objPolizaCFDI);
                 }
@@ -709,6 +1049,39 @@ namespace CapaDatos
                 CDDatos.LimpiarOracleCommand(ref cmm);
             }
         }
+        public void PolizaCFDIResp(ref List<Poliza_CFDI> lstPolizasCFDI)
+        {
+            CD_Datos CDDatos = new CD_Datos();
+            OracleCommand cmm = null;
+            try
+            {
+
+                OracleDataReader dr = null;
+              
+
+                cmm = CDDatos.GenerarOracleCommandCursor("pkg_contabilidad.Obt_Grid_CfdiResp", ref dr);
+                while (dr.Read())
+                {
+                    Poliza_CFDI objPolizaCFDI = new Poliza_CFDI();                   
+                    objPolizaCFDI.Centro_Contable = Convert.ToString(dr.GetValue(0));
+                    objPolizaCFDI.Numero_poliza = Convert.ToString(dr.GetValue(1));
+                    objPolizaCFDI.Ruta_XML = Convert.ToString(dr.GetValue(2));
+                    objPolizaCFDI.Ruta_PDF = Convert.ToString(dr.GetValue(3));
+                    objPolizaCFDI.Mes_anio = Convert.ToString(dr.GetValue(4));
+                    lstPolizasCFDI.Add(objPolizaCFDI);
+                }
+                dr.Close();
+
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+            finally
+            {
+                CDDatos.LimpiarOracleCommand(ref cmm);
+            }
+        }
         public void PolizasSinComprobar(Poliza objPoliza, ref List<Poliza> lstPolizas/*, string Buscar*/)
         {
             CD_Datos CDDatos = new CD_Datos();
@@ -868,7 +1241,7 @@ namespace CapaDatos
                     objPolizaOficio.Proveedor = Convert.ToString(dr.GetValue(8));
                     objPolizaOficio.RFC = Convert.ToString(dr.GetValue(9));
                     objPolizaOficio.NombreArchivoOficio = Convert.ToString(dr.GetValue(4));
-                    objPolizaOficio.Ruta_Oficio = "~/OficiosTemp/" + Convert.ToString(dr.GetValue(4));
+                    objPolizaOficio.Ruta_Oficio = "~/OficiosTemp/" + Convert.ToString(dr.GetValue(14)) + "/" + Convert.ToString(dr.GetValue(4));
                     objPolizaOficio.Tipo_Docto_Oficio = Convert.ToString(dr.GetValue(10));
                     objPolizaOficio.Nombre = Convert.ToString(dr.GetValue(11));
                     objPolizaOficio.Tipo_Personal = Convert.ToString(dr.GetValue(12));

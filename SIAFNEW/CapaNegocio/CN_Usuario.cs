@@ -28,6 +28,19 @@ namespace CapaNegocio
                 throw new Exception(ex.Message);
             }
         }
+        public void ObtenerUsuarioExterno(ref CapaEntidad.Usuario Usuario, ref string Verificador)
+        {
+            try
+            {
+                CapaDatos.CD_Usuario CD_Usuario = new CapaDatos.CD_Usuario();
+                CD_Usuario.ValidarUsuario(ref Usuario, ref Verificador);
+            }
+            catch (Exception ex)
+            {
+
+                throw new Exception(ex.Message);
+            }
+        }
 
         public void ValidarToken(ref CapaEntidad.Usuario Usuario, ref string Verificador)
         {

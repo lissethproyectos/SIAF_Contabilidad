@@ -1,6 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Comparativo.aspx.cs" Inherits="SAF.Contabilidad.Reportes.WebForm1" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
+
     <style>
         :after, :before {
             box-sizing: border-box;
@@ -144,7 +145,7 @@ Esto es opcional pero sirve para que todos los botones de exportacion se distrib
                                 <asp:UpdatePanel ID="UpdatePanel4" runat="server">
                                     <ContentTemplate>
                                         <asp:DropDownList ID="ddl_cuentas" runat="server"
-                                            OnSelectedIndexChanged="ddl_cuentas_SelectedIndexChanged" Width="100%">
+                                            OnSelectedIndexChanged="ddl_cuentas_SelectedIndexChanged" Width="100%" CssClass="form-control">
                                         </asp:DropDownList>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
@@ -152,7 +153,7 @@ Esto es opcional pero sirve para que todos los botones de exportacion se distrib
                         </div>
                         <div class="row">
                             <div class="col-md-2">
-                                <asp:Label ID="lbl_f_ini" runat="server" Text="Mes Inicial"></asp:Label>
+                                <asp:Label ID="lbl_f_ini" runat="server" Text="Mes Inicial" CssClass="form-control"></asp:Label>
                             </div>
                             <div class="col-md-10">
                                 <asp:DropDownList ID="txtmes_inicial" runat="server"

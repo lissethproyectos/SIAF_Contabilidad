@@ -1,0 +1,76 @@
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd" Version="4.0" Serie="CFDB" Folio="0581076439" Fecha="2024-10-03T14:52:50" Exportacion="01" Sello="pbPjFwcokIJW3/+TlP5ceKzRU1F+ajjDStnBrWXWtapEcqNFYywT64BmIbHVic/I5pVCR3h0446kkVx2NtMkTQhuvJJNxRrquFtjm7ZvMfwUIe5DHUjd16NpbXpLpN2uf6pv4keECAlJQhwsyuUUFDnmoO8yk21wo1zVJzBWAehK8jW/1UFlkz3hdOzQ5gcpPkh4Vpsa07bIk+Ncl+Rbae8T3m1gi9X/zcpSFIHt7wmVeVgwg8o9T0puBgg+Ynz9WdrkSnA3QyvpodzAmD1LqnmquZegTJnH9hdy9q4n7yXbeVJ5gKsBk4K2CiqpzY7PRM2SgEQ5AITXM5wTsIhlVw==" FormaPago="01" NoCertificado="00001000000707936979" Certificado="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" SubTotal="411.45" Descuento="0.00" Moneda="MXN" TipoCambio="1" Total="477.28" TipoDeComprobante="I" MetodoPago="PUE" LugarExpedicion="29050">
+<cfdi:CfdiRelacionados TipoRelacion="04">
+<cfdi:CfdiRelacionado UUID="9ECC2BCB-6CE6-4DA7-B094-2ED3D9F35669"/>
+</cfdi:CfdiRelacionados>
+<cfdi:Emisor Nombre="ESTAFETA MEXICANA" Rfc="EME880309SK5" RegimenFiscal="601"/>
+<cfdi:Receptor Rfc="UAC750417LE8" Nombre="UNIVERSIDAD AUTONOMA DE CHIAPAS" UsoCFDI="G03" DomicilioFiscalReceptor="29050" RegimenFiscalReceptor="603"/>
+<cfdi:Conceptos>
+<cfdi:Concepto ClaveProdServ="78102200" NoIdentificacion="6CB" Cantidad="1.000" ClaveUnidad="E48" Unidad="SERVICIO" Descripcion="CARGO ADICIONAL COMBUSTIBLE 1 DIA" ValorUnitario="30.2400" Importe="30.2400" Descuento="0.0000" ObjetoImp="02">
+<cfdi:Impuestos>
+<cfdi:Traslados>
+<cfdi:Traslado Base="30.2400" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="4.8384"/>
+</cfdi:Traslados>
+</cfdi:Impuestos>
+</cfdi:Concepto>
+<cfdi:Concepto ClaveProdServ="78102200" NoIdentificacion="6ENBIO" Cantidad="1.000" ClaveUnidad="E48" Unidad="SERVICIO" Descripcion="Compensaci n Huella de Carbono _ 1d a" ValorUnitario="2.1600" Importe="2.1600" Descuento="0.0000" ObjetoImp="02">
+<cfdi:Impuestos>
+<cfdi:Traslados>
+<cfdi:Traslado Base="2.1600" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="0.3456"/>
+</cfdi:Traslados>
+</cfdi:Impuestos>
+</cfdi:Concepto>
+<cfdi:Concepto ClaveProdServ="78102200" NoIdentificacion="BIF1" Cantidad="1.000" ClaveUnidad="H87" Unidad="PIEZA" Descripcion="ETIQUETA FRAGIL " ValorUnitario="51.7200" Importe="51.7200" Descuento="0.0000" ObjetoImp="02">
+<cfdi:Impuestos>
+<cfdi:Traslados>
+<cfdi:Traslado Base="51.7200" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="8.2752"/>
+</cfdi:Traslados>
+</cfdi:Impuestos>
+</cfdi:Concepto>
+<cfdi:Concepto ClaveProdServ="78102200" NoIdentificacion="3019999999581610404705" Cantidad="1.000" ClaveUnidad="E48" Unidad="SERVICIO" Descripcion="SERVICIOS POSTALES DE PAQUETEO Y COURRIER" ValorUnitario="327.3300" Importe="327.3300" Descuento="0.0000" ObjetoImp="02">
+<cfdi:Impuestos>
+<cfdi:Traslados>
+<cfdi:Traslado Base="327.3300" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="52.3728"/>
+</cfdi:Traslados>
+</cfdi:Impuestos>
+</cfdi:Concepto>
+</cfdi:Conceptos>
+<cfdi:Impuestos TotalImpuestosTrasladados="65.83">
+<cfdi:Traslados>
+<cfdi:Traslado Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Base="411.45" Importe="65.83"/>
+</cfdi:Traslados>
+</cfdi:Impuestos>
+<cfdi:Complemento><tfd:TimbreFiscalDigital xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/TimbreFiscalDigital http://www.sat.gob.mx/sitio_internet/cfd/TimbreFiscalDigital/TimbreFiscalDigitalv11.xsd" Version="1.1" UUID="f9a44eb5-757d-4949-9e37-c1bb2d9236da" FechaTimbrado="2024-10-03T14:52:50" RfcProvCertif="AUR100128NN3" SelloSAT="cU8zr240e8RGg4kKOxoXSlNa3/I4ejwxtdy7y97nEVVeVvbV4EVpt0RmMtnxOPev8oQFnowTZ0MnOM+5BeA71VfywED4Rvjdff9K0m61SOVtpZ/JeUGZn1Ro5D8a27tRQLja8njOTretA2Dlu7RzYqgJ53ETORoDV3y2JRo9wpPz/ryP9kAcNWvkgTgyTl+QZK8zKmR3Wi4aonBWFkDBy2fguxtTNvuUkOscFS5STuKHUsZWuR5BPW8O6X92eauIBPy0eIj1UB/8hllq00nBmCZHRASh7GhOrOvAyDsEedsqujWBGapV8vWl4Jb7xBvHxCKB+GyduqqBw85UOH5MJQ==" SelloCFD="pbPjFwcokIJW3/+TlP5ceKzRU1F+ajjDStnBrWXWtapEcqNFYywT64BmIbHVic/I5pVCR3h0446kkVx2NtMkTQhuvJJNxRrquFtjm7ZvMfwUIe5DHUjd16NpbXpLpN2uf6pv4keECAlJQhwsyuUUFDnmoO8yk21wo1zVJzBWAehK8jW/1UFlkz3hdOzQ5gcpPkh4Vpsa07bIk+Ncl+Rbae8T3m1gi9X/zcpSFIHt7wmVeVgwg8o9T0puBgg+Ynz9WdrkSnA3QyvpodzAmD1LqnmquZegTJnH9hdy9q4n7yXbeVJ5gKsBk4K2CiqpzY7PRM2SgEQ5AITXM5wTsIhlVw==" NoCertificadoSAT="00001000000505750848" /></cfdi:Complemento><cfdi:Addenda>
+<ext:ElementosExtra xmlns:ext="http://www.buzone.com.mx/XSD/Addenda/EMEBuzWS" xsi:schemaLocation="http://www.buzone.com.mx/XSD/Addenda/EMEBuzWS http://www.buzone.com.mx/XSD/Addenda/EMEBuzWS/EMEBuz.xsd">
+         <ext:Conector/>
+         <ext:CadenaOriginal/>
+         <ext:IdDoc/>
+         <ext:ImporteConLetra xmlns:xs="http://www.w3.org/2001/XMLSchema">CUATROCIENTOS SETENTA Y SIETE PESOS 28/100 M.N.</ext:ImporteConLetra>
+         <ext:Vendedor xmlns:xs="http://www.w3.org/2001/XMLSchema">00016145</ext:Vendedor>
+         <ext:NoSesion xmlns:xs="http://www.w3.org/2001/XMLSchema"/>
+         <ext:NombreExpedidoEn xmlns:xs="http://www.w3.org/2001/XMLSchema"/>
+         <ext:ExpTelefono xmlns:xs="http://www.w3.org/2001/XMLSchema">5242 9116</ext:ExpTelefono>
+         <ext:ImporteDescuento xmlns:xs="http://www.w3.org/2001/XMLSchema">0.00</ext:ImporteDescuento>
+         <ext:Tpartida xmlns:xs="http://www.w3.org/2001/XMLSchema">4 </ext:Tpartida>
+         <ext:Facserie xmlns:xs="http://www.w3.org/2001/XMLSchema">CFDB</ext:Facserie>
+         <ext:SubtotalTransferible xmlns:xs="http://www.w3.org/2001/XMLSchema"/>
+         <ext:SubtotalFacturable xmlns:xs="http://www.w3.org/2001/XMLSchema"/>
+         <ext:GranTotal xmlns:xs="http://www.w3.org/2001/XMLSchema"/>
+         <ext:ReferenciaPago xmlns:xs="http://www.w3.org/2001/XMLSchema"/>
+         <ext:FechaLimite xmlns:xs="http://www.w3.org/2001/XMLSchema"/>
+         <ext:Proyecto xmlns:xs="http://www.w3.org/2001/XMLSchema"/>
+         <ext:Periodo xmlns:xs="http://www.w3.org/2001/XMLSchema"/>
+         <ext:referenciaBancomer xmlns:xs="http://www.w3.org/2001/XMLSchema"/>
+         <ext:complemento xmlns:xs="http://www.w3.org/2001/XMLSchema"/>
+         <ext:DatosGenerales xmlns:xs="http://www.w3.org/2001/XMLSchema" numeroCliente="0046027073" vendedor1="00016145" vendedor2="00000000" folioSAP="0581076439" gdv="581" plaza="TGZ" diasCobro="INMEDIATO" diasRevision="" RIEmisor="" fechaOrdenCompra="00000000" numeroProveedor="" notaCredito="" idunico="" ticket="581115981" noSesion="" pdv="581" tipoMoneda="MXN" tipoCambio=""/>
+         <ext:DatosReceptor xmlns:xs="http://www.w3.org/2001/XMLSchema" conector1="" telefono="" campoReceptor1="" campoReceptor2="" referencias="" RIReceptor="" conector2="" conector3="" refBancaria1="5810764398" refBancaria2="" refBancaria3="" conector4="0046027073581" RFC_Cli=""/>
+         <ext:DatosTotales xmlns:xs="http://www.w3.org/2001/XMLSchema" subtotal="411.45" observGeneral1="Los servicios adicionales se facturan utilizando la misma zona que el servicio primario." observGeneral2="" observGeneral3="" observGeneral4="" observGeneral5="" observGeneral6="" observGeneral7="" observGeneral8="" VoBo="" descuento="0.00" total="477.28" Importe="" subt="411.45" IVA0="" TotTras="" CargoGravable0=".00" CargoGravable16=".00" TotalesImporteNacional="411.45" TotalesIVANacional="65.83" TotalesTotalNacional="477.28" TotalesImporteInternacional="411.45" TotalesIVAInternacional="65.83" TotalesIVARetenidoNacional=".00" TotalesTotalInternacional="477.28" TotalesSubtotalNetoNacional="411.45" TotalesSubtotalNetoInternacional=".00" TotalesSubtotalNetoNacionalRetenido="" TotalesDescuentoNacional="0.00" TotalesDescuentoInternacional="0.00" TotalesDescuentoNacionalRetenido="0.00"/>
+         <ext:Partidas xmlns:xs="http://www.w3.org/2001/XMLSchema">
+         <ext:ElementosExtraLineaPartida ConceptoDescripcion="CARGO ADICIONAL COMBUSTIBLE 1 DIA" ConceptoCantidad="1.000" ConceptoUnidad="SERVICIO" ConceptoValorUnitario="30.24" ConceptoImporte="30.2400" lServicio="6CB" lPorcDescuento="0.0000 " lObservParticular1="" lObservParticular2="" SubtotalNeto="30.24" NumeroPartida="0001" Descuento="0.0000 " Zona="4" TipoDocumento="1" ClaveMaterial="6CB" TotalPartida="35.0784 " ClaveProdServ="78102200" ClaveUnidadMedida="E48" ImporteIVATras="4.8384" ImporteIVARet="" ObjetoImp="02" RfcACuentaTerceros="" NombreACuentaTerceros="" RegimenFiscalACuentaTerceros="" DomicilioFiscalACuentaTerceros="" TasaIVA="16.00%"/>
+         <ext:ElementosExtraLineaPartida ConceptoDescripcion="Compensaci n Huella de Carbono _ 1d a" ConceptoCantidad="1.000" ConceptoUnidad="SERVICIO" ConceptoValorUnitario="2.16" ConceptoImporte="2.1600" lServicio="6ENBIO" lPorcDescuento="0.0000 " lObservParticular1="" lObservParticular2="" SubtotalNeto="2.16" NumeroPartida="0002" Descuento="0.0000 " Zona="4" TipoDocumento="1" ClaveMaterial="6ENBIO" TotalPartida="2.5056 " ClaveProdServ="78102200" ClaveUnidadMedida="E48" ImporteIVATras="0.3456 " ImporteIVARet="" ObjetoImp="02" RfcACuentaTerceros="" NombreACuentaTerceros="" RegimenFiscalACuentaTerceros="" DomicilioFiscalACuentaTerceros="" TasaIVA="16.00%"/>
+         <ext:ElementosExtraLineaPartida ConceptoDescripcion="ETIQUETA FRAGIL " ConceptoCantidad="1.000" ConceptoUnidad="PIEZA" ConceptoValorUnitario="51.72" ConceptoImporte="51.7200" lServicio="BIF1" lPorcDescuento="0.0000 " lObservParticular1="" lObservParticular2="" SubtotalNeto="51.72" NumeroPartida="0003" Descuento="0.0000 " Zona="4" TipoDocumento="1" ClaveMaterial="BIF1" TotalPartida="59.9952 " ClaveProdServ="78102200" ClaveUnidadMedida="H87" ImporteIVATras="8.2752" ImporteIVARet="" ObjetoImp="02" RfcACuentaTerceros="" NombreACuentaTerceros="" RegimenFiscalACuentaTerceros="" DomicilioFiscalACuentaTerceros="" TasaIVA="16.00%"/>
+         <ext:ElementosExtraLineaPartida ConceptoDescripcion="GARANTIA 1 DIA ESPORADICO" ConceptoCantidad="1.000" ConceptoUnidad="SERVICIO" ConceptoValorUnitario="327.33" ConceptoImporte="327.3300 " lServicio="61" lPorcDescuento="0.0000 " lObservParticular1="" lObservParticular2="" SubtotalNeto="327.33" NumeroPartida="0004" Descuento="0.0000 " Zona="4" TipoDocumento="1" ClaveMaterial="61" TotalPartida="379.7028 " ClaveProdServ="78102200" ClaveUnidadMedida="E48" ImporteIVATras="52.3728 " ImporteIVARet="" ObjetoImp="02" RfcACuentaTerceros="" NombreACuentaTerceros="" RegimenFiscalACuentaTerceros="" DomicilioFiscalACuentaTerceros="" TasaIVA="16.00%"/>
+       </ext:Partidas>
+         <ext:Addendas xmlns:xs="http://www.w3.org/2001/XMLSchema" Division="" VersionFemsa="" TipoDocumento="" Sociedad="" NumeroPedido="" NumeroEntrada="" NumeroRemision="" NumeroSocio="" IniPeriodoLiq="" FinPeriodoLiq="" Retension1Femsa="" Retension2Femsa="" Retension3Femsa="" Email="" CorreoContactoProveedor="" CorreoSolicitante="" TipoDocumentoFiscal="" TipoMonedaVWM="" UnidadMedidaVWM="" CodigoImpuestoVWM="" CodigoDestinoVWM="" DivisionVWM="" VersionVWM="" TipoDocumentoVWM="" AddendaCode="" OrdenCompra=""/>
+      </ext:ElementosExtra>
+  </cfdi:Addenda>
+</cfdi:Comprobante>

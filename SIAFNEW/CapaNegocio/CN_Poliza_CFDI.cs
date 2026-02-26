@@ -21,6 +21,19 @@ namespace CapaNegocio
                 throw new Exception(ex.Message);
             }
         }
+        public void PolizaCFDIPartidaTempInsertar(Poliza_CFDI objPolizaCFDI, List<Poliza_CFDI> lstPolizasCFDI, ref string Verificador)
+        {
+            try
+            {
+                CD_Poliza_CFDI CDPolizaCFDI = new CD_Poliza_CFDI();
+                CDPolizaCFDI.PolizaCFDIPartidaTempEliminar(objPolizaCFDI, ref Verificador);
+                CDPolizaCFDI.PolizaCFDIPartidaTempInsertar(objPolizaCFDI, lstPolizasCFDI, ref Verificador);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
         public void PolizaCFDIPartidaInsertar(Poliza_CFDI objPolizaCFDI, List<Poliza_CFDI> lstPolizasCFDI, ref string Verificador)
         {
             try
@@ -33,6 +46,33 @@ namespace CapaNegocio
                 throw new Exception(ex.Message);
             }
         }
+
+
+        public void PolizaCFDIPartidaInsertarTemp(Poliza_CFDI objPolizaCFDI, List<Poliza_CFDI> lstPolizasCFDI, ref string Verificador)
+        {
+            try
+            {
+                CD_Poliza_CFDI CDPolizaCFDI = new CD_Poliza_CFDI();
+                CDPolizaCFDI.PolizaCFDIPartidaTempInsertar(objPolizaCFDI, lstPolizasCFDI, ref Verificador);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+        //public void PolizaCFDIPartidaInsertarTemp(Poliza_CFDI objPolizaCFDI, List<Poliza_Partida> lstPartidas, ref string Verificador)
+        //{
+        //    try
+        //    {
+        //        CD_Poliza_CFDI CDPolizaCFDI = new CD_Poliza_CFDI();
+        //        CDPolizaCFDI.PolizaCFDIPartidaTempInsertar(objPolizaCFDI, lstPartidas, ref Verificador);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        throw new Exception(ex.Message);
+        //    }
+        //}
+
 
         public void PolizaCFDIExtraInsertar(Poliza objPoliza, List<Poliza_CFDI> lstPolizasCFDI, ref string Verificador)
         {
@@ -83,6 +123,19 @@ namespace CapaNegocio
                 throw new Exception(ex.Message);
             }
         }
+        public void PolizaCFDIPartidaAgregar(Poliza_CFDI objPolizaCFDI, List<Poliza_CFDI> lstPolizasCFDI, ref string Verificador)
+        {
+            try
+            {
+                CD_Poliza_CFDI CDPolizaCFDI = new CD_Poliza_CFDI();
+                CDPolizaCFDI.PolizaCFDIPartidaTempEliminar(objPolizaCFDI, ref Verificador);
+                CDPolizaCFDI.PolizaCFDIPartidaInsertar(objPolizaCFDI, lstPolizasCFDI, ref Verificador);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
         public void PolizaCFDIEditarConceptos(Poliza_CFDI objPolizaCFDI, ref string Verificador)
         {
             try
@@ -107,20 +160,18 @@ namespace CapaNegocio
                 throw new Exception(ex.Message);
             }
         }
-
-        public void PolizaCFDIValidar(ref Poliza_CFDI objPolizaCFDI, ref string Verificador)
+        public void PolizaCFDIValidar(ref Poliza_CFDI objPolizaCFDI, string folio, ref string Verificador)
         {
             try
             {
                 CD_Poliza_CFDI CDPolizaCFDI = new CD_Poliza_CFDI();
-                CDPolizaCFDI.PolizaCFDIValidar(ref objPolizaCFDI, ref Verificador);
+                CDPolizaCFDI.PolizaCFDIValidar(ref objPolizaCFDI, folio, ref Verificador);
             }
             catch (Exception ex)
             {
                 throw new Exception(ex.Message);
             }
         }
-
         public void PolizaCFDIExtraEditar(Poliza objPoliza, List<Poliza_CFDI> lstPolizasCFDI, ref string Verificador)
         {
             try
@@ -133,7 +184,6 @@ namespace CapaNegocio
                 throw new Exception(ex.Message);
             }
         }
-
         public void EliminarCFDIExtra(Poliza objPoliza, ref string Verificador)
         {
             try
@@ -146,7 +196,6 @@ namespace CapaNegocio
                 throw new Exception(ex.Message);
             }
         }
-
         public void EliminarCFDIEditar(int IdPoliza, ref string Verificador)
         {
             try
@@ -159,7 +208,18 @@ namespace CapaNegocio
                 throw new Exception(ex.Message);
             }
         }
-
+        public void EditarStatusCFDI(Poliza_CFDI objPolizaCfdi, ref string Verificador)
+        {
+            try
+            {
+                CD_Poliza_CFDI CDPolizaCFDI = new CD_Poliza_CFDI();
+                CDPolizaCFDI.EditarStatusCFDI(objPolizaCfdi, ref Verificador);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
         public void EliminarCFDI(int IdCFDI, ref string Verificador)
         {
             try
@@ -184,7 +244,6 @@ namespace CapaNegocio
                 throw new Exception(ex.Message);
             }
         }
-
         public void PolizaCFDIConsultaTotCheque(ref Poliza_CFDI objPolizaCFDI, ref string Verificador)
         {
             try
@@ -210,9 +269,19 @@ namespace CapaNegocio
             }
 
         }
+        public void GuardaError(Poliza_CFDI objPolizaCFDI, ref string Verificador)
+        {
+            try
+            {
+                CD_Poliza_CFDI CDPolizaCFDI = new CD_Poliza_CFDI();
+                CDPolizaCFDI.GuardaError(objPolizaCFDI, ref Verificador);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
 
-
-
+        }
         public void PolizaCFDIConsultaDatos(Poliza_CFDI objPolizaCFDI, ref List<Poliza_CFDI> lstPolizasCFDI, ref string Verificador)
         {
             try
@@ -225,8 +294,18 @@ namespace CapaNegocio
                 throw new Exception(ex.Message);
             }
         }
-
-
+        public void PolizaCFDIConsultaDatosTemp(Poliza_CFDI objPolizaCFDI, ref List<Poliza_CFDI> lstPolizasCFDI, ref string Verificador)
+        {
+            try
+            {
+                CD_Poliza_CFDI CDPolizaCFDI = new CD_Poliza_CFDI();
+                CDPolizaCFDI.PolizaCFDIConsultaDatosTemp(objPolizaCFDI, ref lstPolizasCFDI, ref Verificador);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
         public void PolizaCFDIConsultaConceptos(Poliza_CFDI objPolizaCFDI, ref List<Poliza_CFDI> lstPolizasCFDI)
         {
             try
@@ -239,8 +318,6 @@ namespace CapaNegocio
                 throw new Exception(ex.Message);
             }
         }
-
-
         public void PolizaCFDIExtrasConsultaDatos(Poliza_CFDI objPolizaCFDI, int idPoliza, string Partida, ref List<Poliza_CFDI> lstPolizasCFDI, ref string Verificador)
         {
             try
@@ -254,7 +331,6 @@ namespace CapaNegocio
             }
 
         }
-
         public void PolizaOficiosDatos(Poliza_Oficio objPolizaOficio, ref List<Poliza_Oficio> lstPolizaOficios, ref string Verificador)
         {
             try
@@ -268,7 +344,6 @@ namespace CapaNegocio
             }
 
         }
-
         public void PolizaPartidasDatos(Poliza_CFDI objPoliza, ref List<Poliza_CFDI> lstPartidas, ref string Verificador)
         {
             try
@@ -295,7 +370,19 @@ namespace CapaNegocio
             }
 
         }
+        public void PolizaCFDIResp(ref List<Poliza_CFDI> lstPolizasCFDI)
+        {
+            try
+            {
+                CD_Poliza_CFDI CDPolizaCFDI = new CD_Poliza_CFDI();
+                CDPolizaCFDI.PolizaCFDIResp(ref lstPolizasCFDI);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
 
+        }
         public void PolizasSinComprobar(Poliza objPoliza, ref List<Poliza> lstPolizas/*, string Buscar*/)
         {
             try
@@ -309,7 +396,6 @@ namespace CapaNegocio
             }
 
         }
-
         public void PolizasPorComprobar(Poliza objPoliza, ref List<Poliza> lstPolizas/*, string Buscar*/)
         {
             try

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd" Version="4.0" Serie="10VHT" Folio="3319737231024193728950" Fecha="2023-10-24T12:37:28" Exportacion="01" Sello="BBDDSS6KUV9w/0L2hEZPJLFrMyKBopBVMLgc0fP3d1v9484vumnN+Myr5bfsvc3OWs+3farQhml3frVY1oFDpe4NtwsS/ecVoGFJR5Mn5lCFCcqqswqLgOEipzgbsqZTAwnebgME5Diu/ZHgHxd3hw8q89fYND4UDcVkkxXdxCzoAAn5RMaekE3Ub6cMje9+HCw7Hid3KqwuldZHBcLiWQRm5HsQ0b62APbKqeTRDXMlnioi9HksmtCS4jzconnrIPufCE8xMyLTUp+VaFnGFe/NFpTbUL5UOe8F/W4jSk1L1CY0g8MVHrRokW0Qf9omFcGgnlAkCQgHi3NXpJSukA==" FormaPago="01" NoCertificado="00001000000506772672" Certificado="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" SubTotal="136.50" Moneda="MXN" Total="136.50" TipoDeComprobante="I" MetodoPago="PUE" LugarExpedicion="29020">
+<cfdi:Emisor Nombre="CADENA COMERCIAL OXXO" Rfc="CCO8605231N4" RegimenFiscal="623"/>
+<cfdi:Receptor Rfc="UAC750417LE8" Nombre="UNIVERSIDAD AUTONOMA DE CHIAPAS" UsoCFDI="G03" DomicilioFiscalReceptor="29050" RegimenFiscalReceptor="603"/>
+<cfdi:Conceptos>
+<cfdi:Concepto ClaveProdServ="50202301" NoIdentificacion="7501086802753" Cantidad="3.00" ClaveUnidad="EA" Unidad="EA" Descripcion="GARRAFON EPURA 20L" ValorUnitario="45.50" Importe="136.50" ObjetoImp="02">
+<cfdi:Impuestos>
+<cfdi:Traslados>
+<cfdi:Traslado Base="136.50" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0.00"/>
+</cfdi:Traslados>
+</cfdi:Impuestos>
+</cfdi:Concepto>
+</cfdi:Conceptos>
+<cfdi:Impuestos TotalImpuestosTrasladados="0.00">
+<cfdi:Traslados>
+<cfdi:Traslado Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Base="136.5" Importe="0.00"/>
+</cfdi:Traslados>
+</cfdi:Impuestos>
+<cfdi:Complemento><tfd:TimbreFiscalDigital xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/TimbreFiscalDigital http://www.sat.gob.mx/sitio_internet/cfd/TimbreFiscalDigital/TimbreFiscalDigitalv11.xsd" Version="1.1" UUID="997b0494-1199-4add-bdca-f3e5b5c58c88" FechaTimbrado="2023-10-24T13:37:29" RfcProvCertif="AUR100128NN3" SelloSAT="pVDMDGW6Qq+wMXUkpDxpgdNFAbRzGiRi3q1o69S+Azz6GmP6zXbmkCmYCe4sGJs+c/6v0MQR14SxS3BWMXdkAJqfnQ4xx1bGeH109UuzSWOdxYz2gzUvGKY1klX+gvKcgUcM4XoAgcVQ0yJE/2Lp6mv9sSc/kfkFYXJrJ98pADhvHPo3q7rPtIgFBLf/OASbafRVu6F2totwiabbPnt06Aj+PCGHDgPfbaglmzUgPA8N5AiFvvuEAWy2fUJ+EO2kSFTg2pQJxawMsdTo1aEQ0GPksxZZq1XxFmiROZOMFcMBspclEl2X9Nwx2bGTuvPXQ5aXHTy1JuYenYEVNeQYKg==" SelloCFD="BBDDSS6KUV9w/0L2hEZPJLFrMyKBopBVMLgc0fP3d1v9484vumnN+Myr5bfsvc3OWs+3farQhml3frVY1oFDpe4NtwsS/ecVoGFJR5Mn5lCFCcqqswqLgOEipzgbsqZTAwnebgME5Diu/ZHgHxd3hw8q89fYND4UDcVkkxXdxCzoAAn5RMaekE3Ub6cMje9+HCw7Hid3KqwuldZHBcLiWQRm5HsQ0b62APbKqeTRDXMlnioi9HksmtCS4jzconnrIPufCE8xMyLTUp+VaFnGFe/NFpTbUL5UOe8F/W4jSk1L1CY0g8MVHrRokW0Qf9omFcGgnlAkCQgHi3NXpJSukA==" NoCertificadoSAT="00001000000505750848" /></cfdi:Complemento>
+<cfdi:Addenda>
+<ns:Oxxo xmlns:ns="https://www.oxxo.com/ns/addenda/oxxo/1" version="1.1">
+<ns:generales tipoDocumento="Factura"/>
+<ns:clavesDescripcion c_MetodoPago="Pago en una sola exhibición" c_RegimenFiscal="Personas Morales con Fines no Lucrativos" c_TipoDeComprobante="Ingreso" c_UsoCFDI="Gastos en general" e_RegimenFiscal="Opcional para Grupos de Sociedades"/>
+<ns:receptor>
+<ns:domicilioFiscalR calle="BOULEVARD BELISARIO DOMINGUEZ KILOMETRO 1081 SIN NUMERO" ciudad="TUXTLA GUTIERREZ" codigoPostal="29050" colonia="TERAN" estado="CHIAPAS" municipio="TUXTLA GUTIERREZ" pais="MEX"/>
+</ns:receptor>
+<ns:datosTienda codigoPostal="29020" direccion="Boulevard Belisario Dominguez Jardines De Tuxtla (50YRI) TUXTLA GUTIERREZ, CHP" nombre="Unach Tgz"/>
+<ns:id>PORTAL75888010</ns:id>
+</ns:Oxxo>
+</cfdi:Addenda>
+</cfdi:Comprobante>

@@ -200,8 +200,8 @@ namespace CapaDatos
             try
             {
                 OracleDataReader dr = null;
-                string[] Parametros = { "p_usuario", "p_grupo" };
-                object[] Valores = { mnu.UsuarioNombre, mnu.Grupo };
+                string[] Parametros = { "p_usuario", "p_grupo", "p_id_padre" };
+                object[] Valores = { mnu.UsuarioNombre, mnu.Grupo, mnu.Id_Padre };
                 Cmd = CDDatos.GenerarOracleCommandCursor("Pkg_Contratos.Obt_Sistemas", ref dr, Parametros, Valores);
                 if (dr.HasRows)
                 {
@@ -213,9 +213,9 @@ namespace CapaDatos
                     //first Node of the Menu open
                     objXMLTW.WriteStartElement("siteMapNode");
                     //Title attribute set
-                    objXMLTW.WriteAttributeString("title", "INICIO");
-                    objXMLTW.WriteAttributeString("description", "INICIO");//Description attribute set
-                    objXMLTW.WriteAttributeString("url", "Default.aspx");//URL attribu
+                    //objXMLTW.WriteAttributeString("title", "INICIO");
+                    //objXMLTW.WriteAttributeString("description", "INICIO");//Description attribute set
+                    //objXMLTW.WriteAttributeString("url", "Default.aspx");//URL attribu
 
                     while (dr.Read())
                     {
@@ -253,11 +253,11 @@ namespace CapaDatos
                     objXMLTW.WriteAttributeString("url", "https://sysweb.unach.mx/saf/Manual_Usuario.pdf");
                     objXMLTW.WriteEndElement();
 
-                    objXMLTW.WriteStartElement("siteMapNode");
-                    objXMLTW.WriteAttributeString("title", "SALIR");
-                    objXMLTW.WriteAttributeString("description", "SALIR");
-                    objXMLTW.WriteAttributeString("url", "Acceso.aspx");
-                    objXMLTW.WriteEndElement();
+                    //objXMLTW.WriteStartElement("siteMapNode");
+                    //objXMLTW.WriteAttributeString("title", "SALIR");
+                    //objXMLTW.WriteAttributeString("description", "SALIR");
+                    //objXMLTW.WriteAttributeString("url", "Acceso.aspx");
+                    //objXMLTW.WriteEndElement();
 
                     objXMLTW.WriteEndElement();
                     objXMLTW.WriteEndDocument();

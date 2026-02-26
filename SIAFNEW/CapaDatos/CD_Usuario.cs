@@ -20,7 +20,7 @@ namespace CapaDatos
             {
                 OracleDataReader dr = null;
                 string[] Parametros = { "p_usuario", "p_password", "p_sistema" };
-                string[] Valores = { Usuario.CUsuario, Usuario.Password,"15830"};
+                string[] Valores = { Usuario.Correo_UNACH, Usuario.Password,"15830"};
 
                 CD_Datos CDDatos = new CD_Datos();
                 OracleCommand Cmm = CDDatos.GenerarOracleCommandCursor("PKG_CONTRATOS.Verifica_Usuario", ref dr, Parametros, Valores);
@@ -66,15 +66,16 @@ namespace CapaDatos
             {
                 string[] ParametrosIn = { "P_CORREO", "P_ID_SISTEMA" };
                 object[] Valores = { ObjUsuario.Correo_UNACH, 15830 };
-                string[] ParametrosOut = { "P_USUARIO", "P_TIPO_USU", "P_BANDERA" };
+                string[] ParametrosOut = { "P_USUARIO", "P_TIPO_USU", "P_NOMBRE_COMPLETO", "P_RUTA_FOTO", "P_BANDERA" };
 
                 Cmd = CDDatos.GenerarOracleCommand("VAL_USUARIO_SISTEMA2", ref Verificador, ParametrosIn, Valores, ParametrosOut);
                 if (Verificador == "0")
                 {
                     ObjUsuario = new Usuario();
                     ObjUsuario.TipoUsu = Convert.ToString(Cmd.Parameters["P_TIPO_USU"].Value);
-
+                    ObjUsuario.Nombre = Convert.ToString(Cmd.Parameters["P_NOMBRE_COMPLETO"].Value);
                     ObjUsuario.CUsuario = Convert.ToString(Cmd.Parameters["P_USUARIO"].Value);
+                    ObjUsuario.Link_Foto = Convert.ToString(Cmd.Parameters["P_RUTA_FOTO"].Value);
 
                 }
             }

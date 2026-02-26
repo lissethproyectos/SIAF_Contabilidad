@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="SAF.Default" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site1.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="SAF.Default" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
 </asp:Content>
@@ -20,12 +20,9 @@
             <div class="col-md-3 text-center">
                 <asp:UpdatePanel ID="UpdatePanel1" runat="server">
                     <ContentTemplate>
-                        <asp:TreeView ID="trvMenu" runat="server" ImageSet="XPFileExplorer" NodeIndent="15">
-                            <HoverNodeStyle Font-Underline="True" ForeColor="#6666AA" />
-                            <NodeStyle Font-Names="Tahoma" Font-Size="8pt" ForeColor="Black" HorizontalPadding="2px" NodeSpacing="0px" VerticalPadding="2px" />
-                            <ParentNodeStyle Font-Bold="True" Font-Size="14px" ImageUrl="https://sysweb.unach.mx/resources/imagenes/SubMnuSAF3.png" />
+                        <asp:TreeView ID="trvMenu" runat="server" CssClass="list">
+                            <ParentNodeStyle Font-Bold="True" ForeColor="#666666" />
                             <RootNodeStyle Font-Bold="True" Font-Size="16px" ImageUrl="https://sysweb.unach.mx/resources/imagenes//MenuSAF.png" />
-                            <SelectedNodeStyle BackColor="#B5B5B5" Font-Underline="False" HorizontalPadding="0px" VerticalPadding="0px" />
                         </asp:TreeView>
                         
                     </ContentTemplate>

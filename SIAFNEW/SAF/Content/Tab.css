@@ -1,0 +1,277 @@
+﻿.ajax__tab_xp
+.tabsize {
+    font-size: 13px;
+    padding: 0px 15px;
+}
+
+.ajax__tab_outer {
+    background: none !important;
+    padding-right: 2px !important;
+}
+
+.ajax__tab_inner {
+    background: none !important;
+    padding-left: 0px !important;
+}
+
+.ajax__tab_xp .ajax__tab_header {
+    /*height: 41px;*/
+}
+
+.ajax__tab_default .ajax__tab_tab {
+    display: inline-block;
+    display: -moz-inline-box;
+    overflow: hidden;
+    text-align: center;
+    background-color: #e1dede;
+    padding: 20px 30px;
+    border-style: solid;
+    border-width: thin;
+    border-color: #999999;
+}
+/*.ajax__tab_xp .ajax__tab_tab {
+    border-left: 1px solid #999999;
+    border-right: 1px solid #999999;
+    border-top: 1px solid #999999;
+    -webkit-border-radius: 3px 3px 0px 0px;
+    -moz-border-radius: 3px 3px 0px 0px;
+    border-radius: 3px 3px 0px 0px;
+    font-family: Calibri;
+    height: 40px !important;
+    padding: 10px 15px 10px 15px;
+    color: #fff;
+    border-bottom-style: none;
+    border-bottom-color: inherit;
+    border-bottom-width: 0px;
+    background: #484848 !important;*/ /* Old browsers */
+/*background: -moz-linear-gradient(top, #484848 2%, #424242 100%) !important;*/ /* FF3.6+ */
+/*background: -webkit-gradient(linear, left top, left bottom, color-stop(2%,#484848), color-stop(100%,#424242 )) !important;*/ /* Chrome,Safari4+ */
+/*background: -webkit-linear-gradient(top, #484848 2%,#424242 100%) !important;*/ /* Chrome10+,Safari5.1+ */
+/*background: -o-linear-gradient(top, #484848 2%,#424242 100%) !important;*/ /* Opera 11.10+ */
+/*background: -ms-linear-gradient(top, #484848 2%,#424242 100%) !important;*/ /* IE10+ */
+/*background: linear-gradient(to bottom, #484848 2%,#424242 100%) !important;*/ /* W3C */
+/*}*/
+
+.ajax__tab_xp .ajax__tab_tab {
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+    border-top: 1px solid #ccc;
+    -webkit-border-radius: 3px 3px 0px 0px;
+    -moz-border-radius: 3px 3px 0px 0px;
+    border-radius: 3px 3px 0px 0px;
+    font-family: Calibri;
+    height: 40px !important;
+    padding: 10px 15px 10px 15px;
+    color: #535353;
+    border-bottom-style: none;
+    border-bottom-color: inherit;
+    border-bottom-width: 0px;
+    /* background: #484848 !important;
+    background: -moz-linear-gradient(top, #484848 2%, #fff 100%) !important;
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(2%,#484848), color-stop(100%,#cdcdcd )) !important;
+    background: -webkit-linear-gradient(top, #484848 2%,#fff 100%) !important;
+    background: -o-linear-gradient(top, #484848 2%,#fff 100%) !important;
+    background: -ms-linear-gradient(top, #484848 2%,#fff 100%) !important;*/
+    background: linear-gradient(to bottom, #d5d5d5 2%,#fff 100%) !important;
+    font-size: 14px;
+}
+
+.ajax__tab_xp .ajax__tab_body {
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    border-top-width: 1px;
+    border-top-style: solid;
+    border-top-color: rgb(221, 221, 221);
+    border-top: 0;
+    font-family: Calibri;
+    font-size: 10pt;
+    padding: 8px;
+}
+
+
+.ajax__tab_xp .ajax__tab_active .ajax__tab_tab {
+    background: #fff !important;
+    color: #484848 !important; /* SVG fallback(Opera 11.10-, IE9) */
+    background: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZGllbnQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2JhKDI1NSwyNTUsMjU1LDEpOyIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYmEoMjQxLDI0MSwyNDEsMSk7IiAvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IGZpbGw9InVybCgjZ3JhZGllbnQpIiBoZWlnaHQ9IjEwMCUiIHdpZHRoPSIxMDAlIiAvPjwvc3ZnPg==);
+    /* Opera 11.10+ */
+    background: -o-linear-gradient(top, rgba(255,255,255,1), rgba(250, 230, 188, 1));
+    /* Firefox 3.6+ */
+    background: -moz-linear-gradient(top, rgba(255,255,255,1), rgba(250, 230, 188, 1));
+    /* Chrome 7+ & Safari 5.03+ */
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0, rgba(255,255,255,1)), color-stop(1, rgba(250, 230, 188, 1)));
+    /* IE5.5 - IE7 */
+    filter: progid:DXImageTransform.Microsoft.Gradient(GradientType=0,StartColorStr=#FFFFFFFF,EndColorStr=#FFF1F1F1);
+    /* IE8 */
+    -ms-filter: "progid:DXImageTransform.Microsoft.Gradient(GradientType=0,StartColorStr=#FFFFFFFF,EndColorStr=#FFF1F1F1)"
+}
+.ajax__tab_disabled {
+    background-color: #f1f1f1;
+}
+
+.ajax__tab_disabled a {
+    color: #999999;
+}
+
+.ajax__tab_active {
+    font-weight:bold;
+}
+
+
+    .ajax__tab_active a {
+        color: #3a3f48;
+    }
+
+#loginllink {
+    float: right;
+    padding-right: 30px;
+}
+
+#loginlink a {
+    position: relative;
+    top: 5px;
+}
+
+.ajax__tab_xp .ajax__tab_body {
+    font-family: Calibri;
+    font-size: 10pt;
+    border: 1px solid #999999;
+    border-top: 0;
+    padding: 8px;
+}
+
+.ajax__tab_panel {
+    background-color: #e1dede;
+    color: #000000;
+}
+
+.txt {
+    font-size: 13px;
+    font-family: arial;
+    color: #555;
+}
+
+.input:Hover {
+    border-right: #3300ff 1px solid;
+    border-top: #3300ff 1px solid;
+    font-size: 13px;
+    background-color: #FDF3DE;
+    border-left: #3300ff 1px solid;
+    border-bottom: #3300ff 1px solid;
+    font-family: arial;
+    height: 15px;
+    width: 170px;
+}
+
+.input {
+    border: 1px solid #999;
+    font-size: 13px;
+    color: #555;
+    font-family: arial;
+    height: 15px;
+    width: 170px;
+    margin-bottom: 0px;
+}
+
+section {
+    float: left;
+    width: 100%;
+    /*background: #43cea2;*/ /* fallback for old browsers */
+    /*background: -webkit-linear-gradient(to left, #185a9d, #43cea2);*/ /* Chrome 10-25, Safari 5.1-6 */
+    /*background: linear-gradient(to left, #185a9d, #43cea2);*/ /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    /*padding: 30px 0;*/
+}
+
+
+
+
+.card-block {
+    -moz-box-flex: 1;
+    flex: 1 1 auto;
+    padding: 20px;
+    color: #232323;
+    box-shadow: inset 0px 4px 5px rgba(0,0,0,0.1);
+    border-top: 1px soild #000;
+    border-radius: 0;
+}
+
+.ajax__tab_xp .ajax__tab_header .ajax__tab_active .ajax__tab_tab {
+    background-image: url('WebResource.axd?d=3DhArd6V60ThyGjVGdeQ20pv1h2D3V6ERMHVjNZva3y8ymFf7D9K7C5QYlDnWoG6W0M7WWbY87gRHMJ9WibXnYIYwCiPiTX1cz-rTWTL95yuFFmjfms0cTElrvT65r262LANpV5cHFXq2t84g3031aLP-EDTm2V7qsICAylkEJU1&t=637255838400000000');
+    width: 200px;
+}
+
+.ajax__tab_xp .ajax__tab_header .ajax__tab_tab {
+    background-image: url('WebResource.axd?d=xBxsgQEVMecFPVC4iomcIMQ4_61HVCxMPfkpmK26gYKJ7lEGV0S68TYSGCGx3UxbT1hEFneWq79xrlIG1C8gXRQSqrEjpo0DDMmVET-nDGbXChXz8w5I3Pbdyw4R8zwzcyxNhxjpn-cPmq5P_bBZLUxE8LsFlFfjZW1XEIOqvI81&t=637255838400000000');
+    width: 200px;
+}
+
+.ajax__tab_body {
+    background-color: #e1dede;
+    border: 1px solid #999999;
+    border-top-width: 1px;
+    border-top-style: solid;
+    border-top-color: rgb(153, 153, 153);
+    /* border-top: 0; */
+    font-family: Calibri;
+    font-size: 12pt;
+    padding: 10px;
+}
+
+
+.project-tab {
+    padding: 10%;
+    margin-top: -8%;
+}
+
+    .project-tab #tabs {
+        background: #007b5e;
+        color: #eee;
+    }
+
+        .project-tab #tabs h6.section-title {
+            color: #eee;
+        }
+
+        .project-tab #tabs .nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link.active {
+            color: #0062cc;
+            background-color: transparent;
+            border-color: transparent transparent #f3f3f3;
+            border-bottom: 3px solid !important;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+    .project-tab .nav-link {
+        border: 1px solid transparent;
+        border-top-left-radius: .25rem;
+        border-top-right-radius: .25rem;
+        color: #0062cc;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+        .project-tab .nav-link:hover {
+            border: none;
+        }
+
+    .project-tab thead {
+        background: #f3f3f3;
+        color: #333;
+    }
+
+    .project-tab a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 600;
+    }
+
+.ajax__tab_xp .ajax__tab_body {
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    border-top-width: 1px;
+    border-top-style: solid;
+    border-top-color: rgb(204, 204, 204);
+    border-top: 0;
+    font-family: verdana,tahoma,helvetica;
+    font-size: 10pt;
+    padding: 8px;
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd" Version="4.0" Moneda="MXN" NoCertificado="00001000000515960546" Folio="117463" LugarExpedicion="77500" Exportacion="01" Certificado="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" MetodoPago="PUE" FormaPago="28" SubTotal="193.97" Total="225.00" TipoDeComprobante="I" Sello="NxLMc7IgvW/Ep3DnQ7zzl7ksv7oZ5AqjbseVOaWYkgzCgTH/PlyKyyK3EyLELkQtQt2cePB9oJZ4P7eL/jW4dRhkay0VppiBNgdXSaFRfWuQQjQBYbRo0Y9w9F+knOhfFvkOW6YYkur5AtBVUupDjVu3HHMstvzaHrmfQs5Nd/+V2v49cBxhBiKUyPTyVGpX7f90d5voImbsCxixwBEl1sSq7rjPqPMc0d68N0oVUmT5QdlwRk03rfsisjUGqLCSjCyNuGoUmN4Ou6vcSRVkK5/srp7TVjpWJwdvIMS8G0lIRAeG6G0b391ZB32kDDNpLVTK4IZmcxtqtZC2NeNM3Q==" Fecha="2024-06-18T08:46:52">
+	<cfdi:Emisor Rfc="IHC141021HH4" Nombre="INMOBILIARIA HOTELERA CANCUN URBAN" RegimenFiscal="601"/>
+	<cfdi:Receptor Rfc="UAC750417LE8" Nombre="UNIVERSIDAD AUTONOMA DE CHIAPAS" UsoCFDI="G03" DomicilioFiscalReceptor="29050" RegimenFiscalReceptor="603"/>
+	<cfdi:Conceptos>
+		<cfdi:Concepto ClaveProdServ="90101500" NoIdentificacion="CODIGO" Cantidad="1.000000" ClaveUnidad="E48" Unidad="PIE" Descripcion="CONSUMO" ValorUnitario="193.97" Importe="193.97" ObjetoImp="02">
+			<cfdi:Impuestos>
+				<cfdi:Traslados>
+					<cfdi:Traslado Base="193.97" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="31.03"/>
+				</cfdi:Traslados>
+			</cfdi:Impuestos>
+		</cfdi:Concepto>
+	</cfdi:Conceptos>
+	<cfdi:Impuestos TotalImpuestosTrasladados="31.03">
+		<cfdi:Traslados>
+			<cfdi:Traslado Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="31.03" Base="193.97"/>
+		</cfdi:Traslados>
+	</cfdi:Impuestos>
+	<cfdi:Complemento>
+		<tfd:TimbreFiscalDigital xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital" xsi:schemaLocation="http://www.sat.gob.mx/TimbreFiscalDigital http://www.sat.gob.mx/sitio_internet/cfd/TimbreFiscalDigital/TimbreFiscalDigitalv11.xsd" Version="1.1" UUID="38831554-9EB1-45E4-A10C-BBFD701242E7-1" FechaTimbrado="2024-06-18T08:46:07" RfcProvCertif="INT020124V62" SelloCFD="NxLMc7IgvW/Ep3DnQ7zzl7ksv7oZ5AqjbseVOaWYkgzCgTH/PlyKyyK3EyLELkQtQt2cePB9oJZ4P7eL/jW4dRhkay0VppiBNgdXSaFRfWuQQjQBYbRo0Y9w9F+knOhfFvkOW6YYkur5AtBVUupDjVu3HHMstvzaHrmfQs5Nd/+V2v49cBxhBiKUyPTyVGpX7f90d5voImbsCxixwBEl1sSq7rjPqPMc0d68N0oVUmT5QdlwRk03rfsisjUGqLCSjCyNuGoUmN4Ou6vcSRVkK5/srp7TVjpWJwdvIMS8G0lIRAeG6G0b391ZB32kDDNpLVTK4IZmcxtqtZC2NeNM3Q==" SelloSAT="y/VwxVUu6FhLEIj8LlS707vWwwtSs/KsfcdqTYAo3iZ2rnouZDlU9s4QW2nc423ZprohI066yBLUCiDNvOPlLCu/BHnz3X/4yFscla6xxNYo9M4QfRyPnajlASeF+Lz9n+XL53rrMfdalqSZVbEdgEEk43rrIyWXeFV1I3A0kk75864J1EVTnwSjrTx3SJtqtk+DynO51KAqLou+8FE7ksyskvNA3jIzjY6+PzflXXIjYO/35wUPUwAIyKxDx3YScqYDdJ8AhuBFs3lEOoFXSMtIORIdTOlA9LW2WHg4syYDi1Z5Tx/3WxWH/9nS7AqB5019PzoaTgYahXhSbT7+tA==" NoCertificadoSAT="00001000000505211329"/>
+	</cfdi:Complemento>
+	<cfdi:Addenda xmlns:cfdi="http://www.sat.gob.mx/cfd/4">
+		<!--
+<Innsist folio="02 187986"  propina="0.00" importeaPagar="225.00"></Innsist>
+-->
+	</cfdi:Addenda>
+</cfdi:Comprobante>

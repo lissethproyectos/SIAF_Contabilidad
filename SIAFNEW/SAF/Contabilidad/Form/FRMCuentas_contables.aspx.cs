@@ -62,7 +62,7 @@ namespace SAF.Rep
                 grdcuentas_contables.DataSource = dt;
                 grdcuentas_contables.DataSource = GetList();
                 grdcuentas_contables.DataBind();
-                if (SesionUsu.Usu_TipoUsu == "2" || SesionUsu.Usu_TipoUsu == "3")
+                if (SesionUsu.Usu_TipoUsu == "2" || SesionUsu.Usu_TipoUsu == "3" || SesionUsu.Usu_TipoUsu == "5")
                 {
                     Celdas = new Int32[] { 0 };
                 }
@@ -193,19 +193,20 @@ namespace SAF.Rep
 
         protected void inicializar()
         {
-            BTN_continuar.Visible = false;
-            DDLCentro_Contable.Enabled = true;
-            ddlCuenta_Mayor.Enabled = true;
-            lblError.Text = string.Empty;
-            SesionUsu.Editar = -1;
             MultiViewcuentas_contables.ActiveViewIndex = 1;
-            Label15.Visible = false;
-            DDLSubdependencia.Visible = false;
-            CargarGrid();
-            CargarGridCOG();
-            ddlTipoCat_SelectedIndexChanged(null, null);
-            if (SesionUsu.Usu_TipoUsu != "3")
-                ScriptManager.RegisterStartupScript(this, GetType(), "PestaniaActualizar", "OcultarPestania();", true);
+
+            //BTN_continuar.Visible = false;
+            //DDLCentro_Contable.Enabled = true;
+            //ddlCuenta_Mayor.Enabled = true;
+            //lblError.Text = string.Empty;
+            //SesionUsu.Editar = -1;
+            //Label15.Visible = false;
+            //DDLSubdependencia.Visible = false;
+            //CargarGrid();
+            //CargarGridCOG();
+            //ddlTipoCat_SelectedIndexChanged(null, null);
+            //if (SesionUsu.Usu_TipoUsu != "3")
+            //    ScriptManager.RegisterStartupScript(this, GetType(), "PestaniaActualizar", "OcultarPestania();", true);
 
 
 
@@ -391,10 +392,10 @@ namespace SAF.Rep
 
         protected void DDLCentro_Contable_SelectedIndexChanged1(object sender, EventArgs e)
         {
-            if (SesionUsu.Editar == -1)
-            {
+            //if (SesionUsu.Editar == -1)
+            //{
                 CargarGrid();
-            }
+            //}
         }
 
 
@@ -443,82 +444,96 @@ namespace SAF.Rep
 
         protected void lbtnagregar_Click(object sender, EventArgs e)
         {
-
-            DDLCentro_Contable.Enabled = false;
-            ddlCuenta_Mayor.Enabled = false;
-            Label15.Visible = false;
-            DDLSubdependencia.Visible = false;
-            //txtdescripcion.Visible = true;
-            linkBttnBuscarBien.Visible = false;
-            ddlDescripcion.Visible = false;
-            ddlDescripcion.Items.Clear();
-            this.ddlDescripcion.Items.Insert(0, new ListItem("---SELECCIONAR---", "0"));
-
-
-            index_linbtn(sender);
-            SesionUsu.Editar = 0;
-
-            MultiViewcuentas_contables.ActiveViewIndex = 0;
-            int nivel_cuenta = Convert.ToInt32(grdcuentas_contables.SelectedRow.Cells[5].Text);
-            if (nivel_cuenta < 4)
+            try
             {
-                nivel_cuenta = nivel_cuenta + 1;
-                txt4.Enabled = true;
-                txtdescripcion.Text = string.Empty;
-            }
+                LinkButton cbi = (LinkButton)(sender);
+                GridViewRow row = (GridViewRow)cbi.NamingContainer;
+                grdcuentas_contables.SelectedIndex = row.RowIndex;
+                Objcuentas_contables.id = grdcuentas_contables.SelectedRow.Cells[0].Text;
 
-            txtcuenta_contable.Text = grdcuentas_contables.SelectedRow.Cells[2].Text;
-            ddlnivel.SelectedValue = Convert.ToString(nivel_cuenta);
-            if (nivel_cuenta == 2)
-            {
-                txttipo.SelectedValue = "AC";
-                ddlclasificacion.Enabled = true;
-                habil_cuenta();
-                txt2.Enabled = true;
-            }
-            if (nivel_cuenta == 3)
-            {
-                CNComun.LlenaCombo("pkg_contabilidad.Obt_Combo_Sub_Contables", ref DDLSubdependencia, "p_centro_contable", "p_ejercicio", DDLCentro_Contable.SelectedValue, SesionUsu.Usu_Ejercicio);
-                string cadena = txtcuenta_contable.Text;
-                txtcuenta_contable.Text = cadena.Substring(0, 11) + DDLSubdependencia.SelectedValue + ".00000";
-                txtdescripcion.Text = DDLSubdependencia.SelectedItem.Text.Substring(8);
-                Label15.Visible = true;
-                DDLSubdependencia.Visible = true;
-                ddlclasificacion.Enabled = false;
-                txttipo.SelectedValue = "AC";
-                ddlclasificacion.SelectedValue = "ESP";
-                habil_cuenta();
-                txt3.Enabled = true;
+                DDLCentro_Contable.Enabled = false;
+                ddlCuenta_Mayor.Enabled = false;
+                Label15.Visible = false;
+                DDLSubdependencia.Visible = false;
+                //txtdescripcion.Visible = true;
+                linkBttnBuscarBien.Visible = false;
+                ddlDescripcion.Visible = false;
+                ddlDescripcion.Items.Clear();
+                this.ddlDescripcion.Items.Insert(0, new ListItem("---SELECCIONAR---", "0"));
 
-            }
-            if (nivel_cuenta == 4)
-            {
-                ddlclasificacion.Enabled = false;
-                txttipo.SelectedValue = "AF";
-                ddlclasificacion.SelectedValue = "ESP";
-                habil_cuenta();
-                txt4.Enabled = true;
-                txtdescripcion.Text = string.Empty;
-                BTN_continuar.Visible = true;
-                //string mayor = grdcuentas_contables.SelectedRow.Cells[2].Text.Substring(0, 4);
-                cta_mayor = grdcuentas_contables.SelectedRow.Cells[2].Text.Substring(0, 4);
-                if (cta_mayor == "5518" || cta_mayor == "5515" || cta_mayor == "1263" || cta_mayor == "1241" || cta_mayor == "1242" || cta_mayor == "1243" ||
-                    cta_mayor == "1244" || cta_mayor == "1245" || cta_mayor == "1246" || cta_mayor == "1247" || cta_mayor == "1248" || cta_mayor == "1251" ||
-                    cta_mayor == "1252" || cta_mayor == "1253" || cta_mayor == "1254" || cta_mayor == "1293")
+
+                //index_linbtn(sender);
+                SesionUsu.Editar = 0;
+
+                MultiViewcuentas_contables.ActiveViewIndex = 0;
+                int nivel_cuenta = Convert.ToInt32(grdcuentas_contables.SelectedRow.Cells[5].Text);
+                if (nivel_cuenta < 4)
                 {
-                    //txtdescripcion.Visible = false;
-                    linkBttnBuscarBien.Visible = true;
-                    ddlDescripcion.Visible = true;
-                    ListBienes.Clear();
-                    CNComun.LlenaCombo("pkg_contabilidad.Obt_Combo_Bienes", ref ddlDescripcion, "p_cta_mayor", "p_nivel3", "p_edicion", cta_mayor, null, "0", ref ListBienes);
-                    Session["Bienes"] = ListBienes;
+                    nivel_cuenta = nivel_cuenta + 1;
+                    txt4.Enabled = true;
+                    txtdescripcion.Text = string.Empty;
+                }
+
+                txtcuenta_contable.Text = grdcuentas_contables.SelectedRow.Cells[2].Text;
+                ddlnivel.SelectedValue = Convert.ToString(nivel_cuenta);
+                if (nivel_cuenta == 2)
+                {
+                    txttipo.SelectedValue = "AC";
+                    ddlclasificacion.Enabled = true;
+                    habil_cuenta();
+                    txt2.Enabled = true;
+                }
+                if (nivel_cuenta == 3)
+                {
+                    //CNComun.LlenaCombo("pkg_contabilidad.Obt_Combo_Sub_Contables", ref DDLSubdependencia, "p_centro_contable", "p_ejercicio", DDLCentro_Contable.SelectedValue, SesionUsu.Usu_Ejercicio);
+                    CNComun.LlenaCombo("pkg_contabilidad.Obt_Combo_Sub_Contables", ref DDLSubdependencia, "p_centro_contable", "p_ejercicio", grdcuentas_contables.SelectedRow.Cells[1].Text, SesionUsu.Usu_Ejercicio);
+                    string cadena = txtcuenta_contable.Text;
+                    txtcuenta_contable.Text = cadena.Substring(0, 11) + DDLSubdependencia.SelectedValue + ".00000";
+                    txtdescripcion.Text = DDLSubdependencia.SelectedItem.Text.Substring(8);
+                    Label15.Visible = true;
+                    DDLSubdependencia.Visible = true;
+                    ddlclasificacion.Enabled = false;
+                    txttipo.SelectedValue = "AC";
+                    ddlclasificacion.SelectedValue = "ESP";
+                    habil_cuenta();
+                    txt3.Enabled = true;
 
                 }
+                if (nivel_cuenta == 4)
+                {
+                    ddlclasificacion.Enabled = false;
+                    txttipo.SelectedValue = "AF";
+                    ddlclasificacion.SelectedValue = "ESP";
+                    habil_cuenta();
+                    txt4.Enabled = true;
+                    txtdescripcion.Text = string.Empty;
+                    BTN_continuar.Visible = true;
+                    //string mayor = grdcuentas_contables.SelectedRow.Cells[2].Text.Substring(0, 4);
+                    cta_mayor = grdcuentas_contables.SelectedRow.Cells[2].Text.Substring(0, 4);
+                    if (cta_mayor == "5518" || cta_mayor == "5515" || cta_mayor == "1263" || cta_mayor == "1241" || cta_mayor == "1242" || cta_mayor == "1243" ||
+                        cta_mayor == "1244" || cta_mayor == "1245" || cta_mayor == "1246" || cta_mayor == "1247" || cta_mayor == "1248" || cta_mayor == "1251" ||
+                        cta_mayor == "1252" || cta_mayor == "1253" || cta_mayor == "1254" || cta_mayor == "1293")
+                    {
+                        //txtdescripcion.Visible = false;
+                        linkBttnBuscarBien.Visible = true;
+                        ddlDescripcion.Visible = true;
+                        ListBienes.Clear();
+                        CNComun.LlenaCombo("pkg_contabilidad.Obt_Combo_Bienes", ref ddlDescripcion, "p_cta_mayor", "p_nivel3", "p_edicion", cta_mayor, null, "0", ref ListBienes);
+                        Session["Bienes"] = ListBienes;
+
+                    }
+                }
+
             }
 
 
-
-
+            catch (Exception ex)
+            {
+                //lblError.Text = ex.Message;
+                Verificador = ex.Message;
+                CNComun.VerificaTextoMensajeError(ref Verificador);
+                ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, '" + Verificador + "');", true);
+            }
         }
         protected void habil_cuenta()
         {

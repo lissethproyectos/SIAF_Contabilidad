@@ -16,14 +16,14 @@ namespace SAF.Contabilidad.Reportes {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class RP_012_2 : ReportClass {
+    public class RP_012_2___Copia : ReportClass {
         
-        public RP_012_2() {
+        public RP_012_2___Copia() {
         }
         
         public override string ResourceName {
             get {
-                return "RP-012-2.rpt";
+                return "RP-012-2 - Copia.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace SAF.Contabilidad.Reportes {
         
         public override string FullResourceName {
             get {
-                return "SAF.Contabilidad.Reportes.RP-012-2.rpt";
+                return "SAF.Contabilidad.Reportes.RP-012-2 - Copia.rpt";
             }
             set {
                 // Do nothing
@@ -162,9 +162,9 @@ namespace SAF.Contabilidad.Reportes {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedRP_012_2 : Component, ICachedReport {
+    public class CachedRP_012_2___Copia : Component, ICachedReport {
         
-        public CachedRP_012_2() {
+        public CachedRP_012_2___Copia() {
         }
         
         [Browsable(false)]
@@ -201,7 +201,7 @@ namespace SAF.Contabilidad.Reportes {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            RP_012_2 rpt = new RP_012_2();
+            RP_012_2___Copia rpt = new RP_012_2___Copia();
             rpt.Site = this.Site;
             return rpt;
         }

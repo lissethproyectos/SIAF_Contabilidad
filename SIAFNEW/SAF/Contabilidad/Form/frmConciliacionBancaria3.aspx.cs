@@ -496,7 +496,7 @@ namespace SAF.Contabilidad.Form
                 //objConciliacion.Id = Convert.ToInt32(grdConciliacion.Rows[fila].Cells[0].Text);
 
                 objConciliacion.IdEnc = Convert.ToInt32(grdConciliacion.Rows[fila].Cells[12].Text);
-                CNConciliacion.ConciliacionEliminar(objConciliacion, ref Verificador);
+                CNConciliacion.ConciliacionEliminar(objConciliacion, SesionUsu.Usu_Nombre, "", ref Verificador);
                 if (Verificador == "0")
                     CargarGrid();
                 else

@@ -1,39 +1,91 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="frmAdmin_CFDI.aspx.cs" Inherits="SAF.Contabilidad.Form.frmAdmin_CFDI" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site1.Master" AutoEventWireup="true" CodeBehind="frmAdmin_CFDI.aspx.cs" Inherits="SAF.Contabilidad.Form.frmAdmin_CFDI" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
     <script src="../../Scripts/DataTables/jquery.dataTables.min.js"></script>
     <link href="../../Content/DataTables/css/jquery.dataTables.min.css" rel="stylesheet" />
+
+    <style>
+        .btn {
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.42857143;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: middle;
+            cursor: pointer;
+            user-select: none;
+            background-image: none;
+            border: 1px solid transparent;
+            border-radius: 4px;
+        }
+
+
+        .btn-app {
+            color: white;
+            box-shadow: none;
+            border-radius: 3px;
+            position: relative;
+            padding: 10px 15px;
+            margin: 0;
+            min-width: 40px;
+            /*max-width: 60px;*/
+            text-align: center;
+            border: 1px solid #ddd;
+            background-color: #f4f4f4;
+            font-size: 10px;
+            transition: all .2s;
+            background-color: steelblue !important;
+        }
+
+            .btn-app > .fa, .btn-app > .glyphicon, .btn-app > .ion {
+                font-size: 20px;
+                display: block;
+            }
+
+            .btn-app:hover {
+                border-color: #aaa;
+                transform: scale(1.1);
+            }
+
+        .pdf {
+            background-color: #414141 !important;
+            /*background-color: #dc2f2f !important;*/
+        }
+
+        .excel {
+            background-color: #3ca23c !important;
+        }
+
+        .csv {
+            background-color: #e86c3a !important;
+        }
+    </style>
+
+
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
     <div class="container-fluid">
-        <div class="row">
-            <div class="col-md-2">
-                Centro Contable
-            </div>
-            <div class="col-md-10">
+        <div class="form-row">
+            <div class="col-sm-10">
+                Centro Contable         
                 <asp:DropDownList ID="DDLCentro_Contable" runat="server" CssClass="form-control">
                 </asp:DropDownList>
             </div>
-        </div>
-        <div class="row">
-            <div class="col-md-2">
+            <div class="col-sm-2">
                 Tipo Beneficiario
-            </div>
-            <div class="col-md-2">
                 <asp:DropDownList ID="ddlTipo_Beneficiario" runat="server" CssClass="form-control">
                 </asp:DropDownList>
             </div>
-            <div class="col-md-1">
-                Tipo Gasto
-            </div>
-            <div class="col-md-3">
+        </div>
+        <div class="form-row">
+            <div class="col-sm-4">
+                Tipo Gasto          
                 <asp:DropDownList ID="ddlTipo_Gasto" runat="server" CssClass="form-control">
                 </asp:DropDownList>
             </div>
-            <div class="col-md-1">
-                Mes
-            </div>
-            <div class="col-md-3">
+            <div class="col-sm-4">
+                Mes         
                 <asp:DropDownList ID="ddlMes" runat="server" CssClass="form-control">
                     <asp:ListItem Value="00">--TODOS--</asp:ListItem>
                     <asp:ListItem Value="01">ENERO</asp:ListItem>
@@ -49,26 +101,26 @@
                     <asp:ListItem Value="11">NOVIEMBRE</asp:ListItem>
                     <asp:ListItem Value="12">DICIEMBRE</asp:ListItem>
                 </asp:DropDownList>
+                <asp:RequiredFieldValidator ID="reqMes" runat="server" ErrorMessage="* Requerido" CssClass="text-danger" ValidationGroup="reporte" InitialValue="00" ControlToValidate="ddlMes"></asp:RequiredFieldValidator>
             </div>
-        </div>
-        <div class="row">
-            <div class="col-md-2">
-                Buscar
-            </div>
-            <div class="col-md-10">
+            <div class="col-sm-4">
+                Buscar          
                 <div class="input-group">
                     <asp:TextBox ID="txtBuscar" runat="server" CssClass="form-control" PlaceHolder="Folio/Nombre/UUID"></asp:TextBox>
                     <div class="input-group-prepend">
                         <asp:UpdatePanel ID="updPnlBuscar" runat="server">
                             <ContentTemplate>
                                 <%--<asp:ImageButton ID="imgbtnBuscar" runat="server" CausesValidation="False" ImageUrl="http://sysweb.unach.mx/resources/imagenes/buscar.png" OnClick="imgbtnBuscar_Click" Style="text-align: right" title="Buscar" />--%>
-                                <asp:LinkButton ID="linkBttnBuscar" runat="server" OnClick="linkBttnBuscar_Click" CssClass="btn btn-primary"><i class="fa fa-search" aria-hidden="true"></i> Ver CFDI´S</asp:LinkButton>
+                                <asp:LinkButton ID="linkBttnBuscar" runat="server" OnClick="linkBttnBuscar_Click" CssClass="btn btn-info"><i class="fa fa-search" aria-hidden="true"></i></asp:LinkButton>
+                                &nbsp;<asp:LinkButton ID="linkDescargarOficios" runat="server" CssClass="btn btn-info" OnClick="linkDescargarOficios_Click" Visible="False"><i aria-hidden="true" class="fa fa-cloud-download"></i> Descargar Oficios</asp:LinkButton>
+                                &nbsp;<asp:LinkButton ID="linkBttnDescargarCFDIS" runat="server" CssClass="btn btn-info" OnClick="linkBttnDescargarCFDIS_Click" ><i aria-hidden="true" class="fa fa-cloud-download"></i> Descargar Cfdis</asp:LinkButton>
                             </ContentTemplate>
                         </asp:UpdatePanel>
                     </div>
                 </div>
             </div>
         </div>
+
         <div class="row">
             <div class="col text-center">
                 <asp:UpdateProgress ID="updPrgBuscar" runat="server" AssociatedUpdatePanelID="updPnlBuscar">
@@ -102,20 +154,11 @@
                 </asp:UpdateProgress>
             </div>
         </div>
-        <%--<div class="row">
-            <div class="col text-right">
-                <asp:UpdatePanel ID="UpdatePanel1" runat="server">
-                    <ContentTemplate>
-                        <asp:Button ID="Button1" runat="server" CssClass="btn btn-grey" Text="Actualizar" OnClick="Button1_Click" />
-                    </ContentTemplate>
-                </asp:UpdatePanel>
-            </div>
-        </div>--%>
         <div class="row">
             <div class="col text-center">
                 <asp:UpdatePanel ID="UpdatePanel11" runat="server">
                     <ContentTemplate>
-                        <asp:GridView ID="grvPolizaCFDI" runat="server" AutoGenerateColumns="False" CssClass="mGrid" ShowFooter="True" Width="100%" OnPageIndexChanging="grvPolizaCFDI_PageIndexChanging" OnSelectedIndexChanged="grvPolizaCFDI_SelectedIndexChanged">
+                        <asp:GridView ID="grvPolizaCFDI" runat="server" AutoGenerateColumns="False" CssClass="mGrid" ShowFooter="True" Width="100%" OnPageIndexChanging="grvPolizaCFDI_PageIndexChanging" OnSelectedIndexChanged="grvPolizaCFDI_SelectedIndexChanged" EmptyDataText="No hay registros para mostrar" ShowHeaderWhenEmpty="True">
                             <Columns>
                                 <asp:BoundField DataField="ID_CFDI" />
                                 <asp:BoundField DataField="Centro_Contable" HeaderText="Centro Contable" />
@@ -140,7 +183,6 @@
                                     </ItemTemplate>
                                     <ItemStyle HorizontalAlign="Center" />
                                 </asp:TemplateField>
-                                <%--<asp:CommandField HeaderText="Movto" SelectText="Actualizar" ShowSelectButton="True" />--%>
                                 <asp:TemplateField HeaderText="Ver">
                                     <ItemTemplate>
                                         <asp:LinkButton ID="linkBttnVer" runat="server" OnClick="linkBttnVer_Click">Conceptos</asp:LinkButton>
@@ -157,31 +199,25 @@
                 </asp:UpdatePanel>
             </div>
         </div>
-        <hr />
+        <br />
         <div class="row">
-            <div class="col-md-10">
-            </div>
-            <div class="col-md-2 text-right">
-                 <asp:UpdatePanel ID="updPnlReps" runat="server">
+            <div class="col text-right">
+                <asp:UpdatePanel ID="UpdatePanel1" runat="server">
                     <ContentTemplate>
-                <asp:ImageButton ID="imgBttnPDF" runat="server" ImageUrl="http://sysweb.unach.mx/resources/imagenes/pdf.png" title="Reporte PDF" OnClick="imgBttnPDF_Click" />
-                &nbsp;<asp:ImageButton ID="imgBttnExcel" runat="server" ImageUrl="http://sysweb.unach.mx/resources/imagenes/excel.png" title="Reporte Excel" OnClick="imgBttnExcel_Click" />
-                 </ContentTemplate>
+                        <asp:LinkButton ID="linkBttnPDF1" runat="server" CssClass="btn btn-secondary buttons-pdf buttons-html5 btn-app export pdf" OnClick="linkBttnPDF1_Click" title="PDF"><i class="fa fa-file-pdf-o"></i>CFDI's</asp:LinkButton>
+                        &nbsp;                        
+                <asp:LinkButton ID="linkBttnPDF2" runat="server" CssClass="btn btn-secondary buttons-pdf buttons-html5 btn-app export pdf" OnClick="linkBttnPDF2_Click" title="PDF" Width="100px" ValidationGroup="reporte"><i class="fa fa-file-pdf-o"></i>Por Partidas</asp:LinkButton>
+                        &nbsp;
+                <asp:LinkButton ID="linkBttnPDFPartidas" runat="server" CssClass="btn btn-secondary buttons-excel buttons-html5 btn-app export excel" title="Excel" OnClick="linkBttnExcel1_Click"><i class="fa fa-file-excel-o"></i>CFDI's</asp:LinkButton>
+                        &nbsp;
+                <asp:LinkButton ID="linkBttnExcelPartidas" runat="server" CssClass="btn btn-secondary buttons-excel buttons-html5 btn-app export excel" title="Excel" OnClick="linkBttnExcelPartidas_Click" ValidationGroup="reporte"><i class="fa fa-file-excel-o"></i>Por Partidas</asp:LinkButton>
+                    </ContentTemplate>
                 </asp:UpdatePanel>
             </div>
         </div>
 
-        <%--<div class="row">
-            <div class="col text-center">
-                <asp:UpdateProgress ID="updPgrReps" runat="server" AssociatedUpdatePanelID="updPnlReps">
-                    <ProgressTemplate>
-                        <asp:Image ID="imgReps" runat="server" Height="50px" ImageUrl="http://sysweb.unach.mx/resources/imagenes/ajax_loader_gray_512.gif"
-                            Width="50px" AlternateText="Espere un momento, por favor.."
-                            ToolTip="Espere un momento, por favor.." />
-                    </ProgressTemplate>
-                </asp:UpdateProgress>
-            </div>
-        </div>--%>
+        <hr />
+
     </div>
     <div class="modal fade" id="modalConceptos" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">

@@ -163,7 +163,7 @@ namespace SAF.Contabilidad.Form
             Verificador = string.Empty;
             try
             {
-                CNComun.LlenaCombo("pkg_contabilidad.Obt_Combo_Cedulas", ref DDLCedula, "p_ejercicio", "p_centro_contable", "p_mes_anio", "p_clave_evento", SesionUsu.Usu_Ejercicio, DDLCentro_Contable2.SelectedValue, "1222", "97", ref ListCedulas);
+                CNComun.LlenaCombo("pkg_contabilidad.Obt_Combo_Cedulas", ref DDLCedula, "p_ejercicio", "p_centro_contable", "p_mes_anio", "p_clave_evento", SesionUsu.Usu_Ejercicio, DDLCentro_Contable2.SelectedValue, "1223", "97", ref ListCedulas);
                 Session["Cedulas"] = ListCedulas;
                 DDLCedula_SelectedIndexChanged(null, null);
                 //DDLFormato2.SelectedIndex = 0;
@@ -295,12 +295,13 @@ namespace SAF.Contabilidad.Form
                         objPasivo.fuente = DDLFuente2.SelectedItem.Text.Substring(0, 5);
                         objPasivo.id_proyecto = Convert.ToInt32(DDLProyecto2.SelectedValue);
                         objPasivo.proyecto = DDLProyecto2.SelectedItem.Text.Substring(0, 4);
+                        objPasivo.numero_factura = txtFactura.Text;
 
 
                         //objBeneficiario = (Comun)Session["Beneficiario"];
                         //if (objBeneficiario != null)
                         //    objPasivo.beneficiario = objBeneficiario.Descripcion;
-                        if (DDLFormato2.SelectedValue == "2111")
+                        if (DDLFormato2.SelectedValue == "2111" || DDLFormato2.SelectedValue == "2172")
                         {
                             objPasivo.id_beneficiario = Convert.ToString(DDLBeneficiario.SelectedValue);
                             objPasivo.beneficiario = DDLBeneficiario.SelectedItem.Text; //.Substring(1, 20);
@@ -434,19 +435,7 @@ namespace SAF.Contabilidad.Form
                     rowNumPol.Visible = false;
 
                 DDLFormato2_SelectedIndexChanged(null, null);
-                //if (DDLPoliza.Items.Count > 0)
-                //{
-                //    CNComun.LlenaCombo("pkg_contabilidad.Obt_Combo_Cuentas_Poliza", ref DDLCuenta, "p_id_poliza", "p_mayor", "p_centro_contable", "p_ejercicio", DDLPoliza.SelectedValue, DDLFormato2.SelectedValue, DDLCentro_Contable2.SelectedValue, SesionUsu.Usu_Ejercicio, ref ListCuentas);
-                //    Session["Cuentas"] = ListCuentas;
-                //    DDLCuenta_SelectedIndexChanged(null, null);
-                //}
-                //else
-                //{
-                //    CNComun.LlenaCombo("pkg_contabilidad.Obt_Combo_Cuentas_Poliza", ref DDLCuenta, "p_id_poliza", "p_mayor", "p_centro_contable", "p_ejercicio", DDLPoliza.SelectedValue, DDLFormato2.SelectedValue, DDLCentro_Contable2.SelectedValue, SesionUsu.Usu_Ejercicio, ref ListCuentas);
-                //    txtImporte.Text = string.Empty;
-                //    Session["Cuentas"] = null;
-                //    DDLCuenta_SelectedIndexChanged(null, null);
-                //}
+                
 
             }
             catch (Exception ex)
@@ -547,6 +536,7 @@ namespace SAF.Contabilidad.Form
             objPasivo.centro_contable = DDLCentro_Contable2.SelectedValue;
             objPasivo.formato = DDLFormato2.SelectedValue;
             objPasivo.ejercicio = Convert.ToInt32(SesionUsu.Usu_Ejercicio);
+            objPasivo.numero_factura = txtFactura.Text;
             try
             {
                 if (Session["Pasivos"] != null)

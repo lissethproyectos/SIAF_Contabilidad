@@ -1,11 +1,11 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="frmRegBeneficiarios_Pasivo.aspx.cs" Inherits="SAF.Contabilidad.Form.frmRegBeneficiarios_Pasivo" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site1.Master" AutoEventWireup="true" CodeBehind="frmRegBeneficiarios_Pasivo.aspx.cs" Inherits="SAF.Contabilidad.Form.frmRegBeneficiarios_Pasivo" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
     <script src="../../Scripts/select2/js/select2.min.js"></script>
     <link href="../../Scripts/select2/css/select2.min.css" type="text/css" rel="stylesheet" />
     <script src="../../Scripts/DataTables/jquery.dataTables.min.js"></script>
     <link href="../../Content/DataTables/css/jquery.dataTables.min.css" rel="stylesheet" />
-     <style>
+    <style>
         :after, :before {
             box-sizing: border-box;
         }
@@ -143,31 +143,30 @@ Esto es opcional pero sirve para que todos los botones de exportacion se distrib
                 <asp:View ID="View1" runat="server">
                     <div class="container">
                         <div class="row">
-                            <div class="col-md-2">
-                                Centro Contable
-                            </div>
-                            <div class="col-md-10">
+                            <div class="col-sm-12">
+                                Centro Contable              
                                 <asp:DropDownList ID="DDLCentro_Contable" runat="server" CssClass="form-control">
                                 </asp:DropDownList>
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-2">
-                                Formato
-                            </div>
-                            <div class="col-md-2">
+                            <div class="col-sm-6">
+                                Formato                          
                                 <asp:DropDownList ID="DDLFormato" runat="server" CssClass="form-control">
                                     <asp:ListItem Value="0000">--TODOS--</asp:ListItem>
                                     <asp:ListItem>2111</asp:ListItem>
                                     <asp:ListItem>2112</asp:ListItem>
                                     <asp:ListItem>2113</asp:ListItem>
+                                    <asp:ListItem>2172</asp:ListItem>
+
                                 </asp:DropDownList>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-sm-4">
                                 <asp:UpdatePanel ID="updPnlBttnsIni" runat="server">
                                     <ContentTemplate>
-                                        <asp:LinkButton ID="linkBttnBuscar" CssClass="btn btn-grey" runat="server" OnClick="linkBttnBuscar_Click"><i class="fa fa-search" aria-hidden="true"></i> Ver Pasivos</asp:LinkButton>
-                                        <asp:LinkButton ID="linkBttnAgregar" CssClass="btn btn-primary" runat="server" OnClick="linkBttnAgregar_Click"><i class="fa fa-plus-circle" aria-hidden="true"></i> Agregar</asp:LinkButton>
+                                        <br />
+                                        <asp:LinkButton ID="linkBttnBuscar" CssClass="btn btn-info" runat="server" OnClick="linkBttnBuscar_Click"><i class="fa fa-search" aria-hidden="true"></i> Ver Pasivos</asp:LinkButton>
+                                        <asp:LinkButton ID="linkBttnAgregar" CssClass="btn btn-secondary" runat="server" OnClick="linkBttnAgregar_Click"><i class="fa fa-plus-circle" aria-hidden="true"></i> Agregar</asp:LinkButton>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
                             </div>
@@ -212,19 +211,19 @@ Esto es opcional pero sirve para que todos los botones de exportacion se distrib
                                                 </asp:BoundField>
                                                 <asp:TemplateField ShowHeader="False">
                                                     <ItemTemplate>
-                                                        <asp:LinkButton ID="linkBttnEdit" runat="server" CausesValidation="False" CommandName="Select" CssClass="btn btn-mdb-color"><i class="fa fa-pencil-square-o" aria-hidden="true"></i> Editar</asp:LinkButton>
+                                                        <asp:LinkButton ID="linkBttnEdit" runat="server" CausesValidation="False" CommandName="Select" CssClass="btn btn-info"><i class="fa fa-pencil-square-o" aria-hidden="true"></i> Editar</asp:LinkButton>
                                                     </ItemTemplate>
                                                     <ItemStyle Width="85px" />
                                                 </asp:TemplateField>
                                                 <asp:TemplateField>
                                                     <ItemTemplate>
-                                                        <asp:LinkButton ID="linkBttnEliminar" runat="server" CausesValidation="False" CssClass="btn btn-mdb-color" OnClick="linkBttnEliminar_Click"><i class="fa fa-trash" aria-hidden="true"></i> Eliminar</asp:LinkButton>
+                                                        <asp:LinkButton ID="linkBttnEliminar" runat="server" CausesValidation="False" CssClass="btn btn-info" OnClick="linkBttnEliminar_Click"><i class="fa fa-trash" aria-hidden="true"></i> Eliminar</asp:LinkButton>
                                                     </ItemTemplate>
                                                     <ItemStyle Width="85px" />
                                                 </asp:TemplateField>
                                                 <asp:TemplateField>
                                                     <ItemTemplate>
-                                                        <asp:LinkButton ID="linkBttnReporte" runat="server" CausesValidation="False" CssClass="btn btn-mdb-color" OnClick="linkBttnReporte_Click"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> PDF</asp:LinkButton>
+                                                        <asp:LinkButton ID="linkBttnReporte" runat="server" CausesValidation="False" CssClass="btn btn-info" OnClick="linkBttnReporte_Click"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> Pdf</asp:LinkButton>
                                                     </ItemTemplate>
                                                     <ItemStyle Width="70px" />
                                                 </asp:TemplateField>
@@ -233,7 +232,7 @@ Esto es opcional pero sirve para que todos los botones de exportacion se distrib
                                                         <asp:TextBox ID="TextBox2" runat="server"></asp:TextBox>
                                                     </EditItemTemplate>
                                                     <ItemTemplate>
-                                                        <asp:LinkButton ID="linkBttnExcel" runat="server" CssClass="btn btn-mdb-color" OnClick="linkBttnExcel_Click"><i class="fa fa-file-excel-o" aria-hidden="true"></i> XLS</asp:LinkButton>
+                                                        <asp:LinkButton ID="linkBttnExcel" runat="server" CssClass="btn btn-secondary" OnClick="linkBttnExcel_Click"><i class="fa fa-file-excel-o" aria-hidden="true"></i> Xls</asp:LinkButton>
                                                     </ItemTemplate>
                                                     <ItemStyle Width="70px" />
                                                 </asp:TemplateField>
@@ -254,8 +253,9 @@ Esto es opcional pero sirve para que todos los botones de exportacion se distrib
                                 </asp:UpdatePanel>
                             </div>
                         </div>
+                        <hr />
                         <div class="row">
-                            <div class="col text-right">
+                            <div class="col" style="text-align:right">
                                 <asp:LinkButton ID="linkBttnGralPDF" runat="server" class="btn btn-secondary buttons-pdf buttons-html5 btn-app export pdf" OnClick="linkBttnGralPDF_Click" title="PDF"><i class="fa fa-file-pdf-o"></i>PDF</asp:LinkButton>
                                 <asp:LinkButton ID="linkBttnGralExcel" runat="server" class="btn btn-secondary buttons-excel buttons-html5 btn-app export excel" OnClick="linkBttnGralExcel_Click" title="Excel"><i class="fa fa-file-excel-o"></i>Excel</asp:LinkButton>
                             </div>
@@ -265,10 +265,8 @@ Esto es opcional pero sirve para que todos los botones de exportacion se distrib
                 <asp:View ID="View2" runat="server">
                     <div class="container-fluid">
                         <div class="row">
-                            <div class="col-md-1">
-                                CC
-                            </div>
-                            <div class="col-md-11">
+                            <div class="col-sm-12">
+                                Centro Contable                           
                                 <asp:UpdatePanel ID="updPnlCC2" runat="server">
                                     <ContentTemplate>
                                         <asp:DropDownList ID="DDLCentro_Contable2" runat="server" CssClass="form-control" OnSelectedIndexChanged="DDLCentro_Contable2_SelectedIndexChanged" AutoPostBack="True">
@@ -278,10 +276,8 @@ Esto es opcional pero sirve para que todos los botones de exportacion se distrib
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-1">
-                                Cédula
-                            </div>
-                            <div class="col-md-11">
+                            <div class="col-sm-12">
+                                # de Cédula                          
                                 <asp:UpdatePanel ID="updPnlCedula" runat="server">
                                     <ContentTemplate>
                                         <asp:DropDownList ID="DDLCedula" runat="server" CssClass="form-control" AutoPostBack="True" OnSelectedIndexChanged="DDLCedula_SelectedIndexChanged"></asp:DropDownList>
@@ -290,10 +286,9 @@ Esto es opcional pero sirve para que todos los botones de exportacion se distrib
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-1">
+                            <div class="col-sm-12">
                                 Póliza
-                            </div>
-                            <div class="col-md-11">
+                           
                                 <asp:UpdatePanel ID="updPnlPoliza" runat="server">
                                     <ContentTemplate>
                                         <asp:DropDownList ID="DDLPoliza" runat="server" CssClass="form-control" AutoPostBack="True" OnSelectedIndexChanged="DDLPoliza_SelectedIndexChanged"></asp:DropDownList>
@@ -302,69 +297,63 @@ Esto es opcional pero sirve para que todos los botones de exportacion se distrib
                             </div>
                         </div>
                         <div class="row" runat="server" visible="false" id="rowNumPol">
-                            <div class="col-md-1">
+                            <div class="col-sm-2">
                                 # Póliza
-                            </div>
-                            <div class="col-md-2">
+                           
                                 <asp:UpdatePanel ID="updPnlAddPoliza" runat="server">
                                     <ContentTemplate>
                                         <asp:TextBox ID="txtNumPoliza" runat="server" CssClass="form-control"></asp:TextBox>
-                                        <%--<asp:LinkButton ID="linkBttnAgregarPoliza" runat="server" CssClass="btn btn-primary" OnClick="linkBttnAgregarPoliza_Click">Agregar</asp:LinkButton>--%>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
-                            </div>
-                            <div class="col-md-9 font-weight-bold">
+                           </div>
+                                                        <div class="col-sm-5">
+
                                 <asp:RequiredFieldValidator ID="reqNumPol" runat="server" ErrorMessage="* Número de Póliza" Text="*" ControlToValidate="txtNumPoliza" ValidationGroup="NewPasivo"></asp:RequiredFieldValidator>
                                 La póliza debe ser de 7 digitos
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-1">
-                                Formato
-                            </div>
-                            <div class="col-md-1">
+                            <div class="col-sm-2">
+                                Formato                            
                                 <asp:UpdatePanel ID="updPnlFormato2" runat="server">
                                     <ContentTemplate>
-                                        <asp:DropDownList ID="DDLFormato2" runat="server" CssClass="form-control btn btn-primary dropdown-toggle browser-default custom-select custom-select-lg mb-3" OnSelectedIndexChanged="DDLFormato2_SelectedIndexChanged" AutoPostBack="True">
+                                        <asp:DropDownList ID="DDLFormato2" runat="server" CssClass="form-control" OnSelectedIndexChanged="DDLFormato2_SelectedIndexChanged" AutoPostBack="True">
                                             <asp:ListItem>2111</asp:ListItem>
                                             <asp:ListItem>2112</asp:ListItem>
                                             <asp:ListItem>2113</asp:ListItem>
+                                            <asp:ListItem>2172</asp:ListItem>
+
                                         </asp:DropDownList>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
                             </div>
-                            <div class="col-md-1">
-                                Cuenta
-                            </div>
-                            <div class="col-md-5">
+                            <div class="col-sm-3">
+                                Cuenta                          
                                 <asp:UpdatePanel ID="UpdatePanel4" runat="server">
                                     <ContentTemplate>
                                         <asp:DropDownList ID="DDLCuenta" runat="server" CssClass="form-control" AutoPostBack="True" OnSelectedIndexChanged="DDLCuenta_SelectedIndexChanged"></asp:DropDownList>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
-                            </div>
-                            <div class="col-md-1">
+
                                 <asp:RequiredFieldValidator ID="reqCuenta" runat="server" ErrorMessage="* Cuenta" Text="*" ControlToValidate="DDLCuenta" ValidationGroup="NewPasivo" InitialValue="0"></asp:RequiredFieldValidator>
                             </div>
-                            <div class="col-md-1">
-                                Importe
-                            </div>
-                            <div class="col-md-1">
+                            <div class="col-sm-2">
+                                Importe                           
                                 <asp:UpdatePanel ID="updPnlImporte" runat="server">
                                     <ContentTemplate>
                                         <asp:TextBox ID="txtImporte" runat="server" CssClass="form-control" AutoPostBack="True"></asp:TextBox>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
-                            </div>
-                            <div class="col-md-1">
                                 <asp:RequiredFieldValidator ID="reqImporte" runat="server" ErrorMessage="* Importe" Text="*" ControlToValidate="txtImporte" ValidationGroup="NewPasivo" InitialValue="0"></asp:RequiredFieldValidator>
+                            </div>
+                            <div class="col-sm-2">
+                                # Factura/recibo
+                                <asp:TextBox ID="txtFactura" runat="server" CssClass="form-control"></asp:TextBox>
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-1">
+                            <div class="col-sm-12">
                                 Fuente
-                            </div>
-                            <div class="col-md-11">
                                 <asp:UpdatePanel ID="updPnlFuente2" runat="server">
                                     <ContentTemplate>
                                         <asp:DropDownList ID="DDLFuente2" runat="server" CssClass="form-control"></asp:DropDownList>
@@ -373,10 +362,8 @@ Esto es opcional pero sirve para que todos los botones de exportacion se distrib
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-1">
+                            <div class="col-sm-12">
                                 Proyecto
-                            </div>
-                            <div class="col-md-11">
                                 <asp:UpdatePanel ID="updPnlProyecto" runat="server">
                                     <ContentTemplate>
                                         <asp:DropDownList ID="DDLProyecto2" runat="server" CssClass="form-control"></asp:DropDownList>
@@ -385,45 +372,43 @@ Esto es opcional pero sirve para que todos los botones de exportacion se distrib
                             </div>
                         </div>
                         <div class="row" id="rowBenef" runat="server">
-                            <div class="col-md-1">
+                            <div class="col-sm-11">
                                 Beneficiario
-                            </div>
-                            <div class="col-md-8">
+                           
                                 <asp:UpdatePanel ID="updPnlBeneficiario" runat="server">
                                     <ContentTemplate>
                                         <asp:DropDownList ID="DDLBeneficiario" runat="server" CssClass="form-control select2"></asp:DropDownList>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
-                            </div>
-                            <div class="col-md-1">
+                           
                                 <asp:RequiredFieldValidator ID="reqBeneficiario" runat="server" ErrorMessage="* Proveedor" Text="*" ControlToValidate="DDLBeneficiario" ValidationGroup="NewPasivo"></asp:RequiredFieldValidator>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-sm-1">
                                 <asp:UpdatePanel ID="updPnlAgregarP" runat="server">
                                     <ContentTemplate>
-                                        <asp:LinkButton ID="linBttnAgregar" runat="server" CssClass="btn btn-grey" OnClick="linkBttnAgregarP_Click" ValidationGroup="NewPasivo">Agregar</asp:LinkButton>
+                                        <br />
+                                        <asp:LinkButton ID="linBttnAgregar" runat="server" CssClass="btn btn-info" OnClick="linkBttnAgregarP_Click" ValidationGroup="NewPasivo">Agregar</asp:LinkButton>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
                             </div>
                         </div>
                         <div class="row" id="rowProveedor" runat="server">
-                            <div class="col-md-1">
+                            <div class="col-sm-11">
                                 Proveedor
-                            </div>
-                            <div class="col-md-8">
+                          
                                 <asp:UpdatePanel ID="updPnlProveedor" runat="server">
                                     <ContentTemplate>
                                         <asp:DropDownList ID="DDLProveedor" runat="server" CssClass="form-control select2"></asp:DropDownList>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
-                            </div>
-                            <div class="col-md-1">
+                           
                                 <asp:RequiredFieldValidator ID="reqProveedor" runat="server" ErrorMessage="* Proveedor" Text="*" ControlToValidate="DDLProveedor" ValidationGroup="NewPasivo" InitialValue="Z"></asp:RequiredFieldValidator>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-sm-1">
                                 <asp:UpdatePanel ID="updPnlAgregarP2" runat="server">
                                     <ContentTemplate>
-                                        <asp:LinkButton ID="linkBttnAgregar2" runat="server" CssClass="btn btn-grey" OnClick="linkBttnAgregarP_Click" ValidationGroup="NewPasivo">Agregar</asp:LinkButton>
+                                        <br />
+                                        <asp:LinkButton ID="linkBttnAgregar2" runat="server" CssClass="btn btn-info" OnClick="linkBttnAgregarP_Click" ValidationGroup="NewPasivo">Agregar</asp:LinkButton>
                                     </ContentTemplate>
                                 </asp:UpdatePanel>
                             </div>
@@ -493,7 +478,7 @@ Esto es opcional pero sirve para que todos los botones de exportacion se distrib
                                                 <asp:BoundField HeaderText="Formato" DataField="formato">
                                                     <ItemStyle BackColor="#FFFF99" />
                                                 </asp:BoundField>
-                                                <asp:BoundField HeaderText="cuenta" DataField="cuenta" />
+                                                <asp:BoundField HeaderText="Cuenta" DataField="cuenta" />
                                                 <asp:BoundField HeaderText="Importe" DataField="importe" />
                                                 <asp:BoundField HeaderText="Beneficiario" DataField="beneficiario" />
                                                 <asp:BoundField DataField="fuente" HeaderText="Fuente" />
@@ -515,9 +500,9 @@ Esto es opcional pero sirve para que todos los botones de exportacion se distrib
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col text-right">
-                                <asp:LinkButton ID="linkBttnSalir" runat="server" CssClass="btn btn-grey" OnClick="linkBttnSalir_Click">Salir</asp:LinkButton>
-                                &nbsp;<asp:LinkButton ID="linkBttnGuardar" runat="server" CssClass="btn btn-primary" OnClick="linkBttnGuardar_Click">Guardar</asp:LinkButton>
+                            <div class="col" style="text-right">
+                                <asp:LinkButton ID="linkBttnSalir" runat="server" CssClass="btn btn-secondary" OnClick="linkBttnSalir_Click">Salir</asp:LinkButton>
+                                &nbsp;<asp:LinkButton ID="linkBttnGuardar" runat="server" CssClass="btn btn-info" OnClick="linkBttnGuardar_Click">Guardar</asp:LinkButton>
                             </div>
                         </div>
                     </div>

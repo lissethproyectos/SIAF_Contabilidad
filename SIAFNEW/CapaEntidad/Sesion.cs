@@ -24,12 +24,32 @@ namespace CapaEntidad
         private string _id_sistema;
         private bool _Modifica_Ejercicio;
         private bool _Inicio;
-        
+
         private string _Status;
         private string _Correo_UNACH;
         private string _Nombre_Completo;
         private string _MesActivo;
         private string _Usu_TipoPermiso;
+        private string _Usuario;
+        private string _Usu_Central;
+        private string _Link_Foto;
+        private string _Usu_Nombre_Completo;
+        public string Link_Foto
+        {
+            get { return _Link_Foto; }
+            set { _Link_Foto = value; }
+        }
+
+        public string Usu_Central
+        {
+            get { return _Usu_Central; }
+            set { _Usu_Central = value; }
+        }
+        public string Usuario
+        {
+            get { return _Usuario; }
+            set { _Usuario = value; }
+        }
         public string Nombre_Completo
         {
             get { return _Nombre_Completo; }
@@ -87,7 +107,7 @@ namespace CapaEntidad
         {
             get { return _Titular; }
             set { _Titular = value; }
-        }        
+        }
         public string Usu_Ejercicio
         {
             get { return _Usu_Ejercicio.Trim(); }
@@ -100,7 +120,7 @@ namespace CapaEntidad
         }
 
         public string MesActivo
-        { 
+        {
             get { return _MesActivo; }
             set { _MesActivo = value.Trim(); }
         }
@@ -109,6 +129,12 @@ namespace CapaEntidad
         {
             get { return _Usu_Nombre.Trim(); }
             set { _Usu_Nombre = value.Trim(); }
+        }
+
+        public string Usu_Nombre_Completo
+        {
+            get { return _Usu_Nombre_Completo.Trim(); }
+            set { _Usu_Nombre_Completo = value.Trim(); }
         }
         public string CUsuario
         {

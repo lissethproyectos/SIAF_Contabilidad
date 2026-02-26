@@ -157,10 +157,11 @@ namespace SAF.Contabilidad
 
                     SesionUsu.CUsuario = Usuario.CUsuario;
                     SesionUsu.Usu_Nombre = Usuario.CUsuario;
-                    SesionUsu.Nombre_Completo = Nombre;
+                    SesionUsu.Nombre_Completo = Usuario.Nombre;
                     SesionUsu.Usu_Ejercicio = ddlEjercicio.SelectedValue;
                     SesionUsu.Usu_TipoUsu = Usuario.TipoUsu;
-                    SesionUsu.Correo_UNACH = txtUsario.Text;                    
+                    SesionUsu.Correo_UNACH = txtUsario.Text;
+                    SesionUsu.Link_Foto = Usuario.Link_Foto;
                     SesionUsu.Inicio = true;
                     Session["Usuario"] = SesionUsu;
                     return true;
@@ -175,6 +176,36 @@ namespace SAF.Contabilidad
             }
         }
 
+        public bool ValidarUsuarioExterno(string Nombre, ref string Verificador)
+        {
+            try
+            {
+                Usuario.Correo_UNACH = txtUsario.Text.ToUpper();
+                Usuario.Password = txtPassword.Text.ToUpper();
+                CNUsuario.ValidarUsuario(ref Usuario, ref Verificador);
+                if (Verificador == "0")
+                {
+
+                    SesionUsu.CUsuario = Usuario.CUsuario;
+                    SesionUsu.Usu_Nombre = Usuario.CUsuario;
+                    SesionUsu.Nombre_Completo = Usuario.Nombre;
+                    SesionUsu.Usu_Ejercicio = ddlEjercicio.SelectedValue;
+                    SesionUsu.Usu_TipoUsu = Usuario.TipoUsu;
+                    SesionUsu.Correo_UNACH = txtUsario.Text;
+                    SesionUsu.Link_Foto = Usuario.Link_Foto;
+                    SesionUsu.Inicio = true;
+                    Session["Usuario"] = SesionUsu;
+                    return true;
+                }
+                else
+                    return false;
+            }
+            catch (Exception ex)
+            {
+                Verificador = ex.Message;
+                return false;
+            }
+        }
 
 
 
@@ -215,7 +246,13 @@ namespace SAF.Contabilidad
                         lblError.Text = Verificador;
                 }
                 else
-                    lblError.Text = "No fue posible realizar la autenticación, correo o contraseña no validos.";
+                {
+                    bool Valido = ValidarUsuarioExterno(txtUsario.Text, ref Verificador);
+                    if (Valido == true)
+                        Response.Redirect("Inicio.aspx", false);
+                    else
+                        lblError.Text = "No fue posible realizar la autenticación, correo o contraseña no validos.";
+                }
             }
 
 

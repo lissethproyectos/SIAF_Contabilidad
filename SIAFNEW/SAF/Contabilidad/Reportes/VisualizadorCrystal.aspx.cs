@@ -10,6 +10,7 @@ using CrystalDecisions.Web;
 using CrystalDecisions.ReportSource;
 using System.IO;
 using CapaEntidad;
+using SAF.Contabilidad.Reportes;
 
 namespace SAF.Reportes
 {
@@ -197,15 +198,17 @@ namespace SAF.Reportes
                         report.SetParameterValue(0, Ejercicio); report.SetParameterValue(1, centro_contable); report.SetParameterValue(2, cuenta_contable); report.SetParameterValue(3, mes_inicial); report.SetParameterValue(4, mes_final); reporte_XLS();
                         break;
                     case "RP-014":
-                        if (Convert.ToInt32(SesionUsu.Usu_Ejercicio) >= 2022)
+                        if (Convert.ToInt32(SesionUsu.Usu_Ejercicio) >= 2024)
                             Reporte = "Contabilidad\\Reportes\\RP-014.rpt";
+                        else if (Convert.ToInt32(SesionUsu.Usu_Ejercicio) == 2022 || Convert.ToInt32(SesionUsu.Usu_Ejercicio) == 2023)
+                            Reporte = "Contabilidad\\Reportes\\RP-014-22.rpt";
                         else
                             Reporte = "Contabilidad\\Reportes\\RP-014-old.rpt";
                         reportes_dir();
                         report.SetParameterValue(2, Ejercicio); report.SetParameterValue(0, mes_inicial); report.SetParameterValue(1, mes_final); reporte_PDF();
                         break;
                     case "RP-014exc":
-                        if (Convert.ToInt32(SesionUsu.Usu_Ejercicio) >= 2022)
+                        if (Convert.ToInt32(SesionUsu.Usu_Ejercicio) >= 2024)
                             Reporte = "Contabilidad\\Reportes\\RP-014exc.rpt";
                         else
                             Reporte = "Contabilidad\\Reportes\\RP-014exc-old.rpt";
@@ -314,8 +317,18 @@ namespace SAF.Reportes
                         reportes_dir();
                         report.SetParameterValue(0, Ejercicio); report.SetParameterValue(1, centro_contable); report.SetParameterValue(2, mes_inicial); report.SetParameterValue(3, mes_final); report.SetParameterValue(4, tipo_p); report.SetParameterValue(5, status); reporte_PDF();
                         break;
+                    case "RP-005-lote-sincfdi":
+                        Reporte = "Contabilidad\\Reportes\\RP-005-lote-sincfdi.rpt";
+                        reportes_dir();
+                        report.SetParameterValue(0, Ejercicio); report.SetParameterValue(1, centro_contable); report.SetParameterValue(2, mes_inicial); report.SetParameterValue(3, mes_final); report.SetParameterValue(4, tipo_p); report.SetParameterValue(5, status); reporte_PDF();
+                        break;
                     case "RP-005-lote-exc":
                         Reporte = "Contabilidad\\Reportes\\RP-005-lote-exc.rpt";
+                        reportes_dir();
+                        report.SetParameterValue(0, Ejercicio); report.SetParameterValue(1, centro_contable); report.SetParameterValue(2, mes_inicial); report.SetParameterValue(3, mes_final); report.SetParameterValue(4, tipo_p); report.SetParameterValue(5, status); reporte_XLS();
+                        break;
+                    case "RP-005-lote-exc-sincfdi":
+                        Reporte = "Contabilidad\\Reportes\\RP-005-lote-exc-sincfdi.rpt";
                         reportes_dir();
                         report.SetParameterValue(0, Ejercicio); report.SetParameterValue(1, centro_contable); report.SetParameterValue(2, mes_inicial); report.SetParameterValue(3, mes_final); report.SetParameterValue(4, tipo_p); report.SetParameterValue(5, status); reporte_XLS();
                         break;
@@ -530,6 +543,20 @@ namespace SAF.Reportes
                         report.SetParameterValue(0, Ejercicio);
                         report.SetParameterValue(1, mes_inicial);
                         report.SetParameterValue(2, mes_final);
+                        reporte_XLS();
+                        break;
+                    case "RP_CFDISPartidas":
+                        Reporte = "Contabilidad\\Reportes\\RP_CFDISPartidas.rpt";
+                        reportes_dir();
+                        report.SetParameterValue(0, parametro1);
+                        report.SetParameterValue(1, parametro2);
+                        reporte_PDF();
+                        break;
+                    case "RP_CFDISPartidasxls":
+                        Reporte = "Contabilidad\\Reportes\\RP_CFDISPartidasxls.rpt";
+                        reportes_dir();
+                        report.SetParameterValue(0, parametro1);
+                        report.SetParameterValue(1, parametro2);
                         reporte_XLS();
                         break;
 

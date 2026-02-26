@@ -26,10 +26,10 @@ namespace SAF.Contabilidad.Form
             {
                 Cargarcombos();
                 CargarGrid_view_inhabiles();
-                if (SesionUsu.Usu_TipoUsu != "3")
-                    grvInhabiles.Visible = false;
-                else
+                if (SesionUsu.Usu_TipoUsu == "3" || SesionUsu.Usu_TipoUsu == "2")
                     grvInhabiles.Visible = true;
+                else
+                    grvInhabiles.Visible = false;
 
             }
         }

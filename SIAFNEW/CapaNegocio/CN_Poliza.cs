@@ -7,6 +7,7 @@ using System.Data;
 using System.Web.UI;
 using CapaEntidad;
 using CapaDatos;
+using System.Collections;
 
 
 namespace CapaNegocio
@@ -27,6 +28,21 @@ namespace CapaNegocio
                 throw new Exception(ex.Message);
             }
         }
+
+        public string ValidarCta1123(string Centro_Contable, string Cuenta, ref string Verificador)
+        {
+            string Existe = "N";
+            try
+            {
+                CD_Poliza CDPoliza = new CD_Poliza();
+                Existe = CDPoliza.ValidarCta1123(Centro_Contable, Cuenta, ref Verificador);
+                return Existe;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
         public void PolizaConsultaGrid(ref Poliza ObjPoliza, String FechaInicial, String FechaFinal, String Buscar, String TipoUsu, ref List<Poliza> List)
         {
             try
@@ -40,12 +56,12 @@ namespace CapaNegocio
                 throw new Exception(ex.Message);
             }
         }
-        public void GenPolizasAuto(int Ejercicio,  string Mes, string Tipo, ref int TotalPolizasGen, ref string Verificador)
+        public void GenPolizasAuto(int Ejercicio,  string FechaIni, string FechaFin, string Tipo, ref int TotalPolizasGen, ref string Verificador)
         {
             try
             {
                 CD_Poliza CDPoliza = new CD_Poliza();
-                CDPoliza.GenPolizasAuto(Ejercicio, Mes, Tipo, ref TotalPolizasGen, ref Verificador);
+                CDPoliza.GenPolizasAuto(Ejercicio, FechaIni, FechaFin, Tipo, ref TotalPolizasGen, ref Verificador);
 
             }
             catch (Exception ex)
@@ -54,12 +70,26 @@ namespace CapaNegocio
             }
         }
 
-        public void EliminarPolizasAuto(int Ejercicio, string Mes, string Tipo, ref string Verificador)
+        public void EliminarPolizasAuto(int Ejercicio, string FechaIni, string FechaFin, string Tipo, ref string Verificador)
         {
             try
             {
                 CD_Poliza CDPoliza = new CD_Poliza();
-                CDPoliza.EliminarPolizasAuto(Ejercicio, Mes, Tipo, ref Verificador);
+                CDPoliza.EliminarPolizasAuto(Ejercicio, FechaIni, FechaFin, Tipo, ref Verificador);
+
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+
+        public void EditarFechas(int Ejercicio, string FechaIni, string FechaFin, string Tipo, string FechaNueva, ref string Verificador)
+        {
+            try
+            {
+                CD_Poliza CDPoliza = new CD_Poliza();
+                CDPoliza.EliminarPolizasAuto(Ejercicio, FechaIni, FechaFin, Tipo, ref Verificador);
 
             }
             catch (Exception ex)
@@ -74,6 +104,21 @@ namespace CapaNegocio
                 CD_Poliza CDPoliza = new CD_Poliza();
                 CDPoliza.PolizaConsultaGrid_Min(ref ObjPoliza, FechaInicial, FechaFinal, Buscar, TipoUsu, ref List, ref List2);
 
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+
+        public List<Poliza> lstPolizas()
+        {
+            List<Poliza> lst = new List<Poliza>();
+            try
+            {
+                CD_Poliza CDPoliza = new CD_Poliza();
+                lst = CDPoliza.lstPolizas();
+                return lst;
             }
             catch (Exception ex)
             {
@@ -155,12 +200,12 @@ namespace CapaNegocio
                 throw new Exception(ex.Message);
             }
         }
-        public void PolizasCjaConsultaGrid(Poliza objPoliza, string Tipo, ref List<Poliza> List)
+        public void PolizasCjaConsultaGrid(Poliza objPoliza, string FechaIni, string FechaFin, string Tipo, ref List<Poliza> List)
         {
             try
             {
                 CD_Poliza CDPasivo = new CD_Poliza();
-                CDPasivo.PolizasCjaConsultaGrid(objPoliza, Tipo, ref List);
+                CDPasivo.PolizasCjaConsultaGrid(objPoliza, FechaIni, FechaFin, Tipo, ref List);
 
             }
             catch (Exception ex)
@@ -218,6 +263,33 @@ namespace CapaNegocio
                 throw new Exception(ex.Message);
             }
         }
+
+        public void ListOficios(Poliza objPoliza, ref List<Poliza_Oficio> lstOficios)
+        {
+            try
+            {
+                CD_Poliza CDPasivo = new CD_Poliza();
+                CDPasivo.ListOficios(objPoliza, ref lstOficios);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+
+        public void ListCFDIS(Poliza objPoliza, ref List<Poliza_CFDI> lstCFDIS)
+        {
+            try
+            {
+                CD_Poliza CDPasivo = new CD_Poliza();
+                CDPasivo.ListCFDIS(objPoliza, ref lstCFDIS);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+
         public void PolizaEditar(ref Poliza ObjPoliza, ref string Verificador)
         {
             try

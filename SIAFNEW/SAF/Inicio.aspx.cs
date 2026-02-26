@@ -7,6 +7,7 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using System.Windows.Interop;
 
 namespace SAF
 {
@@ -45,16 +46,17 @@ namespace SAF
                 Objinformativa.usuario = SesionUsu.Usu_Nombre;
                 Objinformativa.ejercicio = SesionUsu.Usu_Ejercicio;
                 CNInformativa.Consultar_Mensajes(SesionUsu.Usu_Nombre, 15361, ref lstComun);
-
-                if (lstComun.Count >= 1)
+                if (lstComun.Count > 0)
                 {
-                    lblMsg_Observaciones.Text = string.Empty;
-                    foreach (Comun lst in lstComun)
+                    foreach (var c in lstComun)
                     {
-                        lblMsg_Observaciones.Text = lblMsg_Observaciones.Text + "<br />" + lst.Descripcion;
+                        lblMsg_Observaciones.Text = lblMsg_Observaciones.Text + "</BR></BR>" + HttpUtility.HtmlDecode(c.Descripcion);
+                        //ScriptManager.RegisterStartupScript(this.Page, Page.GetType(), "modal", "mostrar_modal( 0, 'paso');", true);  //lblMsjFam.Text = Verificador;
+
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "ShowPopupAviso", "$('#modalAviso').modal('show')", true);
+
+
                     }
-                    //ModalPopupExtender.Show();
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "ShowPopupAviso", "$('#modalAviso').modal('show')", true);
                 }
 
             }

@@ -40,6 +40,7 @@ namespace CapaDatos
                     ObjPolizaDet.Cargo = Convert.ToDouble(dr.GetValue(4));
                     ObjPolizaDet.Abono = Convert.ToDouble(dr.GetValue(5));
                     ObjPolizaDet.Numero_Movimiento = Convert.ToInt32(dr.GetValue(3));
+                    ObjPolizaDet.Status = Convert.ToString(dr.GetValue(6));
                     List.Add(ObjPolizaDet);
                 }
                 dr.Close();

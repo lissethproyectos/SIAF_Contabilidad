@@ -299,6 +299,7 @@ namespace CapaDatos
                     ObjConciliacion = new Poliza_Conciliacion();                    
                     ObjConciliacion.NombreArchivoPDF = Convert.ToString(dr.GetValue(0));
                     ObjConciliacion.Ruta_PDF = "~/AdjuntosTemp/" + Convert.ToString(dr.GetValue(0));
+                    ObjConciliacion.Usuario= Convert.ToString(dr.GetValue(1));
                     List.Add(ObjConciliacion);
                 }
                 dr.Close();
@@ -533,7 +534,7 @@ namespace CapaDatos
                 CDDatos.LimpiarOracleCommand(ref cmm);
             }
         }
-        public void ConciliacionEliminar(Poliza_Conciliacion ObjConciliacion, ref string Verificador)
+        public void ConciliacionEliminar(Poliza_Conciliacion ObjConciliacion, string usuario, string motivo, ref string Verificador)
         {
             CD_Datos CDDatos = new CD_Datos();
             OracleCommand Cmd = null;
@@ -541,8 +542,8 @@ namespace CapaDatos
             {
 
 
-                string[] ParametrosIn = { "P_ID_ENC" };
-                object[] Valores = { ObjConciliacion.IdEnc
+                string[] ParametrosIn = { "P_ID_ENC", "P_USUARIO", "P_MOTIVO" };
+                object[] Valores = { ObjConciliacion.IdEnc, usuario, motivo
             };
                 string[] ParametrosOut ={
                                           "P_BANDERA"
@@ -622,8 +623,8 @@ namespace CapaDatos
                 Poliza_Conciliacion objPolizaAdj = new Poliza_Conciliacion();
                 try
                 {
-                    String[] Parametros = { "P_ID_ENC", "P_ARCHIVO" };
-                    object[] Valores = { objConciliacion.IdEnc, lstAdjuntos[i].NombreArchivoPDF};
+                    String[] Parametros = { "P_ID_ENC", "P_ARCHIVO", "P_USUARIO" };
+                    object[] Valores = { objConciliacion.IdEnc, lstAdjuntos[i].NombreArchivoPDF, lstAdjuntos[i].Usuario };
                     String[] ParametrosOut = { "p_Bandera" };
                     Cmd = CDDatos.GenerarOracleCommand("INS_SAF_CONCIALIACION_ADJ", ref Verificador, Parametros, Valores, ParametrosOut);
 

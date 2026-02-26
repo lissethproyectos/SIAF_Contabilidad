@@ -45,6 +45,36 @@ namespace CapaDatos
                 CDDatos.LimpiarOracleCommand(ref Cmd);
             }
         }
+        public string ValidarCta1123(string Centro_Contable, string Cuenta, ref string Verificador)
+        {
+            CD_Datos CDDatos = new CD_Datos();
+            OracleCommand Cmd = null;
+            string Existe = "N";
+            try
+            {
+                String[] Parametros = { "P_CENTRO_CONTABLE", "P_CUENTA" };
+                object[] Valores = { Centro_Contable, Cuenta };
+                String[] ParametrosOut = { "P_BANDERA", "P_EXISTE" };
+
+                Cmd = CDDatos.GenerarOracleCommand("VERIFICA_CTA_1123_2", ref Verificador, Parametros, Valores, ParametrosOut);
+                //if (Verificador == "0")
+                //{
+                Existe = Convert.ToString(Cmd.Parameters["P_EXISTE"].Value);
+                return Existe;
+                //}
+                //else
+                //  return "N";
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+            finally
+            {
+                CDDatos.LimpiarOracleCommand(ref Cmd);
+            }
+        }
+
         public void PolizaConsultaGrid(ref Poliza ObjPoliza, String FechaInicial, String FechaFinal, String Buscar, String TipoUsu, ref List<Poliza> List)
         {
             CD_Datos CDDatos = new CD_Datos();
@@ -162,15 +192,15 @@ namespace CapaDatos
             }
         }
 
-        public void PolizasCjaConsultaGrid(Poliza objPoliza, string Tipo, ref List<Poliza> List)
+        public void PolizasCjaConsultaGrid(Poliza objPoliza, string FechaIni, string FechaFin, string Tipo, ref List<Poliza> List)
         {
             CD_Datos CDDatos = new CD_Datos();
             OracleCommand cmm = null;
             try
             {
                 OracleDataReader dr = null;
-                String[] Parametros = { "P_Mes_Anio", "P_Tipo" };
-                String[] Valores = { objPoliza.Mes_anio, Tipo };
+                String[] Parametros = { "P_Fecha_Ini", "P_Fecha_Fin", "P_Tipo" };
+                String[] Valores = { FechaIni, FechaFin, Tipo };
                 cmm = CDDatos.GenerarOracleCommandCursor("pkg_contabilidad.Obt_Grid_Polizas_Caja", ref dr, Parametros, Valores);
 
 
@@ -202,21 +232,20 @@ namespace CapaDatos
             }
         }
 
-        public void GenPolizasAuto(int Ejercicio, string Mes, string Tipo, ref int TotalPolizasGen, ref string Verificador)
+        public void GenPolizasAuto(int Ejercicio, string FechaIni, string FechaFin, string Tipo, ref int TotalPolizasGen, ref string Verificador)
         {
             CD_Datos CDDatos = new CD_Datos();
             OracleCommand Cmd = null;
             try
             {
-                String[] Parametros = { "P_EJERCICIO", "P_MES_ANIO" };
-                object[] Valores = { Ejercicio, Mes };
+                String[] Parametros = { "P_EJERCICIO", "P_FECHA_INICIAL", "P_FECHA_FINAL" };
+                object[] Valores = { Ejercicio, FechaIni, FechaFin };
                 String[] ParametrosOut = { "P_BANDERA" };
                 if (Tipo == "01")
                     Cmd = CDDatos.GenerarOracleCommand("GNR_POLIZAS_INGRESOS", ref Verificador, Parametros, Valores, ParametrosOut);
                 else
-                    Cmd = CDDatos.GenerarOracleCommand("GNR" +
-                        "_POLIZAS_RENDIMIENTOS", ref Verificador, Parametros, Valores, ParametrosOut);
-                
+                    Cmd = CDDatos.GenerarOracleCommand("GNR_POLIZAS_RENDIMIENTOS", ref Verificador, Parametros, Valores, ParametrosOut);
+
             }
             catch (Exception ex)
             {
@@ -228,17 +257,44 @@ namespace CapaDatos
             }
         }
 
-        public void EliminarPolizasAuto(int Ejercicio, string Mes, string Tipo, ref string Verificador)
+        public void EliminarPolizasAuto(int Ejercicio, string FechaIni, string FechaFin, string Tipo, ref string Verificador)
         {
             CD_Datos CDDatos = new CD_Datos();
             OracleCommand Cmd = null;
             try
             {
-                String[] Parametros = { "P_EJERCICIO", "P_MES_ANIO" };
-                object[] Valores = { Ejercicio, Mes };
+                //String[] Parametros = { "P_EJERCICIO", "P_MES_ANIO" };
+                String[] Parametros = { "P_EJERCICIO", "P_FECHA_INICIAL", "P_FECHA_FINAL" };
+                object[] Valores = { Ejercicio, FechaIni, FechaFin };
                 String[] ParametrosOut = { "P_BANDERA" };
                 if (Tipo == "01")
                     Cmd = CDDatos.GenerarOracleCommand("DEL_POLIZAS_INGRESOS_CAJAGRAL", ref Verificador, Parametros, Valores, ParametrosOut);
+                else
+                    Cmd = CDDatos.GenerarOracleCommand("DEL_POLIZAS_REND_CAJAGRAL", ref Verificador, Parametros, Valores, ParametrosOut);
+
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+            finally
+            {
+                CDDatos.LimpiarOracleCommand(ref Cmd);
+            }
+        }
+
+        public void EditarFechas(int Ejercicio, string FechaIni, string FechaFin, string Tipo, string FechaNueva, ref string Verificador)
+        {
+            CD_Datos CDDatos = new CD_Datos();
+            OracleCommand Cmd = null;
+            try
+            {
+                //String[] Parametros = { "P_EJERCICIO", "P_MES_ANIO" };
+                String[] Parametros = { "P_EJERCICIO", "P_FECHA_INICIAL", "P_FECHA_FINAL" };
+                object[] Valores = { Ejercicio, FechaIni, FechaFin };
+                String[] ParametrosOut = { "P_BANDERA" };
+                if (Tipo == "01")
+                    Cmd = CDDatos.GenerarOracleCommand("UPD_FECHAS_INGRESOS_CAJAGRAL", ref Verificador, Parametros, Valores, ParametrosOut);
                 else
                     Cmd = CDDatos.GenerarOracleCommand("DEL_POLIZAS_REND_CAJAGRAL", ref Verificador, Parametros, Valores, ParametrosOut);
 
@@ -272,7 +328,7 @@ namespace CapaDatos
                 while (dr.Read())
                 {
 
-                    cont=cont+1;
+                    cont = cont + 1;
                     ObjPoliza = new Poliza();
                     ObjPoliza.IdPoliza = Convert.ToInt32(dr.GetValue(0));
                     ObjPoliza.Numero_poliza = Convert.ToString(dr.GetValue(1));
@@ -284,7 +340,7 @@ namespace CapaDatos
                     ObjPoliza.Status = Convert.ToString(dr.GetValue(7));
                     ObjPoliza.Opcion_Copiar = Convert.ToString(dr.GetValue(8)) == "MC" ? (Centro_Contable == "00000" || Convert.ToString(dr.GetValue(12)) == "S") ? false : true : false;
                     ObjPoliza.Opcion_Copiar2 = Convert.ToString(dr.GetValue(8)) == "MC" ? (Centro_Contable == "00000" || Convert.ToString(dr.GetValue(12)) == "S") ? true : false : true;
-
+                    string cargo = Convert.ToString(dr.GetValue(9));
                     ObjPoliza.Tot_Cargo = Convert.ToDouble(dr.GetValue(9));
                     ObjPoliza.Tot_Abono = Convert.ToDouble(dr.GetValue(10));
                     ObjPoliza.Cedula_numero = Convert.ToString(dr.GetValue(11));
@@ -418,7 +474,7 @@ namespace CapaDatos
 
 
                     ObjPoliza.Validar_Total_CFDI = (Convert.ToString(dr.GetValue(21)) == "S") ? true : false;
-                    if(cont<=2500)
+                    if (cont <= 2500)
                         List.Add(ObjPoliza);
                     else
                         List2.Add(ObjPoliza);
@@ -437,6 +493,34 @@ namespace CapaDatos
             finally
             {
                 CDDatos.LimpiarOracleCommand(ref cmm);
+            }
+        }
+
+        public List<Poliza> lstPolizas()
+        {
+            CD_Datos CDDatos = new CD_Datos();
+            OracleCommand cmm = null;
+            List<Poliza> lst = new List<Poliza>();
+            Poliza ObjPoliza = new Poliza();
+            try
+            {
+                OracleDataReader dr = null;
+                cmm = CDDatos.GenerarOracleCommandCursor("pkg_contabilidad.Obt_List_Polizas_Auditoria", ref dr);
+
+                
+                while (dr.Read())
+                {
+
+                    ObjPoliza = new Poliza();
+                    ObjPoliza.IdPoliza = Convert.ToInt32(dr.GetValue(0));
+                    ObjPoliza.Key_poliza = Convert.ToString(dr.GetValue(1));
+                    lst.Add(ObjPoliza);
+                }
+                return lst;
+            }
+            catch 
+            {
+                return null;
             }
         }
 
@@ -518,6 +602,7 @@ namespace CapaDatos
                                           "P_TIPO_DOCUMENTO",
                                           "P_CLASIFICACION",
                                           "P_VALIDA_TOT_CFDI",
+                                          "P_FORMA_PAGO",
                                           "P_BANDERA"
                 };
 
@@ -541,6 +626,7 @@ namespace CapaDatos
                     ObjPoliza.Tipo_Documento = Convert.ToString(Cmd.Parameters["P_TIPO_DOCUMENTO"].Value);
                     ObjPoliza.Clasificacion = Convert.ToString(Cmd.Parameters["P_CLASIFICACION"].Value);
                     ObjPoliza.Validar_Total_CFDI = true;
+                    ObjPoliza.Forma_Pago = Convert.ToString(Cmd.Parameters["P_FORMA_PAGO"].Value);
                     //if (Convert.ToString(Cmd.Parameters["P_VALIDA_TOT_CFDI"].Value) == "S")
                     //    ObjPoliza.Validar_Total_CFDI = true;
                     //else
@@ -658,6 +744,8 @@ namespace CapaDatos
                     objPasivo.proyecto = Convert.ToString(dr.GetValue(14));
                     objPasivo.id_beneficiario = Convert.ToString(dr.GetValue(8));
                     objPasivo.beneficiario = Convert.ToString(dr.GetValue(15));
+                    objPasivo.numero_factura = Convert.ToString(dr.GetValue(17));
+
                     lstPasivos.Add(objPasivo);
                 }
                 dr.Close();
@@ -671,6 +759,70 @@ namespace CapaDatos
                 CDDatos.LimpiarOracleCommand(ref cmm);
             }
         }
+
+        public void ListOficios(Poliza objPoliza, ref List<Poliza_Oficio> lstOficios)
+        {
+            CD_Datos CDDatos = new CD_Datos();
+            OracleCommand cmm = null;
+            try
+            {
+                OracleDataReader dr = null;
+
+
+                string[] Parametros = { "P_EJERCICIO", "P_MES_ANIO", "P_CENTRO_CONTABLE" };
+                object[] Valores = { objPoliza.Ejercicio, objPoliza.Mes_anio, objPoliza.Centro_contable };
+
+                cmm = CDDatos.GenerarOracleCommandCursor("pkg_contabilidad.Obt_List_Oficios", ref dr, Parametros, Valores);
+                while (dr.Read())
+                {
+                    Poliza_Oficio objPolizaOficio = new Poliza_Oficio();
+                    objPolizaOficio.Ruta_Oficio = Convert.ToString(dr.GetValue(0));
+                    lstOficios.Add(objPolizaOficio);
+                }
+                dr.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+            finally
+            {
+                CDDatos.LimpiarOracleCommand(ref cmm);
+            }
+        }
+
+        public void ListCFDIS(Poliza objPoliza, ref List<Poliza_CFDI> lstCFDIS)
+        {
+            CD_Datos CDDatos = new CD_Datos();
+            OracleCommand cmm = null;
+            try
+            {
+                OracleDataReader dr = null;
+
+
+                string[] Parametros = { "P_EJERCICIO", "P_MES_ANIO", "P_CENTRO_CONTABLE" };
+                object[] Valores = { objPoliza.Ejercicio, objPoliza.Mes_anio, objPoliza.Centro_contable };
+
+                cmm = CDDatos.GenerarOracleCommandCursor("pkg_contabilidad.Obt_List_CFDIS", ref dr, Parametros, Valores);
+                while (dr.Read())
+                {
+                    Poliza_CFDI objPolizaCFDI = new Poliza_CFDI();
+                    objPolizaCFDI.Ruta_XML = Convert.ToString(dr.GetValue(0));
+                    objPolizaCFDI.Ruta_PDF = Convert.ToString(dr.GetValue(1));
+                    lstCFDIS.Add(objPolizaCFDI);
+                }
+                dr.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+            finally
+            {
+                CDDatos.LimpiarOracleCommand(ref cmm);
+            }
+        }
+
         public void PolizaInsertar(ref Poliza ObjPoliza, ref string Verificador)
         {
             CD_Datos CDDatos = new CD_Datos();
@@ -681,11 +833,11 @@ namespace CapaDatos
                 String[] Parametros = { "P_EJERCICIO", "P_NUMERO_POLIZA", "P_CENTRO_CONTABLE", "P_TIPO", "P_CONCEPTO", "P_FECHA", "P_STATUS",
                                         "P_TIPO_CAPTURA","P_ALTA_USUARIO","P_CHEQUE_CUENTA","P_CHEQUE_NUMERO","P_CHEQUE_IMPORTE","P_CEDULA_NUMERO",
                                         "P_BENEFICIARIO", "P_CFDI", "P_OFICIO_AUTORIZACION","P_TIPO_DOCUMENTO", "P_CLASIFICACION", "P_ID_CEDULA",
-                                        "P_VALIDA_TOT_CFDI"};
+                                        "P_VALIDA_TOT_CFDI", "P_FORMA_PAGO"};
                 object[] Valores = {    ObjPoliza.Ejercicio, ObjPoliza.Numero_poliza, ObjPoliza.Centro_contable, ObjPoliza.Tipo, ObjPoliza.Concepto,
                                         ObjPoliza.Fecha, ObjPoliza.Status, ObjPoliza.Tipo_captura, ObjPoliza.Alta_usuario, ObjPoliza.Cheque_cuenta,
                                         ObjPoliza.Cheque_numero,ObjPoliza.Cheque_importe,ObjPoliza.Cedula_numero,ObjPoliza.Beneficiario,ObjPoliza.CFDI,
-                                        ObjPoliza.Oficio_Autorizacion,ObjPoliza.Tipo_Documento,ObjPoliza.Clasificacion,ObjPoliza.IdCedula, "N"};
+                                        ObjPoliza.Oficio_Autorizacion,ObjPoliza.Tipo_Documento,ObjPoliza.Clasificacion,ObjPoliza.IdCedula, "N", ObjPoliza.Forma_Pago};
                 String[] ParametrosOut = { "p_Bandera", "p_id_poliza" };
 
                 //Cmd = CDDatos.GenerarOracleCommand("ins_saf_polizas2", ref Verificador, Parametros, Valores, ParametrosOut);
@@ -743,7 +895,7 @@ namespace CapaDatos
                         "P_ID_CUENTA", "P_CUENTA",
                         "P_ID_FUENTE", "P_FUENTE",
                         "P_ID_PROYECTO", "P_PROYECTO",
-                        "P_ID_BENEFICIARIO", "P_BENEFICIARIO", "P_IMPORTE", "P_FORMATO" };
+                        "P_ID_BENEFICIARIO", "P_BENEFICIARIO", "P_IMPORTE", "P_FORMATO", "P_NUM_FACTURA" };
                     object[] Valores = { lstPasivos[i].ejercicio, lstPasivos[i].centro_contable,
                         lstPasivos[i].id_cedula, lstPasivos[i].cedula,
                         lstPasivos[i].id_poliza, lstPasivos[i].poliza,
@@ -751,7 +903,7 @@ namespace CapaDatos
                         lstPasivos[i].id_fuente, lstPasivos[i].fuente,
                         lstPasivos[i].id_proyecto, lstPasivos[i].proyecto,
                         lstPasivos[i].id_beneficiario, lstPasivos[i].beneficiario,
-                        lstPasivos[i].importe, lstPasivos[i].formato };
+                        lstPasivos[i].importe, lstPasivos[i].formato, lstPasivos[i].numero_factura };
                     String[] ParametrosOut = { "p_Bandera" };
                     Cmd = CDDatos.GenerarOracleCommand("INS_SAF_PASIVOS", ref Verificador, Parametros, Valores, ParametrosOut);
                 }
@@ -775,10 +927,10 @@ namespace CapaDatos
             try
             {
                 String[] Parametros = { "P_ID_PASIVO", "P_CEDULA", "P_ID_POLIZA", "P_CUENTA",
-                    "P_FUENTE", "P_PROYECTO", "P_BENEFICIARIO", "P_IMPORTE"};
+                    "P_FUENTE", "P_PROYECTO", "P_BENEFICIARIO", "P_NUM_FACTURA", "P_IMPORTE"};
                 object[] Valores = { Convert.ToInt32(ObjPasivo.id_pasivo),  ObjPasivo.id_cedula,
-                    ObjPasivo.id_poliza, ObjPasivo.cuenta, ObjPasivo.fuente, ObjPasivo.proyecto, ObjPasivo.beneficiario,
-                    ObjPasivo.importe
+                    ObjPasivo.id_poliza, ObjPasivo.cuenta, ObjPasivo.fuente, ObjPasivo.proyecto, 
+                    ObjPasivo.beneficiario, ObjPasivo.numero_factura, ObjPasivo.importe
                 };
                 String[] ParametrosOut = { "p_Bandera" };
                 Cmd = CDDatos.GenerarOracleCommand("UPD_SAF_PASIVOS", ref Verificador, Parametros, Valores, ParametrosOut);
@@ -823,11 +975,11 @@ namespace CapaDatos
                 String[] Parametros = { "P_ID_POLIZA","P_NUMERO_POLIZA", "P_CENTRO_CONTABLE", "P_TIPO", "P_CONCEPTO", "P_FECHA",
                                         "P_STATUS", "P_TIPO_CAPTURA","P_MODIFICACION_USUARIO", "P_CHEQUE_CUENTA","P_CHEQUE_NUMERO",
                                         "P_CHEQUE_IMPORTE","P_CEDULA_NUMERO","P_BENEFICIARIO","P_CFDI","P_OFICIO_AUTORIZACION",
-                                        "P_TIPO_DOCUMENTO", "P_CLASIFICACION", "P_ID_CEDULA", "P_VALIDA_TOT_CFDI"};
+                                        "P_TIPO_DOCUMENTO", "P_CLASIFICACION", "P_ID_CEDULA", "P_VALIDA_TOT_CFDI", "P_FORMA_PAGO"};
                 object[] Valores = {    ObjPoliza.IdPoliza,ObjPoliza.Numero_poliza, ObjPoliza.Centro_contable, ObjPoliza.Tipo,
                                         ObjPoliza.Concepto, ObjPoliza.Fecha, ObjPoliza.Status, ObjPoliza.Tipo_captura, ObjPoliza.Modificacion_usuario,
                                         ObjPoliza.Cheque_cuenta,ObjPoliza.Cheque_numero,ObjPoliza.Cheque_importe,ObjPoliza.Cedula_numero,ObjPoliza.Beneficiario,
-                    ObjPoliza.CFDI,ObjPoliza.Oficio_Autorizacion, ObjPoliza.Tipo_Documento, ObjPoliza.Clasificacion, ObjPoliza.IdCedula, ValidaCFDI};
+                    ObjPoliza.CFDI,ObjPoliza.Oficio_Autorizacion, ObjPoliza.Tipo_Documento, ObjPoliza.Clasificacion, ObjPoliza.IdCedula, ValidaCFDI, ObjPoliza.Forma_Pago};
                 String[] ParametrosOut = { "p_Bandera" };
                 //Cmd = CDDatos.GenerarOracleCommand("UPD_SAF_POLIZAS2", ref Verificador, Parametros, Valores, ParametrosOut);
                 Cmd = CDDatos.GenerarOracleCommand("UPD_SAF_POLIZAS", ref Verificador, Parametros, Valores, ParametrosOut);

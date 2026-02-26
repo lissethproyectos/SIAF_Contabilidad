@@ -3,50 +3,7 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
-    <link type="image/x-icon" href="https://sysweb.unach.mx/resources/imagenes/favicon.ico" rel="shortcut icon" />
-
-    <title>SIAF | Sysweb</title>
-    <link rel="stylesheet" href="https://sysweb.unach.mx/resources/css/StyleCOIN.css" />
-    <link rel="stylesheet" href="~/bootstrap/css/bootstrap.min.css" />
-    <link rel="stylesheet" type="text/css" href="~/bootstrap/css/mdb.css" />
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" />
     <link href="https://sysweb.unach.mx/resources/css/modal.css" type="text/css" rel="stylesheet" />
-
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-    <script src="https://sysweb.unach.mx/ingresos/bootstrap/js/bootstrap.js"></script>
-    <script src="../../bootstrap/js/bootstrap.min.js"></script>
-    <script src="../../Scripts/bootbox.min.js"></script>
-<%--    <script src="../../Scripts/popper.js"></script>--%>
-
-    <%--PARA EL POP UP--%>
-    <script type="text/javascript" src="https://sysweb.unach.mx/resources/js/index.js" charset="iso-8859-1"></script>
-    <%--TERMINA PARA EL POP UP--%>
-
-    <script language='javascript' type='text/javascript'>
-        var arriba;
-        function subir() {
-            if (document.body.scrollTop != 0 || document.documentElement.scrollTop != 0) {
-                window.scrollBy(0, -5);
-                arriba = setTimeout('subir()', 10);
-            }
-            else clearTimeout(arriba);
-        }
-
-
-        window.history.forward();
-        function noBack() {
-            window.history.forward();
-        }
-
-    </script>
-
-    <%--PARA EL POP UP--%>
-    <link href="https://sysweb.unach.mx/resources/css/modal.css" type="text/css" rel="stylesheet" />
-    <script type="text/javascript" src="https://sysweb.unach.mx/resources/js/index.js" charset="iso-8859-1"></script>
-    <%--TERMINA PARA EL POP UP--%>
 
     <style>
         .ajax__myTab .ajax__tab_body a {
@@ -98,6 +55,20 @@
            
 
     </style>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link type="image/x-icon" href="https://sysweb.unach.mx/resources/imagenes/favicon.ico" rel="shortcut icon" />
+
+    <title>SIAF | Sysweb</title>
+    <link rel="stylesheet" href="https://sysweb.unach.mx/resources/css/StyleCOIN.css" />
+    <link rel="stylesheet" href="~/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="~/bootstrap/css/mdb.css" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <link href="https://sysweb.unach.mx/resources/css/modal.css" type="text/css" rel="stylesheet" />
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://sysweb.unach.mx/ingresos/bootstrap/js/bootstrap.js"></script>
     <asp:ContentPlaceHolder ID="HeadContent" runat="server">
     </asp:ContentPlaceHolder>
 
@@ -193,8 +164,9 @@
                         </asp:UpdateProgress>
                         <asp:UpdatePanel ID="UpdatePanel10" runat="server">
                             <ContentTemplate>
-                                <asp:DropDownList ID="ddlUsu_Ejercicio" runat="server"
-                                    CssClass="fondo_label_login">
+                                <div class="input-group">
+                                    <asp:DropDownList ID="ddlUsu_Ejercicio" runat="server"
+                                    CssClass="form-control">
                                     <asp:ListItem>2021</asp:ListItem>
                                     <asp:ListItem>2020</asp:ListItem>
                                     <asp:ListItem>2019</asp:ListItem>
@@ -208,7 +180,9 @@
                                     <asp:ListItem>2011</asp:ListItem>
                                     <asp:ListItem>2010</asp:ListItem>
                                 </asp:DropDownList>
+                                    &nbsp;
                                 <asp:Button ID="BusyBoxButton1" runat="server" Text="Cambiar" OnClick="BusyBoxButton1_Click" CssClass="btn4" />
+                                    </div>
                             </ContentTemplate>
                         </asp:UpdatePanel>
                     </div>

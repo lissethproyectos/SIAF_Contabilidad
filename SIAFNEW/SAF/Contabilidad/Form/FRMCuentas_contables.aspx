@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="FRMCuentas_contables.aspx.cs" Inherits="SAF.Rep.FRMCuentas_contables" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site1.Master" AutoEventWireup="true" CodeBehind="FRMCuentas_contables.aspx.cs" Inherits="SAF.Rep.FRMCuentas_contables" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
     <script src="../../Scripts/DataTables/jquery.dataTables.min.js"></script>
@@ -70,7 +70,7 @@
                 font-size: 20px;
                 font-family: 'Slabo 27px', serif;
                 font-weight: bold;
-                color: #3fc199;
+                color: #b1a234;
             }
 
         .card-block {
@@ -165,10 +165,41 @@
                 transform: rotate(360deg);
             }
         }
+
+
+        .nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link.active {
+    color: #495057;
+    background-color: #f0f0f0;
+    border-color: #cbcccd #cbcccd #f0f0f0;
+}
+        .tab-content{
+             border-color: #cbcccd;
+        }
+
+        .nav-tabs .nav-link {
+    border: 1px solid #e1dddd;
+    border-top-left-radius: 0.25rem;
+    border-top-right-radius: 0.25rem;
+    font-size: 13px;
+    background-color: #f0f0f0;
+    color: #9fa4a9;
+}
+
+        .tab-content {
+    border-color: #cbcccd;
+    border-right-style: solid;
+    border-left-style: solid;
+    border-bottom-style: solid;
+    border-right-width: thin;
+        border-left-width: thin;
+                border-bottom-width: thin;
+
+}
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
     <div class="container-fluid">
+                
         <div class="row">
             <div class="col">
                 <ul class="nav nav-tabs" id="myTab" role="tablist">
@@ -223,7 +254,7 @@
                                 <div class="col-md-2">
                                     <asp:UpdatePanel ID="UpdatePanel13" runat="server">
                                         <ContentTemplate>
-                                            <asp:Button ID="bttnBuscar" runat="server" Text="Ver Cuentas" CssClass="btn btn-primary" OnClick="DDLCentro_Contable_SelectedIndexChanged1" />
+                                            <asp:Button ID="bttnBuscar" runat="server" Text="Ver Cuentas" CssClass="btn btn-info" OnClick="DDLCentro_Contable_SelectedIndexChanged1" />
                                         </ContentTemplate>
                                     </asp:UpdatePanel>
                                 </div>
@@ -285,21 +316,23 @@
                                                 <div class="col-md-10">
                                                     <asp:UpdatePanel ID="UpdatePanel5" runat="server">
                                                         <ContentTemplate>
-                                                            <asp:DropDownList ID="DDLSubdependencia" runat="server" AutoPostBack="True" OnSelectedIndexChanged="DDLSubdependencia_SelectedIndexChanged"
+                                                            <asp:DropDownList ID="DDLSubdependencia" runat="server" AutoPostBack="True" CssClass="form-control" OnSelectedIndexChanged="DDLSubdependencia_SelectedIndexChanged"
                                                                 Width="100%">
                                                             </asp:DropDownList>
                                                         </ContentTemplate>
                                                     </asp:UpdatePanel>
                                                 </div>
                                             </div>
-                                            <div class="row note note-warning">
-                                                <div class="col-md-2">
-                                                    <p>Cuenta Contable</p>
-                                                </div>
-                                                <div class="col-md-10">
-
-                                                    <asp:TextBox ID="txtcuenta_contable" runat="server" MaxLength="22"
-                                                        Width="420px" Visible="False"></asp:TextBox>
+                                            <div class="row note note-warning" id="divCuentaContab">
+                                                <div class="col-m-12">
+                                                    <h6>Cuenta Contable</h6>
+                                               
+                                                     <asp:UpdatePanel ID="UpdatePanel35" runat="server">
+     <ContentTemplate>
+                                                    <asp:TextBox ID="txtcuenta_contable" runat="server" MaxLength="22" CssClass="form-control"
+                                                        Visible="False"></asp:TextBox>
+             </ContentTemplate>
+</asp:UpdatePanel>
                                                 </div>
                                             </div>
                                             <div class="row">
@@ -311,9 +344,10 @@
                                                         <ContentTemplate>
                                                             <asp:TextBox ID="txt1" runat="server" Enabled="False" MaxLength="4"
                                                                 OnTextChanged="txt1_TextChanged" CssClass="form-control">0000</asp:TextBox>
+                                                                                                                <asp:CustomValidator ID="valNiv1" runat="server" ClientValidationFunction="ValidaLongitudIni" ControlToValidate="txt1" ErrorMessage="*Se requiere 4 caracteres en nivel 1" ValidationGroup="guardar">*Se requiere 4 caracteres</asp:CustomValidator>
+
                                                         </ContentTemplate>
                                                     </asp:UpdatePanel>
-                                                    <asp:CustomValidator ID="valNiv1" runat="server" ClientValidationFunction="ValidaLongitudIni" ControlToValidate="txt1" ErrorMessage="*Se requiere 4 caracteres en nivel 1" ValidationGroup="guardar">*Se requiere 4 caracteres</asp:CustomValidator>
                                                 </div>
                                                 <div class="col-md-2">
                                                     Nivel2
@@ -323,9 +357,10 @@
                                                         <ContentTemplate>
                                                             <asp:TextBox ID="txt2" runat="server" Enabled="False" MaxLength="5"
                                                                 OnTextChanged="txt2_TextChanged" CssClass="form-control">00000</asp:TextBox>
+                                                                                                                <asp:CustomValidator ID="valNiv2" runat="server" ClientValidationFunction="ValidaLongitud" ControlToValidate="txt2" ErrorMessage="*Se requiere 5 caracteres en niveles 2,3,4" ValidationGroup="guardar">*Se requiere 5 caracteres</asp:CustomValidator>
+
                                                         </ContentTemplate>
                                                     </asp:UpdatePanel>
-                                                    <asp:CustomValidator ID="valNiv2" runat="server" ClientValidationFunction="ValidaLongitud" ControlToValidate="txt2" ErrorMessage="*Se requiere 5 caracteres en niveles 2,3,4" ValidationGroup="guardar">*Se requiere 5 caracteres</asp:CustomValidator>
                                                 </div>
                                             </div>
                                             <div class="row">
@@ -348,7 +383,7 @@
                                                     <asp:UpdatePanel ID="UpdatePanel16" runat="server">
                                                         <ContentTemplate>
                                                             <asp:TextBox ID="txt4" runat="server" Enabled="False" MaxLength="5"
-                                                                OnTextChanged="txt4_TextChanged" AutoPostBack="True" CssClass="form-control" Width="100%">00000</asp:TextBox>
+                                                                OnTextChanged="txt4_TextChanged" AutoPostBack="True" CssClass="form-control">00000</asp:TextBox>
                                                         </ContentTemplate>
                                                     </asp:UpdatePanel>
                                                     <asp:CustomValidator ID="valNiv4" runat="server" ClientValidationFunction="ValidaLongitud" ControlToValidate="txt4" ErrorMessage="*Se requiere 5 caracteres" ValidationGroup="guardar"></asp:CustomValidator>
@@ -382,7 +417,7 @@
                                                 <div class="col-md-10">
                                                     <asp:UpdatePanel ID="UpdatePanel34" runat="server">
                                                         <ContentTemplate>
-                                                            <asp:DropDownList ID="ddlDescripcion" runat="server" Visible="false" Width="100%" OnSelectedIndexChanged="ddlDescripcion_SelectedIndexChanged" AutoPostBack="True"></asp:DropDownList>
+                                                            <asp:DropDownList ID="ddlDescripcion" runat="server" Visible="false" OnSelectedIndexChanged="ddlDescripcion_SelectedIndexChanged" AutoPostBack="True"></asp:DropDownList>
                                                             <asp:TextBox ID="txtdescripcion" runat="server" CssClass="form-control"></asp:TextBox>
                                                         </ContentTemplate>
                                                     </asp:UpdatePanel>
@@ -394,24 +429,31 @@
                                                     <asp:Label ID="Label5" runat="server" Text="Tipo"></asp:Label>
                                                 </div>
                                                 <div class="col-md-4">
+                                                    <asp:UpdatePanel ID="UpdatePanel36" runat="server">
+    <ContentTemplate>
                                                     <asp:DropDownList ID="txttipo" runat="server" AutoPostBack="True"
                                                         OnSelectedIndexChanged="DDLCentro_Contable_SelectedIndexChanged"
                                                         Enabled="False" CssClass="form-control">
                                                         <asp:ListItem Value="AF">AFECTABLE</asp:ListItem>
                                                         <asp:ListItem Value="AC">ACUMULABLE</asp:ListItem>
                                                     </asp:DropDownList>
-
+                                                        </ContentTemplate>
+</asp:UpdatePanel>
                                                 </div>
 
                                                 <div class="col-md-2">
                                                     <asp:Label ID="Label9" runat="server" Text="Status:"></asp:Label>
                                                 </div>
                                                 <div class="col-md-4">
+                                                    <asp:UpdatePanel ID="UpdatePanel37" runat="server">
+    <ContentTemplate>
                                                     <asp:DropDownList ID="ddlstatus" runat="server"
                                                         Enabled="False" CssClass="form-control">
                                                         <asp:ListItem Value="A">ALTA</asp:ListItem>
                                                         <asp:ListItem Value="B">BAJA</asp:ListItem>
                                                     </asp:DropDownList>
+                                                                </ContentTemplate>
+</asp:UpdatePanel>
                                                 </div>
                                             </div>
                                             <div class="row">
@@ -450,22 +492,7 @@
                                                     </asp:UpdatePanel>
                                                 </div>
                                             </div>
-                                            <div class="row">
-                                                <div class="col text-right">
-                                                    <asp:UpdatePanel ID="UpdatePanel8" runat="server">
-                                                        <ContentTemplate>
-                                                            <asp:Button ID="BTN_Guardar" runat="server" OnClick="BTN_Guardar_Click"
-                                                                Text="Guardar" CssClass="btn btn-primary" ValidationGroup="guardar" />
-                                                            &nbsp;
-                                    <asp:Button ID="BTN_continuar" runat="server" OnClick="BTN_continuar_Click"
-                                        Text="Guardar y Continuar" Visible="False" CssClass="btn btn-info" ValidationGroup="guardar" />
-                                                            &nbsp;
-                                    <asp:Button ID="BTN_Cancelar" runat="server" OnClick="BTN_Cancelar_Click"
-                                        Text="Cancelar" CssClass="btn btn-blue-grey" />
-                                                        </ContentTemplate>
-                                                    </asp:UpdatePanel>
-                                                </div>
-                                            </div>
+                                            
                                             <div class="row">
                                                 <div class="col text-center">
                                                     <asp:UpdateProgress ID="UpdateProgress3" runat="server"
@@ -479,6 +506,23 @@
                                                     </asp:UpdateProgress>
                                                 </div>
                                             </div>
+                                                            <div class="row">
+            <div class="col text-right">
+                <asp:UpdatePanel ID="UpdatePanel8" runat="server">
+                    <ContentTemplate>
+                         <asp:Button ID="BTN_Cancelar" runat="server" OnClick="BTN_Cancelar_Click"
+    Text="Cancelar" CssClass="btn btn-secondary" />
+                        <asp:Button ID="BTN_Guardar" runat="server" OnClick="BTN_Guardar_Click"
+                            Text="Guardar" CssClass="btn btn-info" ValidationGroup="guardar" />
+                        &nbsp;
+<asp:Button ID="BTN_continuar" runat="server" OnClick="BTN_continuar_Click"
+    Text="Guardar y Continuar" Visible="False" CssClass="btn btn-info" ValidationGroup="guardar" />
+                        &nbsp;
+                                   
+                    </ContentTemplate>
+                </asp:UpdatePanel>
+            </div>
+        </div>
 
                                         </asp:View>
                                         <asp:View ID="View2" runat="server">
@@ -518,11 +562,8 @@
                                                                     </asp:BoundField>
                                                                     <asp:TemplateField>
                                                                         <ItemTemplate>
-                                                                            <asp:UpdatePanel ID="UpdatePanel14" runat="server">
-                                                                                <ContentTemplate>
                                                                                     <asp:LinkButton ID="LinkButton3" runat="server" OnClick="LinkButton3_Click">Editar</asp:LinkButton>
-                                                                                </ContentTemplate>
-                                                                            </asp:UpdatePanel>
+                                                                               
                                                                         </ItemTemplate>
                                                                     </asp:TemplateField>
                                                                     <asp:TemplateField>
@@ -537,14 +578,11 @@
                                                                     </asp:TemplateField>
                                                                     <asp:TemplateField>
                                                                         <HeaderTemplate>
-                                                                            <asp:Button ID="bttnAgregarCtaContab" runat="server" CssClass="btn btn-blue-grey" OnClick="bttnAgregarCtaContab_Click" Text="Agregar" />
+                                                                            <asp:Button ID="bttnAgregarCtaContab" runat="server" CssClass="btn btn-secondary" OnClick="bttnAgregarCtaContab_Click" Text="Agregar" />
                                                                         </HeaderTemplate>
                                                                         <ItemTemplate>
-                                                                            <asp:UpdatePanel ID="UpdatePanel11" runat="server">
-                                                                                <ContentTemplate>
                                                                                     <asp:LinkButton ID="LinkButton2" runat="server" OnClick="LinkButton2_Click" Visible='<%# Bind("bandera") %>'>Ver Polizas</asp:LinkButton>
-                                                                                </ContentTemplate>
-                                                                            </asp:UpdatePanel>
+                                                                              
                                                                         </ItemTemplate>
                                                                     </asp:TemplateField>
                                                                 </Columns>
@@ -636,7 +674,7 @@
                                             <div class="col text-right">
                                                 <asp:UpdatePanel ID="updPnlActualizar" runat="server">
                                                     <ContentTemplate>
-                                                        <asp:LinkButton ID="linkBttnActualizar" runat="server" CssClass="btn btn-warning" OnClick="linkBttnActualizar_Click">Actualizar</asp:LinkButton>
+                                                        <asp:LinkButton ID="linkBttnActualizar" runat="server" CssClass="btn btn-info" OnClick="linkBttnActualizar_Click">Actualizar</asp:LinkButton>
                                                     </ContentTemplate>
                                                 </asp:UpdatePanel>
                                             </div>
@@ -651,13 +689,11 @@
                                             </div>
                                         </div>
                                         <div class="row">
-                                            <div class="col-md-2">
-                                                Cta de Mayor
-                                            </div>
-                                            <div class="col-md-10">
+                                            <div class="col-sm-12">
+                                                Cta de Mayor                                            
                                                 <asp:UpdatePanel ID="UpdatePanel25" runat="server">
                                                     <ContentTemplate>
-                                                        <asp:DropDownList ID="ddlMayor" runat="server" Width="100%" onChange="cboCatCog();"></asp:DropDownList>
+                                                        <asp:DropDownList ID="ddlMayor" runat="server" CssClass="form-control" onChange="cboCatCog();"></asp:DropDownList>
                                                     </ContentTemplate>
                                                 </asp:UpdatePanel>
                                             </div>
@@ -690,7 +726,7 @@
                                                                 </asp:TemplateField>
                                                                 <asp:TemplateField>
                                                                     <HeaderTemplate>
-                                                                        <asp:LinkButton ID="linkBttnAgregarCOG" runat="server" CssClass="btn btn-primary" OnClick="linkBttnAgregarCOG_Click">Agregar</asp:LinkButton>
+                                                                        <asp:LinkButton ID="linkBttnAgregarCOG" runat="server" CssClass="btn btn-secondary" OnClick="linkBttnAgregarCOG_Click">Agregar</asp:LinkButton>
                                                                     </HeaderTemplate>
                                                                     <ItemTemplate>
                                                                         <asp:LinkButton ID="linkBttnEditarCOG" runat="server" Width="100%" CommandName="Select">Editar</asp:LinkButton>
@@ -724,32 +760,27 @@
                                 <div id="collapseTwo" class="collapse" role="tabpanel" aria-labelledby="headingTwo" aria-expanded="false">
                                     <div class="card-block">
                                         <div class="row">
-                                            <div class="col-md-1">
+                                            <div class="col-sm-4">
                                                 Tipo
-                                            </div>
-                                            <div class="col-md-10">
                                                 <asp:UpdatePanel ID="updPnlTipoCat" runat="server">
                                                     <ContentTemplate>
-                                                        <asp:DropDownList ID="ddlTipoCat" runat="server" AutoPostBack="True" OnSelectedIndexChanged="ddlTipoCat_SelectedIndexChanged">
+                                                        <div class="input-group">
+                                                        <asp:DropDownList ID="ddlTipoCat" CssClass="form-control" runat="server" AutoPostBack="True" OnSelectedIndexChanged="ddlTipoCat_SelectedIndexChanged">
                                                             <asp:ListItem Value="P">Proyectos</asp:ListItem>
                                                             <asp:ListItem Value="F">Fuentes</asp:ListItem>
                                                             <asp:ListItem Value="D">Dependencias</asp:ListItem>
                                                             <asp:ListItem Value="N">2do nivel</asp:ListItem>
                                                         </asp:DropDownList>
-                                                    </ContentTemplate>
-                                                </asp:UpdatePanel>
-                                            </div>
-                                            <div class="col-md-1">
-                                                <asp:UpdatePanel ID="updPnlActCatNiv" runat="server">
-                                                    <ContentTemplate>
-                                                        <asp:LinkButton ID="linkActNiv" runat="server" CssClass="btn btn-warning" OnClick="linkActNiv_Click">Actualizar</asp:LinkButton>
-                                                    </ContentTemplate>
+                                                            &nbsp;
+                                                        <asp:LinkButton ID="linkActNiv" runat="server" CssClass="btn btn-info" OnClick="linkActNiv_Click">Actualizar</asp:LinkButton>
+                                                 </div>
+                                                            </ContentTemplate>
                                                 </asp:UpdatePanel>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col text-center">
-                                                <asp:UpdateProgress ID="updPgrCatNiv" runat="server" AssociatedUpdatePanelID="updPnlActCatNiv">
+                                                <asp:UpdateProgress ID="updPgrCatNiv" runat="server" AssociatedUpdatePanelID="updPnlTipoCat">
                                                     <ProgressTemplate>
                                                         <asp:Image ID="imgActCatNiv" runat="server" AlternateText="Espere un momento, por favor.." Height="50px" ImageUrl="https://sysweb.unach.mx/resources/imagenes/ajax_loader_gray_512.gif" ToolTip="Espere un momento, por favor.." Width="50px" />
                                                     </ProgressTemplate>
@@ -816,7 +847,7 @@
                                                                 </asp:TemplateField>
                                                                 <asp:TemplateField ShowHeader="False">
                                                                     <HeaderTemplate>
-                                                                        <asp:LinkButton ID="linkBttnAgregarCat" runat="server" CausesValidation="False" Text="Agregar" OnClick="linkBttnAgregarCat_Click" CssClass="btn btn-primary"></asp:LinkButton>
+                                                                        <asp:LinkButton ID="linkBttnAgregarCat" runat="server" CausesValidation="False" Text="Agregar" OnClick="linkBttnAgregarCat_Click" CssClass="btn btn-secondary"></asp:LinkButton>
                                                                     </HeaderTemplate>
                                                                     <ItemTemplate>
                                                                         <asp:LinkButton ID="linkBttnEditCat" runat="server" CausesValidation="False" CommandName="Select" Text="Editar"></asp:LinkButton>
@@ -1066,22 +1097,121 @@
 
     <script type="text/javascript">       
         function CuentasContables() {
-            //$('input[type=search]').val('');
-            $('#<%= grdcuentas_contables.ClientID %>').prepend($("<thead></thead>").append($('#<%= grdcuentas_contables.ClientID %>').find("tr:first"))).DataTable({
+          <%--  $('#<%= grdcuentas_contables.ClientID %>').prepend($("<thead></thead>").append($('#<%= grdcuentas_contables.ClientID %>').find("tr:first"))).DataTable({
                 "destroy": true,
                 "stateSave": true,
                 "ordering": false,
                 "lengthMenu": [[15, 30, 45, -1], [15, 30, 45, "All"]]
             });
+        };--%>
+        
+
+        $('#<%= grdcuentas_contables.ClientID %>').prepend($("<thead></thead>").append($('#<%= grdcuentas_contables.ClientID %>').find("tr:first"))).DataTable({
+            "destroy": true,
+            "language": {
+                bProcessing: 'Procesando...',
+                sLengthMenu: 'Mostrar _MENU_ registros',
+                sZeroRecords: 'No se encontraron resultados',
+                sEmptyTable: 'Ningún dato disponible en esta tabla',
+                sInfo: 'Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros',
+                sInfoEmpty: 'Mostrando registros del 0 al 0 de un total de 0 registros',
+                sInfoFiltered: '(filtrado de un total de _MAX_ registros)',
+                sInfoPostFix: '',
+                sSearch: 'Buscar:',
+                sUrl: '',
+                sInfoThousands: '',
+                sLoadingRecords: 'Cargando...',
+                oPaginate: {
+                    sFirst: 'Primero',
+                    sLast: 'Último',
+                    sNext: 'Siguiente',
+                    sPrevious: 'Anterior'
+                }
+            },
+            "scrollResize": true,
+            "scrollY": '500px',
+            "scrollCollapse": true,
+            "ordering": false,
+            "autoWidth": true,
+            "dom": '<"top"if>rt<"bottom"lBp><"clear">',
+            buttons: [
+                {
+                    title: 'SAF',
+                    className: 'btn-dark',
+                    extend: 'excel',
+                    text: 'Exportar Excel',
+                    exportOptions: {
+                        columns: [0, 1, 2, 3]
+                    }
+                },
+                {
+                    title: 'Cat Cuentas',
+                    className: 'btn-dark',
+                    extend: 'pdfHtml5',
+                    text: 'Exportar PDF',
+                    orientation: 'landscape',
+                    exportOptions: {
+                        columns: [1, 2, 3, 4, 5, 6]
+                    }
+                }
+            ],
+            "stateSave": true
+        });
         };
         function CuentasContablesInicio() {
-            //$('input[type=search]').val('');
             $('#<%= grdcuentas_contables.ClientID %>').prepend($("<thead></thead>").append($('#<%= grdcuentas_contables.ClientID %>').find("tr:first"))).DataTable({
                 "destroy": true,
-                "stateSave": false,
+                "language": {
+                    bProcessing: 'Procesando...',
+                    sLengthMenu: 'Mostrar _MENU_ registros',
+                    sZeroRecords: 'No se encontraron resultados',
+                    sEmptyTable: 'Ningún dato disponible en esta tabla',
+                    sInfo: 'Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros',
+                    sInfoEmpty: 'Mostrando registros del 0 al 0 de un total de 0 registros',
+                    sInfoFiltered: '(filtrado de un total de _MAX_ registros)',
+                    sInfoPostFix: '',
+                    sSearch: 'Buscar:',
+                    sUrl: '',
+                    sInfoThousands: '',
+                    sLoadingRecords: 'Cargando...',
+                    oPaginate: {
+                        sFirst: 'Primero',
+                        sLast: 'Último',
+                        sNext: 'Siguiente',
+                        sPrevious: 'Anterior'
+                    }
+                },
+                "scrollResize": true,
+                "scrollY": '500px',
+                "scrollCollapse": true,
                 "ordering": false,
-                "lengthMenu": [[15, 30, 45, -1], [15, 30, 45, "All"]]
+
+                "autoWidth": true,
+                "dom": '<"top"if>rt<"bottom"lBp><"clear">',
+                buttons: [
+                    {
+                        title: 'SAF',
+                        className: 'btn-dark',
+                        extend: 'excel',
+                        text: 'Exportar Excel',
+                        exportOptions: {
+                            columns: [0, 1, 2, 3]
+                        }
+                    },
+                    {
+                        title: 'Cat Cuentas',
+                        className: 'btn-dark',
+                        extend: 'pdfHtml5',
+                        text: 'Exportar PDF',
+                        orientation: 'landscape',
+                        exportOptions: {
+                            columns: [1, 2, 3, 4, 5, 6]
+                        }
+                    }
+                ],
+                "stateSave": true
             });
+
         };
         function CatCOG() {
             $('#<%= grdCatCOG.ClientID %>').prepend($("<thead></thead>").append($('#<%= grdCatCOG.ClientID %>').find("tr:first"))).DataTable({

@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?><cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd http://www.walmartmexico.com.mx http://www.walmartmexico.com.mx/AddendaKioscos.xsd" Version="4.0" Fecha="2023-10-26T12:50:16" Moneda="MXN" TipoCambio="1" SubTotal="166.68" Descuento="20.99" Total="169.00" FormaPago="01" CondicionesDePago="Inmediato" TipoDeComprobante="I" MetodoPago="PUE" LugarExpedicion="29020" NoCertificado="00001000000507245944" Exportacion="01" Serie="ICACL" Folio="1057449" Certificado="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" Sello="qnp2arShLR6tnKfUsHPaYocfScTS0QQtjZaXDOly+tPg5Kl/lL7tsPZvIeMu9FTGctp45y04lCvv4vY7gU0ft7nikzmkwa9jI5N1OMGoK16yELKH8kEM2P681c72mEWGTY6SAxpMTVextloRW6pfsejHDmX8hF0WfSNBjSOOUGj+WJdIkhmpTcjck4fE6wRXStySLvkCWAtWgVpDm32KV6QRKtcKACzxwG2qHBO/Crz2pYj0k9VkxZEAUAPZsjjdnH5u6By2G4vUWLfsyjiGSrhLRrYxPJjporFD40nvpX/G03lyakHI7a4CmS8o46g0F0KgtzXIn7tlTE+4byf1BA==" xmlns:otro="http://www.walmartmexico.com.mx">
+  <cfdi:Emisor Rfc="NWM9709244W4" Nombre="NUEVA WAL MART DE MEXICO" RegimenFiscal="601" />
+  <cfdi:Receptor Rfc="UAC750417LE8" Nombre="UNIVERSIDAD AUTONOMA DE CHIAPAS" UsoCFDI="G03" DomicilioFiscalReceptor="29050" RegimenFiscalReceptor="603" />
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="50202310" NoIdentificacion="000750107384214" Cantidad="1" ClaveUnidad="H87" Unidad="PIEZAS" Descripcion="24/355 ADAS" ValorUnitario="166.681034" Importe="166.681034" Descuento="20.99" ObjetoImp="02">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="145.689655" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="23.310345" />
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosTrasladados="23.31">
+    <cfdi:Traslados>
+      <cfdi:Traslado Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="23.31" Base="145.69" />
+    </cfdi:Traslados>
+  </cfdi:Impuestos>
+  <cfdi:Complemento>
+    <tfd:TimbreFiscalDigital xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/TimbreFiscalDigital http://www.sat.gob.mx/sitio_internet/cfd/TimbreFiscalDigital/TimbreFiscalDigitalv11.xsd" Version="1.1" UUID="2C414AAC-D3B4-4077-BE6F-E5A1F9042C7A" FechaTimbrado="2023-10-26T13:51:16" RfcProvCertif="SST060807KU0" SelloCFD="qnp2arShLR6tnKfUsHPaYocfScTS0QQtjZaXDOly+tPg5Kl/lL7tsPZvIeMu9FTGctp45y04lCvv4vY7gU0ft7nikzmkwa9jI5N1OMGoK16yELKH8kEM2P681c72mEWGTY6SAxpMTVextloRW6pfsejHDmX8hF0WfSNBjSOOUGj+WJdIkhmpTcjck4fE6wRXStySLvkCWAtWgVpDm32KV6QRKtcKACzxwG2qHBO/Crz2pYj0k9VkxZEAUAPZsjjdnH5u6By2G4vUWLfsyjiGSrhLRrYxPJjporFD40nvpX/G03lyakHI7a4CmS8o46g0F0KgtzXIn7tlTE+4byf1BA==" NoCertificadoSAT="00001000000506202789" SelloSAT="QH5gopTYcdmEdIsaNK1QxIGmaAVb8sKOJkh56yaQjyTCv9wbgJ2ZjqJLIJesLgSrMSJnQZu8RyKqQSzQyLKIEPX3hdxHrEcZl3gY+AY53h1HC2Lfb0DLJheUjC5Kva3TRRWcVsM3A79IvJQaTmtyU9b4ZzKrpHoF6C6uAvW6KjPoW/CVSjYYjT5f3DYqczM+zA9Pz/hTvOGuXjPHeGZX/Gej532YzVWF9ByKgkPHBIRHRxnCNvuDxbrbTz+L2ltM7Jp/mZNdor7r7Y/f8BOPAoC4qR8QxPRh7kPNPz72IkYmWgKdMfjyY4iJ0lmrbbHqRfjnmcPYXVr+UIqBB+iV6Q==" />
+  </cfdi:Complemento>
+  <cfdi:Addenda>
+    <otro:AddendaEmisor>
+    <otro:AddendaMG>
+      <otro:MG descripcion=" TICKET No: 236290962012114940965 TR No: 3164" />
+    </otro:AddendaMG>
+    <otro:InformacionAdicionalPuntoDeVenta />
+  </otro:AddendaEmisor>
+  </cfdi:Addenda>
+</cfdi:Comprobante>

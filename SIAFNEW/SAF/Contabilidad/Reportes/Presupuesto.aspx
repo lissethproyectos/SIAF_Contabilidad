@@ -5,22 +5,21 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
     <div class="container">
         <div class="row">
-            <div class="col-md-2">
-                Ejercicio
-            </div>
-            <div class="col-md-2">
-                <asp:DropDownList ID="ddlEjercicio" runat="server" width="100%">
+            <div class="col-sm-2">
+                Ejercicio          
+                <asp:DropDownList ID="ddlEjercicio" runat="server" CssClass="form-control">
+                    <asp:ListItem Value="2025">2025</asp:ListItem>
+                    <asp:ListItem Value="2024">2024</asp:ListItem>
+                    <asp:ListItem Value="2023">2023</asp:ListItem>
                     <asp:ListItem Value="2022">2022</asp:ListItem>
                     <asp:ListItem Value="2021">2021</asp:ListItem>
                     <asp:ListItem Value="2020">2020</asp:ListItem>
                     <asp:ListItem Value="2019">2019</asp:ListItem>
                 </asp:DropDownList>
             </div>
-            <div class="col-md-2">
+            <div class="col-sm-3">
                 Periodo Inicial
-            </div>
-            <div class="col-md-2">
-                <asp:DropDownList ID="ddlPInicial" runat="server" width="100%">
+                <asp:DropDownList ID="ddlPInicial" runat="server" CssClass="form-control">
                     <asp:ListItem Value="01">Enero</asp:ListItem>
                     <asp:ListItem Value="02">Febrero</asp:ListItem>
                     <asp:ListItem Value="03">Marzo</asp:ListItem>
@@ -35,11 +34,9 @@
                     <asp:ListItem Value="12">Diciembre</asp:ListItem>
                 </asp:DropDownList>
             </div>
-            <div class="col-md-2">
+            <div class="col-md-3">
                 Periodo Final
-            </div>
-            <div class="col-md-2">
-                <asp:DropDownList ID="ddlPFinal" runat="server" Width="100%">
+                <asp:DropDownList ID="ddlPFinal" runat="server" CssClass="form-control">
                     <asp:ListItem Value="01">Enero</asp:ListItem>
                     <asp:ListItem Value="02">Febrero</asp:ListItem>
                     <asp:ListItem Value="03">Marzo</asp:ListItem>

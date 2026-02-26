@@ -243,6 +243,14 @@ namespace CapaEntidad
         }
 
 
+        private string _Usuario = string.Empty;
+        public string Usuario
+        {
+            get { return _Usuario.Trim(); }
+            set { _Usuario = value.Trim(); }
+        }
+
+
     }
     //public class Poliza_Conciliacion_Det
     //{

@@ -15,7 +15,7 @@ namespace CapaEntidad
         private string _Token;
         private string _Status;
         private string _Correo_UNACH;
-
+        private string _Link_Foto;
         public string Correo_UNACH
         {
             get { return _Correo_UNACH; }
@@ -44,6 +44,13 @@ namespace CapaEntidad
             get { return _CUsuario; }
             set { _CUsuario = value; }
         }
+
+                   public string Link_Foto
+        {
+            get { return _Link_Foto; }
+            set { _Link_Foto = value; }
+        }
+
         public string Nombre
         {
             get { return _Nombre.Trim(); }

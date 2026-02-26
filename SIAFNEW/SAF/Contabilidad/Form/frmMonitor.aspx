@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="frmMonitor.aspx.cs" Inherits="SAF.Contabilidad.Form.frmMonitor" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site1.Master" AutoEventWireup="true" CodeBehind="frmMonitor.aspx.cs" Inherits="SAF.Contabilidad.Form.frmMonitor" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="HeadContent" runat="server">
     <style type="text/css">
@@ -30,12 +30,12 @@
                             AutoGenerateColumns="False"
                             EmptyDataText="NO HAY VISTAS MATERIALIZAS INHABILES"
                             Width="100%"
-                            CssClass="mGrid" OnSelectedIndexChanged="grvInhabilesRecibos_SelectedIndexChanged" ShowHeader="False">
+                            CssClass="mGrid" OnSelectedIndexChanged="grvInhabilesRecibos_SelectedIndexChanged" ShowHeader="True">
                             <Columns>
                                 <asp:BoundField DataField="Descripcion" HeaderText="Objeto" />
                                 <asp:TemplateField ShowHeader="False">
                                     <ItemTemplate>
-                                        <asp:LinkButton ID="LinkButton1" runat="server" CausesValidation="False" CssClass="btn btn-primary" CommandName="Select" Text="Actualizar Monitor"></asp:LinkButton>
+                                        <asp:LinkButton ID="LinkButton1" runat="server" CausesValidation="False" CssClass="btn btn-info" CommandName="Select" Text="Actualizar Monitor"></asp:LinkButton>
                                     </ItemTemplate>
                                     <ItemStyle Width="20%" />
                                 </asp:TemplateField>
@@ -75,26 +75,22 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-md-2">
+            <div class="col-sm-12">
                 Centro Contable
-            </div>
-            <div class="col-md-10">
                 <asp:UpdatePanel ID="updPnlCC" runat="server">
                     <ContentTemplate>
-                        <asp:DropDownList ID="DDLCentro_Contable" runat="server" Width="100%"
+                        <asp:DropDownList ID="DDLCentro_Contable" runat="server" CssClass="form-control"
                             AutoPostBack="True"
                             OnSelectedIndexChanged="DDLCentro_Contable_SelectedIndexChanged">
                         </asp:DropDownList>
                     </ContentTemplate>
                 </asp:UpdatePanel>
             </div>
-            <div class="col-md-2">
+            <div class="col-sm-12">
                 Filtro
-            </div>
-            <div class="col-md-10">
                 <asp:UpdatePanel ID="updPnlFiltro" runat="server">
                     <ContentTemplate>
-                        <asp:DropDownList ID="DDLFiltro" runat="server" Width="100%"
+                        <asp:DropDownList ID="DDLFiltro" runat="server" CssClass="form-control"
                             AutoPostBack="True" OnSelectedIndexChanged="DDLFiltro_SelectedIndexChanged">
                         </asp:DropDownList>
                     </ContentTemplate>

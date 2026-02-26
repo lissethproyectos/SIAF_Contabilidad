@@ -14,10 +14,10 @@ namespace SAF.Contabilidad.Form
     public partial class frmGenPolizas : System.Web.UI.Page
     {
 
-       //Cambios lis 16
-       //nada
-//Cambio 6:54
-//Cambio 6:58
+        //Cambios lis 16
+        //nada
+        //Cambio 6:54
+        //Cambio 6:58
         #region <Variables>
         Int32[] Celdas = new Int32[] { 0, 15, 16, 17, 18, 19, 20 };
         string Verificador = string.Empty;
@@ -30,16 +30,31 @@ namespace SAF.Contabilidad.Form
         protected void Page_Load(object sender, EventArgs e)
         {
             SesionUsu = (Sesion)Session["Usuario"];
-            if (!IsPostBack)            
+            if (!IsPostBack)
                 Inicializar();
 
             ScriptManager.RegisterStartupScript(this, GetType(), "GridPolizas", "Polizas();", true);
 
 
+
+
+
+
+
         }
         private void Inicializar()
         {
+
+            DateTime fechatemp = DateTime.Today;
+
+            string MesActual = System.DateTime.Now.Month.ToString();
+            int Mes = Convert.ToInt32(MesActual);
+            txtFechaIni.Text = "01/" + Mes.ToString().PadLeft(2, '0') + "/" + System.DateTime.Now.Year.ToString();
+            txtFechaFin.Text = System.DateTime.Now.ToString("dd/MM/yyyy");
             CargarGrid();
+
+            //txtFechaIni.Text = System.DateTime.Now.ToString("01/MM/yyyy");
+            //txtFechaFin.Text = Convert.ToString(new DateTime(fechatemp.Year, fechatemp.Month + 1, 1).AddDays(-1));
 
             //Se va a validar monto en partidas 1
         }
@@ -49,16 +64,16 @@ namespace SAF.Contabilidad.Form
             //LinkButton cbi = (LinkButton)(sender);
             //GridViewRow row = (GridViewRow)cbi.NamingContainer;
 
-            //LinkButton linkBttnAgregarReg = (LinkButton)(grvPolizas .HeaderRow.Cells[11].FindControl("linkBttnAgregarReg0"));
+
 
 
             //grvPolizas.SelectedIndex = row.RowIndex; 
             Verificador = string.Empty;
-            string ss=SesionUsu.Usu_Ejercicio.Substring(2, 2);
-            string MesAnio =  ddlMes.SelectedValue+SesionUsu.Usu_Ejercicio.Substring(2, 2);
+            string ss = SesionUsu.Usu_Ejercicio.Substring(2, 2);
+            //string MesAnio = ddlMes.SelectedValue + SesionUsu.Usu_Ejercicio.Substring(2, 2);
             try
             {
-                CNPoliza.GenPolizasAuto(Convert.ToInt32(SesionUsu.Usu_Ejercicio), MesAnio, ddlTipo.SelectedValue, ref TotalPolizasGen, ref Verificador);
+                CNPoliza.GenPolizasAuto(Convert.ToInt32(SesionUsu.Usu_Ejercicio), txtFechaIni.Text, txtFechaFin.Text, ddlTipo.SelectedValue, ref TotalPolizasGen, ref Verificador);
 
                 if (Verificador == "0")
                 {
@@ -80,19 +95,58 @@ namespace SAF.Contabilidad.Form
                 ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, '" + Verificador + "');", true);
             }
         }
+        private void ValidaMes()
+        {
+            //lblError.Text = string.Empty;
+            Verificador = string.Empty;
+            int band = 0;
+            System.DateTime.Now.ToString("01/MM/yyyy");
+            string MesCC = txtFechaIni.Text.Substring(3,2)+SesionUsu.Usu_Ejercicio.Substring(2);
+            int NumMesCC = 0;
+            try
+            {
+                //Button bttnEliminar = grvPolizas.HeaderRow.FindControl("linkBttnEliminarTodo") as Button;
+                LinkButton linkBttnGenPolizas = (LinkButton)(grvPolizas.HeaderRow.Cells[9].FindControl("linkBttnGenPolizas"));
+
+                LinkButton linkBttEliminar = (LinkButton)(grvPolizas.HeaderRow.Cells[10].FindControl("linkBttnEliminarTodo"));
+
+
+                CNPoliza.ValidarMes(Convert.ToInt32(SesionUsu.Usu_Ejercicio), "CONTABILIDAD", "72103", ref MesCC, ref Verificador);
+                int mes2=Convert.ToInt32(txtFechaIni.Text.Substring(3, 2));
+                if (Convert.ToInt32(MesCC) > Convert.ToInt32(txtFechaIni.Text.Substring(3,2)))
+                {
+                    linkBttnGenPolizas.Visible = false;
+                    linkBttEliminar.Visible = false;
+                }
+                else
+                {
+                    linkBttnGenPolizas.Visible = true;
+                    linkBttEliminar.Visible = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                Verificador = ex.Message;
+                CNComun.VerificaTextoMensajeError(ref Verificador);
+                ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, '" + Verificador + "');", true);
+            }
+        }
         private void CargarGrid()
         {
+            List<Poliza> lst = new List<Poliza>();
             Verificador = string.Empty;
-            grvPolizas.DataSource = null;
+            grvPolizas.DataSource = lst;
             grvPolizas.DataBind();
+            grvPolizas.UseAccessibleHeader = true;
             try
             {
                 DataTable dt = new DataTable();
                 grvPolizas.DataSource = dt;
                 grvPolizas.DataSource = GetList();
                 grvPolizas.DataBind();
-                //if(grvPolizas.Rows.Count>1)
+                grvPolizas.UseAccessibleHeader = true;
 
+                ValidaMes();
             }
             catch (Exception ex)
             {
@@ -108,9 +162,9 @@ namespace SAF.Contabilidad.Form
             {
                 List<Poliza> List = new List<Poliza>();
                 ObjPoliza.Ejercicio = Convert.ToInt32(SesionUsu.Usu_Ejercicio);
-                ObjPoliza.Mes_anio = ddlMes.SelectedValue + SesionUsu.Usu_Ejercicio.Substring(2);
-                
-                CNPoliza.PolizasCjaConsultaGrid(ObjPoliza, ddlTipo.SelectedValue,  ref List);
+                //ObjPoliza.Mes_anio = ddlMes.SelectedValue + SesionUsu.Usu_Ejercicio.Substring(2);
+
+                CNPoliza.PolizasCjaConsultaGrid(ObjPoliza, txtFechaIni.Text, txtFechaFin.Text, ddlTipo.SelectedValue, ref List);
 
                 return List;
             }
@@ -163,27 +217,13 @@ namespace SAF.Contabilidad.Form
             }
         }
 
-        protected void linkBttnVerPolizas_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                CargarGrid();
-            }
-            catch (Exception ex)
-            {
-                Verificador = ex.Message;
-                CNComun.VerificaTextoMensajeError(ref Verificador);
-                ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, '" + Verificador + "');", true);
-            }
-        }
-
         protected void linkBttnEliminarTodo_Click(object sender, EventArgs e)
         {
             Verificador = string.Empty;
-            string MesAnio = ddlMes.SelectedValue + SesionUsu.Usu_Ejercicio.Substring(2, 2);
+            //string MesAnio = ddlMes.SelectedValue + SesionUsu.Usu_Ejercicio.Substring(2, 2);
             try
             {
-                CNPoliza.EliminarPolizasAuto(Convert.ToInt32(SesionUsu.Usu_Ejercicio), MesAnio, ddlTipo.SelectedValue, ref Verificador);
+                CNPoliza.EliminarPolizasAuto(Convert.ToInt32(SesionUsu.Usu_Ejercicio), txtFechaIni.Text, txtFechaFin.Text, ddlTipo.SelectedValue, ref Verificador);
 
                 if (Verificador == "0")
                 {
@@ -221,6 +261,64 @@ namespace SAF.Contabilidad.Form
                 CNComun.VerificaTextoMensajeError(ref Verificador);
                 ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, '" + Verificador + "');", true);
             }
+        }
+
+        protected void linkBttnVerPolizas_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                CargarGrid();
+            }
+            catch (Exception ex)
+            {
+                Verificador = ex.Message;
+                CNComun.VerificaTextoMensajeError(ref Verificador);
+                ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "mostrar_modal(0, '" + Verificador + "');", true);
+            }
+        }
+
+        protected void linkBttnCambiarFecha_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                CNPoliza.EliminarPolizasAuto(Convert.ToInt32(SesionUsu.Usu_Ejercicio), txtFechaIni.Text, txtFechaFin.Text, ddlTipo.SelectedValue, ref Verificador);
+
+            }
+            catch
+            {
+
+            }
+        }
+
+        protected void ImageButton4_Click(object sender, ImageClickEventArgs e)
+        {
+            string FechaInicial = txtFechaIni.Text;
+            //int DiaFinal = System.DateTime.DaysInMonth(Convert.ToInt32(SesionUsu.Usu_Ejercicio), Convert.ToInt32(ddlFecha_Fin.SelectedValue));
+            string FechaFinal = txtFechaFin.Text; // DiaFinal + "/" + ddlFecha_Fin.SelectedValue + "/" + SesionUsu.Usu_Ejercicio;
+
+            ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "Verdiario_polizas_x_lote('RP-005-lote','" + SesionUsu.Usu_Ejercicio + "','72103'," +
+                "'" + FechaInicial + "','" + FechaFinal + "', 'I', 'A');", true);
+
+        }
+
+        protected void imgBttnLotesPdf_Click(object sender, ImageClickEventArgs e)
+        {
+            string FechaInicial = txtFechaIni.Text;
+            string FechaFinal = txtFechaFin.Text; // DiaFinal + "/" + ddlFecha_Fin.SelectedValue + "/" + SesionUsu.Usu_Ejercicio;
+
+            ScriptManager.RegisterStartupScript(this, this.GetType(), UniqueID, "Verdiario_polizas_x_lote('RP-005-lote-sincfdi','" + SesionUsu.Usu_Ejercicio + "','72103'," +
+                "'" + FechaInicial + "','" + FechaFinal + "', 'I', 'A');", true);
+
+        }
+
+        protected void imgBttnExcelLotes_Click(object sender, ImageClickEventArgs e)
+        {
+            string FechaInicial = txtFechaIni.Text;
+            string FechaFinal = txtFechaFin.Text; // DiaFinal + "/" + ddlFecha_Fin.SelectedValue + "/" + SesionUsu.Usu_Ejercicio;
+            string ruta = "../Reportes/VisualizadorCrystal.aspx?Tipo=RP-005-lote-exc-sincfdi&ejercicio=" + SesionUsu.Usu_Ejercicio + "&centro_contable=72103&FechaInicial="+FechaInicial+"&FechaFinal="+FechaFinal+"&tipo=I&status=A";
+            string _open = "window.open('" + ruta + "', '_newtab');";
+            ScriptManager.RegisterStartupScript(this, this.GetType(), Guid.NewGuid().ToString(), _open, true);
+
         }
     }
 }

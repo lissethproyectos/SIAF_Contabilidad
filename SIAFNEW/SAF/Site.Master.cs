@@ -36,7 +36,7 @@ namespace SAF
             if (!IsPostBack)
             {
                 //SesionUsu.Modifica_Ejercicio = false;
-                if(SesionUsu.Usu_Ejercicio=="2023")
+                if(SesionUsu.Usu_Ejercicio=="2024")
                     CNComun.LlenaCombo("pkg_contabilidad.Obt_Combo_Ejercicios", ref ddlUsu_Ejercicio, "p_tipo_usuario", "C0NTR4");
                 else
                     CNComun.LlenaCombo("pkg_contabilidad.Obt_Combo_Ejercicios", ref ddlUsu_Ejercicio);
@@ -52,27 +52,10 @@ namespace SAF
                 else
                     ddlUsu_Ejercicio.SelectedValue = SesionUsu.Usu_Ejercicio;
 
-                //else if (SesionUsu.Inicio == true)
-                //{
-                //ddlUsu_Ejercicio.SelectedValue = SesionUsu.Usu_Ejercicio;
-
-                //}
+               
             }
 
-            //if (SesionUsu.Modifica_Ejercicio == true)
-            //{
-            //    ddlUsu_Ejercicio.SelectedValue = SesionUsu.Usu_Ejercicio;
-            //    SesionUsu.Modifica_Ejercicio = false;
-            //    SesionUsu.Inicio = false;
-            //}
-
-            //else if (SesionUsu.Inicio == true)
-            //{
-            //    ddlUsu_Ejercicio.SelectedValue = SesionUsu.Usu_Ejercicio;
-                
-            //}
-            //else
-            //    ddlUsu_Ejercicio.SelectedValue = SesionUsu.Usu_Ejercicio;
+          
 
 
         }
